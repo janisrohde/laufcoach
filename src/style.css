@@ -462,7 +462,7 @@ table.plan tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--cyan); }
 
 /* ---------- Login + Einführung ---------- */
 .logo { display: inline-flex; align-items: center; gap: 10px; color: var(--cyan); }
-.logo-mark { width: 40px; height: 40px; }
+.logo-mark { width: 58px; height: 49px; }
 .wordmark { font: 26px/1 var(--display); letter-spacing: .02em; color: var(--text); }
 .login, .onb { min-height: 100dvh; padding: 48px var(--pad) calc(32px + var(--safe-b)); display: flex; flex-direction: column; gap: 18px; max-width: 460px; margin: 0 auto; }
 .login .logo { margin-bottom: 18px; }

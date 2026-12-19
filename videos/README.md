@@ -13,6 +13,9 @@ Alle Übungen der App haben ein Video. `npm test` (tests/videos.test.js) meldet 
 Nur Text oder Pfeile geändert? Statt Schritt 3 reicht `run2.py -- id meta`.
 Die ersten Videos (A1, A2, A3, A4, A6, A7, B2) stammen aus `blender2/run.py` + `mk.sh` + `export_app.py`.
 
+## Logo
+`blender -b -P blender2/logo.py -- <ordner>` (Figur) → `logo_bild.py` (Icons) → `logo_svg.py` (flaches Zeichen für `LOGO_MARK` in `src/core/ui.js` und `public/icons/logo.svg`).
+
 ---
 
 # Alt: erster Test (Fußkreise)
