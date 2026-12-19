@@ -1,0 +1,163 @@
+{
+ "id": "xh1",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Muschel",
+    "in Seitlage"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.65,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.3,
+   "to": 14.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.9,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Knie auf Knie · *Fuß auf Fuß*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.8,
+   "text": "Nur das *obere Knie* hoch",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.8,
+   "to": 6,
+   "text": "Oben *1 Sek.*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6,
+   "to": 8,
+   "text": "In *2 Sek.* schließen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 8,
+   "to": 11,
+   "text": "Füße wie *zusammengeklebt*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.6,
+   "text": "Becken *kippt nach hinten*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.9,
+   "to": 18.5,
+   "text": "Becken *bleibt still*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8.3,
+   "to": 10.8,
+   "anchor": "ankleR",
+   "r": 55,
+   "color": "green",
+   "label": "BLEIBT ZUSAMMEN",
+   "lx": 60,
+   "ly": -230
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5.4,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": -40,
+   "oy": -40,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.5,
+   "to": 14.4,
+   "anchor": "hipR",
+   "fix": true,
+   "ox": -30,
+   "oy": -60,
+   "dx": 130,
+   "dy": -60,
+   "bend": -50,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13,
+   "to": 14.5,
+   "anchor": "chest",
+   "ox": 0,
+   "oy": -230
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf die linke Seite legen, Kopf auf den Arm. Beide Knie beugen, Füße hinter dem Po. Hand auf die Hüfte."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Füße bleiben zusammen. Nur das obere Knie etwa eine Faust weit heben, 1 Sek. halten, in 2 Sek. schließen."
+  },
+  {
+   "t": 10.8,
+   "label": "Fehler",
+   "text": "Das Becken darf nicht nach hinten kippen."
+  },
+  {
+   "t": 14.5,
+   "label": "Nochmal",
+   "text": "Die Hand auf der Hüfte spürt keine Bewegung. Es brennt hinten seitlich am Po. Dann andere Seite."
+  }
+ ]
+}

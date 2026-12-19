@@ -1,0 +1,165 @@
+{
+ "id": "b4b",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Rudern",
+    "mit einer Hantel"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.55,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.5,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.8,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Hand und Knie *aufs Sofa* oder Stuhl",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.6,
+   "text": "Hantel *zur Hüfte* ziehen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.6,
+   "to": 5.9,
+   "text": "Oben *1 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.9,
+   "to": 7.8,
+   "text": "Langsam *runter*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 7.8,
+   "to": 10.7,
+   "text": "Rücken flach wie ein *Tisch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.5,
+   "text": "Oberkörper *dreht auf*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.8,
+   "to": 18.5,
+   "text": "Ellbogen *streift am Körper* vorbei",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.6,
+   "anchor": "handR",
+   "fix": true,
+   "ox": -60,
+   "oy": 20,
+   "dx": 70,
+   "dy": -170,
+   "bend": 30,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.4,
+   "to": 14.2,
+   "anchor": "shR",
+   "fix": true,
+   "ox": 0,
+   "oy": -50,
+   "dx": -20,
+   "dy": -130,
+   "bend": 40,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 8.2,
+   "to": 10.5,
+   "anchors": [
+    "neck",
+    "chest",
+    "P"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13,
+   "to": 14.4,
+   "anchor": "P",
+   "ox": 300,
+   "oy": -190
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Eine Hand und ein Knie auf Stuhl oder Sofa. Der Rücken ist gerade wie ein Tisch."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Hantel zur Hüfte hochziehen, wie beim Rasenmäher. Oben 1 Sek. halten, langsam runter."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Der Oberkörper darf beim Ziehen nicht aufdrehen."
+  },
+  {
+   "t": 14.4,
+   "label": "Nochmal",
+   "text": "Rücken bleibt flach, der Ellbogen streift am Körper vorbei. Alle Wdh., dann Seite wechseln."
+  }
+ ]
+}

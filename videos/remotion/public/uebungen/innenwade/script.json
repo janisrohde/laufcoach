@@ -1,0 +1,97 @@
+{
+ "id": "innenwade",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Innenwade",
+    "mit dem Ball"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.75,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Fuß *nach innen* drehen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.5,
+   "text": "Langsam *auf und ab*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.5,
+   "to": 9.7,
+   "text": "Je Bein *1 Minute*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10.1,
+   "to": 13.4,
+   "text": "Nicht am *Knöchel* oder Knochen",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 13.4,
+   "to": 16.5,
+   "text": "Nur in der *weichen Wade*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 10.4,
+   "to": 13.2,
+   "anchor": "ankleR",
+   "r": 55,
+   "color": "red",
+   "label": "HIER NICHT",
+   "lx": 120,
+   "ly": -190
+  },
+  {
+   "type": "ring",
+   "from": 13.6,
+   "to": 16.2,
+   "anchor": "ballpos",
+   "r": 60,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Hinsetzen, ein Bein lang. Knie und Fuß nach innen drehen, dann liegt die Innenseite der Wade auf dem Ball."
+  },
+  {
+   "t": 3.0,
+   "label": "Rollen",
+   "text": "Langsam auf und ab rollen, je Bein 1 min."
+  },
+  {
+   "t": 9.8,
+   "label": "Achtung",
+   "text": "Nie direkt hinter dem Innenknöchel und nie an der Schienbeinkante. Nicht bei Schienbeinschmerz."
+  }
+ ]
+}

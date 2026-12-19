@@ -1,0 +1,145 @@
+{
+ "id": "b4c",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Klimmzug",
+    "langsam runter"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 12.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.15,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 12.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12.3,
+   "to": 15.1,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.4,
+   "to": 19,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "*Stuhl* unter die Stange",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.8,
+   "text": "Mit den *Beinen* hochdrücken",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.8,
+   "to": 9.6,
+   "text": "*3–5 Sek.* langsam runter",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.6,
+   "to": 12,
+   "text": "Füße zurück *auf den Stuhl*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12.3,
+   "to": 15.1,
+   "text": "Einfach *fallen lassen*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.4,
+   "to": 19,
+   "text": "Langsam · Schultern *unten*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 5,
+   "to": 9.2,
+   "anchor": "P",
+   "fix": true,
+   "ox": 190,
+   "oy": -80,
+   "dx": 0,
+   "dy": 190,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.1,
+   "to": 14.6,
+   "anchor": "P",
+   "fix": true,
+   "ox": 190,
+   "oy": -120,
+   "dx": 0,
+   "dy": 240,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13.5,
+   "to": 15,
+   "anchor": "P",
+   "ox": -230,
+   "oy": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Stuhl unter die Klimmzugstange stellen, Stange mit beiden Händen greifen."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Mit den Beinen hochdrücken, bis das Kinn über der Stange ist. Füße weg, in 3–5 Sek. langsam runter. Füße wieder auf den Stuhl."
+  },
+  {
+   "t": 11.8,
+   "label": "Fehler",
+   "text": "Nicht unten einfach fallen lassen."
+  },
+  {
+   "t": 15.0,
+   "label": "Nochmal",
+   "text": "Zähl laut mit. Danach 2×12 Rudern mit der Hantel je Seite."
+  }
+ ]
+}

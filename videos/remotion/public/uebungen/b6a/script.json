@@ -1,0 +1,185 @@
+{
+ "id": "b6a",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Stütz-Runde",
+    "Knie am Boden"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.75,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 8.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.7,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 16.2,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 8.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 9,
+   "to": 11.5,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 11.9,
+   "to": 20.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Ellbogen *unter die Schultern*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 6,
+   "text": "Körper hoch · *Knie unten*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6,
+   "to": 8.7,
+   "text": "Bauch und Po *fest* · atmen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9,
+   "to": 11.5,
+   "text": "Po *zu hoch*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 11.9,
+   "to": 14,
+   "text": "Links: *Hüfte hoch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 14,
+   "to": 16.1,
+   "text": "Ellbogen *unter der Schulter*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 16.5,
+   "to": 20.5,
+   "text": "Rechts *genauso* · dann nächste Runde",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 14.2,
+   "to": 16,
+   "anchor": "elbowL",
+   "r": 55,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 3.7,
+   "to": 6,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 13.8,
+   "to": 15.8,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 18.1,
+   "to": 20.2,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 10.2,
+   "to": 11.4,
+   "anchor": "P",
+   "ox": 220,
+   "oy": -190
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Bauch legen, Unterarme auf die Matte, Ellbogen unter den Schultern."
+  },
+  {
+   "t": 2.8,
+   "label": "Stütz",
+   "text": "30 Sek. halten. Die Knie dürfen am Boden bleiben. Kopf bis Knie ist eine Linie."
+  },
+  {
+   "t": 8.9,
+   "label": "Fehler",
+   "text": "Der Po darf nicht zu hoch gehen. Nicht die Luft anhalten."
+  },
+  {
+   "t": 11.8,
+   "label": "Links",
+   "text": "Linker Ellbogen unter der Schulter, Hüfte hoch, 20 Sek. halten. Knie gebeugt, Füße hinter dir."
+  },
+  {
+   "t": 16.2,
+   "label": "Rechts",
+   "text": "Das Gleiche rechts, 20 Sek.. Das ist 1 Runde."
+  }
+ ]
+}

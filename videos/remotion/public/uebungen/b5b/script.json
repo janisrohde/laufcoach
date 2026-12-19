@@ -1,0 +1,102 @@
+{
+ "id": "b5b",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Schritt",
+    "drücken und ziehen"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.95,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "*Rücken zur Tür* · Griff rechts",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.4,
+   "text": "Links *Schritt vor* · rechts *drücken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.4,
+   "to": 9.7,
+   "text": "*Über Kreuz*: Hand rechts, Bein links",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10.2,
+   "to": 13.8,
+   "text": "Links *zurück* · rechts *ziehen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 13.8,
+   "to": 17.6,
+   "text": "Langsam · *Oberkörper ruhig*",
+   "color": "cyan"
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5.2,
+   "anchor": "handR",
+   "fix": true,
+   "ox": 50,
+   "oy": -70,
+   "dx": 170,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 10.9,
+   "to": 12.6,
+   "anchor": "elbowR",
+   "fix": true,
+   "ox": -30,
+   "oy": 70,
+   "dx": -170,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Band im Türanker auf Brusthöhe. Rücken zur Tür, Griff in der rechten Hand."
+  },
+  {
+   "t": 3.0,
+   "label": "Drücken",
+   "text": "Links einen Schritt vor und rechts das Band nach vorn drücken. Dann zurück in den Stand."
+  },
+  {
+   "t": 10.0,
+   "label": "Ziehen",
+   "text": "Umdrehen, Gesicht zur Tür. Links einen Schritt zurück, rechts das Band zur Hüfte ziehen. Langsam, der Oberkörper wackelt nicht. Dann Hand und Bein wechseln."
+  }
+ ]
+}

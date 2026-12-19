@@ -1,7 +1,7 @@
 // Uebungs-Video: Blender-Bilder als Hintergrund + Erklaer-Grafik im Beast-Games-Stil (remake/STIL-BIBEL.md, Abschnitt 0).
 // Alles kommt aus public/uebungen/<id>/script.json (Text, Zeiten) und meta.json (2D-Anker aus Blender je Bild).
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
+import {AbsoluteFill, Img, useCurrentFrame, useVideoConfig, spring, interpolate} from 'remotion';
 import {loadFont} from '@remotion/google-fonts/ArchivoBlack';
 import {loadFont as loadInter} from '@remotion/google-fonts/Inter';
 
@@ -9,6 +9,12 @@ const {fontFamily: TITLE} = loadFont();
 const {fontFamily: BODY} = loadInter('normal', {weights: ['800', '900']});
 
 const GREEN = '#22E06B', GREEN_D = '#0A6B31', RED = '#FF3B3B', RED_D = '#8A0F0F', CYAN = '#49F2FF', NAVY = '#06142B';
+// Bilder kommen vom kleinen lokalen Server (bilder-server.mjs): so muss Remotion sie nicht bei jedem Video kopieren
+export const BASIS = 'http://localhost:4599/uebungen';
+const fest = (t) => { // Zahl + Einheit nicht trennen; „a · b“ wird bei langen Texten zu zwei Zeilen
+  const s = t.replace(/(\d) (Sek|cm|Min)/g, '$1\u00a0$2'), h = s.split(' · '), n = (x) => x.replace(/\*/g, '').length;
+  return h.length === 2 && n(s) > 20 && h.every((x) => n(x) <= 21) ? h.join('\n') : s.replace(/ ·/g, '\u00a0·');
+};
 const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
 const pop = (f, fps, start) => spring({frame: f - start, fps, config: {damping: 10, stiffness: 190, mass: 0.6}});
 const out = (f, end, len = 6) => clamp((end - f) / len);
@@ -31,7 +37,7 @@ const Title = ({e, f, fps}) => {
         transform: `scale(${0.6 + 0.4 * p})`, filter: `blur(${blur}px)`, textAlign: 'center',
         border: `3px solid ${CYAN}`, boxShadow: `0 0 40px rgba(73,242,255,.45)`}}>
         {e.lines.map((l, i) => (
-          <div key={i} style={{fontFamily: TITLE, fontSize: i === 0 ? 86 : 64, lineHeight: 1.04, color: i === 0 ? CYAN : '#fff',
+          <div key={i} style={{fontFamily: TITLE, fontSize: Math.min(i === 0 ? 86 : 64, 1130 / l.length), whiteSpace: 'nowrap', lineHeight: 1.04, color: i === 0 ? CYAN : '#fff',
             letterSpacing: 2, textTransform: 'uppercase',
             textShadow: i === 0 ? `0 0 18px rgba(73,242,255,.9), 0 0 42px rgba(73,242,255,.55), 0 5px 0 #0A3A55` : '0 4px 0 rgba(0,0,0,.35)'}}>{l}</div>
         ))}
@@ -66,9 +72,9 @@ const Caption = ({e, f, fps}) => {
   return (
     <AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 54, opacity: o}}>
       <div style={{transform: `translateY(${(1 - p) * 60}px)`, background: NAVY + 'E6', borderRadius: 20, padding: '14px 34px 18px',
-        borderBottom: `8px solid ${col}`, maxWidth: 960, textAlign: 'center'}}>
+        borderBottom: `8px solid ${col}`, maxWidth: 960, textAlign: 'center', textWrap: 'balance', whiteSpace: 'pre-line'}}>
         <div style={{fontFamily: TITLE, fontSize: 60, lineHeight: 1.08, color: '#fff', letterSpacing: 1.5, textTransform: 'uppercase'}}>
-          {e.text.split(/(\*[^*]+\*)/).filter(Boolean).map((s, i) => s.startsWith('*')
+          {fest(e.text).split(/(\*[^*]+\*)/).filter(Boolean).map((s, i) => s.startsWith('*')
             ? <span key={i} style={{color: col}}>{s.slice(1, -1)}</span> : <span key={i}>{s}</span>)}
         </div>
       </div>
@@ -142,10 +148,11 @@ const BigX = ({e, f, fps, meta, W}) => {
   const p = pop(f, fps, e.from * fps);
   const o = out(f, e.to * fps);
   const s = 130 * p;
+  const bx = Math.max(110, Math.min(W - 110, x + (e.ox || 0))), by = Math.max(bx < 420 ? 230 : 110, Math.min(W - 300, y + (e.oy || 0))); // nie am Rand, unter dem Schild oder im Text
   const shake = f - e.from * fps < 10 ? Math.sin(f * 2.3) * 6 : 0;
   return (
     <svg width={W} height={W} style={{position: 'absolute', opacity: o}}>
-      <g transform={`translate(${x + (e.ox || 0) + shake} ${y + (e.oy || 0)}) rotate(${(1 - p) * 40})`} style={{filter: `drop-shadow(0 0 18px ${RED})`}}>
+      <g transform={`translate(${bx + shake} ${by}) rotate(${(1 - p) * 40})`} style={{filter: `drop-shadow(0 0 18px ${RED})`}}>
         <path d={`M${-s / 2} ${-s / 2} L${s / 2} ${s / 2} M${s / 2} ${-s / 2} L${-s / 2} ${s / 2}`} stroke="#fff" strokeWidth="44" strokeLinecap="round" />
         <path d={`M${-s / 2} ${-s / 2} L${s / 2} ${s / 2} M${s / 2} ${-s / 2} L${-s / 2} ${s / 2}`} stroke={RED} strokeWidth="28" strokeLinecap="round" />
       </g>
@@ -195,7 +202,7 @@ export const Uebung = ({id, script, meta}) => {
   const idx = String(Math.min(meta.frames.length - 1, f)).padStart(4, '0');
   return (
     <AbsoluteFill style={{background: NAVY}}>
-      <Img src={staticFile(`uebungen/${id}/frames/${idx}.png`)} style={{width: W, height: W}} />
+      <Img src={`${BASIS}/${id}/frames/${idx}.png`} style={{width: W, height: W}} />
       {script.elements.filter(e => e.type !== 'wipe' && active(f, fps, e)).map((e, i) => {
         const C = KINDS[e.type];
         return <C key={i} e={e} f={f} fps={fps} meta={meta} W={W} />;

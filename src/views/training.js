@@ -316,7 +316,7 @@ async function mountMedia(it) {
   box.innerHTML = `<div class="video">
       <video playsinline muted loop preload="metadata" ${reduced() ? '' : 'autoplay'} ${v.poster ? `poster="${esc(videoUrl(v.poster))}"` : ''} src="${esc(videoUrl(v.src, `${key}.mp4`))}" aria-label="Video: ${esc(it.name)}"></video>
     </div>
-    <div class="v-row"><div class="v-ctrls"><button class="round" data-v="back" aria-label="5 Sekunden zurück">${icon('back5')}</button><button class="round" data-v="play" aria-label="Pause">${icon('pause')}</button></div>
+    <div class="v-row${chapters.length > 4 ? ' many' : ''}"><div class="v-ctrls"><button class="round" data-v="back" aria-label="5 Sekunden zurück">${icon('back5')}</button><button class="round" data-v="play" aria-label="Pause">${icon('pause')}</button></div>
     ${chapters.length ? `<div class="chapters" role="group" aria-label="Schritte im Video">${chapters.map((c, k) => `<button data-ch="${k}" class="${/fehler/i.test(c.label) ? 'wrong' : ''}"><i></i><span>${esc(c.label)}</span></button>`).join('')}</div>` : ''}</div>
     ${chapters.length ? `
     <p class="ch-text" aria-live="polite"></p>` : ''}`;

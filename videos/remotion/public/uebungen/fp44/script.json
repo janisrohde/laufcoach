@@ -1,0 +1,128 @@
+{
+ "id": "fp44",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Bauchatmung",
+    "2 Minuten"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 6.05,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Hände *auf den Bauch*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.1,
+   "text": "Durch die *Nase ein* · Bauch wird weit",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.3,
+   "to": 10,
+   "text": "Langsam durch den *Mund aus*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10.2,
+   "to": 13.1,
+   "text": "*Ein* · Hände gehen hoch",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 13.3,
+   "to": 17.2,
+   "text": "*Aus* · länger als ein",
+   "color": "cyan"
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 6,
+   "anchor": "bauch",
+   "fix": true,
+   "ox": 0,
+   "oy": -90,
+   "dx": 0,
+   "dy": -110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 6.6,
+   "to": 9.8,
+   "anchor": "bauch",
+   "fix": true,
+   "ox": 0,
+   "oy": -210,
+   "dx": 0,
+   "dy": 110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 10.3,
+   "to": 13,
+   "anchor": "bauch",
+   "fix": true,
+   "ox": 0,
+   "oy": -90,
+   "dx": 0,
+   "dy": -110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.6,
+   "to": 17,
+   "anchor": "bauch",
+   "fix": true,
+   "ox": 0,
+   "oy": -210,
+   "dx": 0,
+   "dy": 110,
+   "bend": 0,
+   "color": "green"
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Rücken legen, Knie angewinkelt, Hände auf den Bauch."
+  },
+  {
+   "t": 3.0,
+   "label": "Ein",
+   "text": "Durch die Nase einatmen: Bauch und Seiten werden weit. Die Hände gehen hoch."
+  },
+  {
+   "t": 6.1,
+   "label": "Aus",
+   "text": "Langsam durch den Mund ausatmen. Der Bauch sinkt. Insgesamt 2 Minuten."
+  }
+ ]
+}

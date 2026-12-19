@@ -1,0 +1,152 @@
+{
+ "id": "xw3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Fersen-Senken",
+    "auf einem Bein"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 12.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 12.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12.3,
+   "to": 15.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.6,
+   "to": 20,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Nur die *Ballen* auf der Kante",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.4,
+   "text": "Mit *beiden* Beinen hoch",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.4,
+   "to": 5.6,
+   "text": "Anderen Fuß *anheben*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 10,
+   "text": "Ferse *4 Sek.* senken · 21, 22, 23, 24",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 10,
+   "to": 12,
+   "text": "Fuß dazu · *wieder hoch*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12.3,
+   "to": 15.3,
+   "text": "*Runterplumpsen*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.6,
+   "to": 20,
+   "text": "Langsam bis *knapp unter die Stufe*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 5.8,
+   "to": 9.4,
+   "anchor": "heelR",
+   "fix": true,
+   "ox": 130,
+   "oy": -90,
+   "dx": 0,
+   "dy": 130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13,
+   "to": 14.5,
+   "anchor": "heelR",
+   "fix": true,
+   "ox": 130,
+   "oy": -140,
+   "dx": 0,
+   "dy": 190,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13.4,
+   "to": 15,
+   "anchor": "kneeR",
+   "ox": -220,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Ballen auf die Stufenkante, Gesicht zur Treppe, Hand am Geländer."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Mit beiden Beinen hoch. Anderen Fuß hinten anheben. Ferse vom Standbein in 4 Sek. senken. Fuß wieder dazu, von vorn."
+  },
+  {
+   "t": 11.8,
+   "label": "Fehler",
+   "text": "Nicht runterplumpsen lassen."
+  },
+  {
+   "t": 15.2,
+   "label": "Nochmal",
+   "text": "Zähl „21, 22, 23, 24“. Die Ferse geht nur knapp unter die Stufe."
+  }
+ ]
+}

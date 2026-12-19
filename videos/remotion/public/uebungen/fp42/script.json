@@ -1,0 +1,146 @@
+{
+ "id": "fp42",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Vierfüßler",
+    "Knie 2 cm hoch"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 13.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 9.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 10,
+   "to": 13.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 13.6,
+   "to": 17,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Knie *unter der Hüfte*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.8,
+   "text": "Knie *2 cm* anheben",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.8,
+   "to": 9.7,
+   "text": "Rücken *gerade* · atmen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10,
+   "to": 13.3,
+   "text": "Po *zu hoch* · Rücken rund",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 13.6,
+   "to": 17,
+   "text": "Nur *knapp* über dem Boden",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 3.8,
+   "to": 6.5,
+   "anchor": "kneeR",
+   "r": 50,
+   "color": "green",
+   "label": "NUR 2 CM",
+   "lx": 170,
+   "ly": 90
+  },
+  {
+   "type": "ring",
+   "from": 14,
+   "to": 16.8,
+   "anchor": "kneeR",
+   "r": 50,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 6.6,
+   "to": 9.4,
+   "anchors": [
+    "neck",
+    "chest",
+    "P"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 11.8,
+   "to": 13.2,
+   "anchor": "chest",
+   "ox": 40,
+   "oy": -220
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Hände unter den Schultern, Knie unter der Hüfte, Zehen aufgestellt."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Knie 2 cm vom Boden anheben. Rücken gerade, ruhig atmen."
+  },
+  {
+   "t": 9.5,
+   "label": "Fehler",
+   "text": "Der Po darf nicht hochgehen, sonst wird der Rücken rund."
+  },
+  {
+   "t": 13.2,
+   "label": "Nochmal",
+   "text": "20–30 Sek. halten, 2 Runden."
+  }
+ ]
+}

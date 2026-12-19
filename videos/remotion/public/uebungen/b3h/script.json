@@ -1,0 +1,167 @@
+{
+ "id": "b3h",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Waage",
+    "mit Hantel"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.55,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.8,
+   "to": 15.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.6,
+   "to": 19,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Hantel *gegenüber* vom Standbein",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Oberkörper *vor* · Bein *zurück*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 7.4,
+   "text": "Rücken gerade wie ein *Brett*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.4,
+   "to": 9.6,
+   "text": "Hantel hängt *gerade runter*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9.6,
+   "to": 11.5,
+   "text": "Hoch mit dem *Po*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.8,
+   "to": 15.3,
+   "text": "Hüfte dreht *nach oben auf*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.6,
+   "to": 19,
+   "text": "Eine Linie: *Kopf bis Ferse*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.3,
+   "to": 15,
+   "anchor": "hipR",
+   "fix": true,
+   "ox": 110,
+   "oy": 30,
+   "dx": 0,
+   "dy": -130,
+   "bend": 40,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 5.2,
+   "to": 6.2,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeR",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 17.1,
+   "to": 18.4,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeR",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.8,
+   "to": 15.2,
+   "anchor": "chest",
+   "ox": -10,
+   "oy": -230
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Frei auf ein Bein stellen. Stehst du links, ist die Hantel rechts."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Oberkörper langsam nach vorn kippen, freies Bein gerade nach hinten. Die Hantel hängt gerade runter."
+  },
+  {
+   "t": 11.3,
+   "label": "Fehler",
+   "text": "Die Hüfte vom freien Bein darf nicht nach oben aufdrehen."
+  },
+  {
+   "t": 15.2,
+   "label": "Nochmal",
+   "text": "Rücken wie ein Brett, Zehen vom freien Bein zeigen zum Boden. Nur so weit, wie es ruhig geht."
+  }
+ ]
+}

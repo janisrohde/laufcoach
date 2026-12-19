@@ -1,3 +1,22 @@
+# Übungsvideos der Laufcoach-App (Stand 19.12.2026)
+
+Alle Übungen der App haben ein Video. `npm test` (tests/videos.test.js) meldet jede Übung ohne Video.
+
+## Ein Video ändern oder neu bauen
+1. Übung beschreiben: `blender2/exercises/set_*.py` (Posen, Kamera, Texte in einem Eintrag `EX['id']`; Werkzeug: `blender2/fig.py`, Drehbuch: `blender2/skript.py`)
+2. Vorschau: `bash pv.sh id1,id2 [sekunden]` → `blender2/test/sheet.jpg`
+3. Alle Bilder: `bash voll.sh id1,id2` (ca. 5 Bilder/s auf der RTX 3080)
+4. Einmal pro Sitzung in `remotion/`: `node bilder-server.mjs` (laufen lassen) und `npx remotion bundle src/index.jsx --out-dir=out/bundle_neu --public-dir=<leerer Ordner>`
+5. Beschriften: `bash rem.sh id1 id2` (ca. 20 s) → Kontaktbogen `remotion/check/<id>_sheet.jpg` ansehen
+6. In die App: `python export2.py id1 id2` → `public/videos/` + `index.json`
+
+Nur Text oder Pfeile geändert? Statt Schritt 3 reicht `run2.py -- id meta`.
+Die ersten Videos (A1, A2, A3, A4, A6, A7, B2) stammen aus `blender2/run.py` + `mk.sh` + `export_app.py`.
+
+---
+
+# Alt: erster Test (Fußkreise)
+
 # Erklärvideo-Pipeline (Blender -> Remotion -> FFmpeg)
 
 Ergebnis: `final.mp4` (1080x1080, 30 fps, H.264, 9.6 s, ca. 0.9 MB).

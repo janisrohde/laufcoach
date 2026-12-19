@@ -1,0 +1,102 @@
+{
+ "id": "fp63",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Im Schritt",
+    "rudern und drücken"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.95,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "*Ausfallschritt* · Band auf Brusthöhe",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.4,
+   "text": "Bein rechts *vorn* · rechts *ziehen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.4,
+   "to": 9.7,
+   "text": "Langsam *zurück* · Rumpf fest",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10.2,
+   "to": 13.6,
+   "text": "Bein rechts *hinten* · rechts *drücken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 13.6,
+   "to": 17.2,
+   "text": "Arm und Bein *wie beim Laufen*",
+   "color": "cyan"
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5,
+   "anchor": "elbowR",
+   "fix": true,
+   "ox": 30,
+   "oy": 60,
+   "dx": -170,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 10.7,
+   "to": 12.4,
+   "anchor": "handR",
+   "fix": true,
+   "ox": 50,
+   "oy": -70,
+   "dx": 170,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Ausfallschritt, Band auf Brusthöhe am Türanker, leicht gespannt."
+  },
+  {
+   "t": 3.0,
+   "label": "Rudern",
+   "text": "Gesicht zur Tür: Zieh mit dem Arm der Seite, deren Bein vorne steht. Langsam zurück."
+  },
+  {
+   "t": 10.0,
+   "label": "Drücken",
+   "text": "Rücken zur Tür: Drück mit dem Arm der Seite, deren Bein hinten steht. Rumpf fest."
+  }
+ ]
+}

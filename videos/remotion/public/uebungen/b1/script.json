@@ -1,6 +1,5 @@
 {
  "id": "b1",
- "plan": "B1 Auf einem Bein stehen",
  "elements": [
   {
    "type": "title",
@@ -12,133 +11,158 @@
    ]
   },
   {
-   "type": "caption",
-   "from": 0.6,
-   "to": 2.8,
-   "text": "Neben die *Wand* · barfuß",
+   "type": "wipe",
+   "at": 2.85,
    "color": "cyan"
   },
   {
    "type": "wipe",
-   "at": 3.0,
-   "color": "cyan"
+   "at": 11.65,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.15,
+   "color": "green"
   },
   {
    "type": "badge",
-   "from": 3.2,
+   "from": 3.0,
    "to": 11.6,
    "kind": "RICHTIG"
   },
   {
+   "type": "badge",
+   "from": 11.9,
+   "to": 15.1,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.4,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
    "type": "caption",
-   "from": 3.2,
-   "to": 5.6,
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Barfuß neben die *Wand*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.5,
    "text": "Anderes Knie *leicht* hoch",
    "color": "green"
   },
   {
    "type": "caption",
-   "from": 5.6,
-   "to": 8.4,
+   "from": 5.5,
+   "to": 8.2,
    "text": "Große Zehe *in den Boden*",
    "color": "green"
   },
   {
-   "type": "ring",
-   "from": 5.8,
-   "to": 8.4,
-   "anchor": "zeh",
-   "r": 34,
-   "color": "green",
-   "label": "ZEHEN BLEIBEN LANG",
-   "lx": -170,
-   "ly": -90
-  },
-  {
-   "type": "line",
-   "from": 8.4,
-   "to": 11.4,
-   "anchors": [
-    "huefte_r",
-    "huefte_l"
-   ],
-   "color": "green",
-   "label": "BECKEN WIE EIN TABLETT",
-   "ly": -110
-  },
-  {
    "type": "caption",
-   "from": 8.4,
+   "from": 8.2,
    "to": 11.6,
    "text": "Still halten · *nichts kippt*",
    "color": "cyan"
   },
   {
-   "type": "wipe",
-   "at": 11.7,
-   "color": "red"
-  },
-  {
-   "type": "badge",
-   "from": 11.9,
-   "to": 15.4,
-   "kind": "FALSCH"
-  },
-  {
    "type": "caption",
    "from": 11.9,
-   "to": 15.4,
+   "to": 15.1,
    "text": "Hüfte schiebt *zur Seite raus*",
    "color": "red"
   },
   {
+   "type": "caption",
+   "from": 15.4,
+   "to": 18,
+   "text": "Hüfte *über dem Fuß*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 6.1,
+   "to": 7.8,
+   "anchor": "zeh",
+   "r": 70,
+   "color": "green",
+   "label": "ZEHEN BLEIBEN LANG",
+   "lx": 0,
+   "ly": -200
+  },
+  {
    "type": "arrow",
-   "from": 12.2,
-   "to": 14.6,
-   "anchor": "huefte_r",
+   "from": 12.5,
+   "to": 14.8,
+   "anchor": "seiteR",
    "fix": true,
-   "ox": 20,
+   "ox": 30,
    "oy": 0,
-   "dx": -150,
+   "dx": -140,
    "dy": 0,
    "bend": 0,
    "color": "red"
   },
   {
    "type": "line",
-   "from": 12.6,
-   "to": 15.2,
+   "from": 8.9,
+   "to": 11.4,
    "anchors": [
-    "huefte_r",
-    "huefte_l"
+    "hipR",
+    "hipL"
    ],
-   "color": "red"
+   "color": "green",
+   "label": "BECKEN WIE EIN TABLETT",
+   "lx": 0,
+   "ly": -110
+  },
+  {
+   "type": "line",
+   "from": 12.9,
+   "to": 15,
+   "anchors": [
+    "hipR",
+    "hipL"
+   ],
+   "color": "red",
+   "lx": 0,
+   "ly": 0
   },
   {
    "type": "x",
-   "from": 13.2,
-   "to": 15.2,
-   "anchor": "huefte_l",
-   "ox": 200,
-   "oy": -170
+   "from": 13.3,
+   "to": 15,
+   "anchor": "chest",
+   "ox": -230,
+   "oy": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Neben die Wand stellen, Finger an die Wand, anderes Knie leicht hoch."
   },
   {
-   "type": "wipe",
-   "at": 15.5,
-   "color": "green"
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Kurzer Fuß: Zehen bleiben lang, große Zehe drückt leicht in den Boden. Still halten."
   },
   {
-   "type": "badge",
-   "from": 15.7,
-   "to": 18.0,
-   "kind": "RICHTIG"
+   "t": 11.4,
+   "label": "Fehler",
+   "text": "Die Hüfte vom Standbein darf nicht zur Seite rausschieben."
   },
   {
-   "type": "caption",
-   "from": 15.7,
-   "to": 18.0,
-   "text": "Hüfte *über dem Fuß* · Becken gerade",
-   "color": "green"
+   "t": 15.0,
+   "label": "Nochmal",
+   "text": "Hüfte über dem Fuß, Becken gerade wie ein Tablett."
   }
  ]
 }

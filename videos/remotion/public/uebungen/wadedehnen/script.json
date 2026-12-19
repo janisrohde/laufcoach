@@ -1,0 +1,124 @@
+{
+ "id": "wadedehnen",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Wade dehnen",
+    "an der Wand"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 3.35,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.15,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 3.2,
+   "text": "Ein Bein *weit nach hinten*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.7,
+   "to": 6.4,
+   "text": "Hinteres Knie *gestreckt*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.4,
+   "to": 9.1,
+   "text": "*30 Sek.* · Ferse bleibt unten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.6,
+   "to": 12.8,
+   "text": "Hinteres Knie *leicht beugen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 12.8,
+   "to": 16.5,
+   "text": "*30 Sek.* · nicht wippen",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 6.6,
+   "to": 9,
+   "anchor": "heelR",
+   "r": 48,
+   "color": "green",
+   "label": "BLEIBT AM BODEN",
+   "lx": 60,
+   "ly": -150
+  },
+  {
+   "type": "ring",
+   "from": 12.9,
+   "to": 16.2,
+   "anchor": "heelR",
+   "r": 48,
+   "color": "green",
+   "label": "BLEIBT AM BODEN",
+   "lx": 60,
+   "ly": -150
+  },
+  {
+   "type": "line",
+   "from": 4.4,
+   "to": 6.3,
+   "anchors": [
+    "hipR",
+    "kneeR",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 10.8,
+   "to": 12.6,
+   "anchors": [
+    "hipR",
+    "kneeR",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Hände an die Wand, ein Bein weit nach hinten. Die Ferse bleibt am Boden."
+  },
+  {
+   "t": 3.4,
+   "label": "Gestreckt",
+   "text": "Hinteres Knie gestreckt: 30 Sek. halten."
+  },
+  {
+   "t": 9.2,
+   "label": "Gebeugt",
+   "text": "Hinteres Knie leicht beugen, Ferse bleibt unten: 30 Sek. halten. Nur angenehm ziehen, nicht wippen. Dann das andere Bein."
+  }
+ ]
+}

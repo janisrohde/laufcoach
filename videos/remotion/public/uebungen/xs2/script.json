@@ -1,0 +1,172 @@
+{
+ "id": "xs2",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Arme nach außen",
+    "drehen mit Band"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Ellbogen *am Bauch* · Hände nach oben",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.8,
+   "text": "Unterarme *nach außen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.8,
+   "to": 6,
+   "text": "*1 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6,
+   "to": 7.8,
+   "text": "Langsam *zurück*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 7.8,
+   "to": 10.7,
+   "text": "Ellbogen *bleiben am Körper*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.3,
+   "text": "Oberkörper *dreht mit*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 18,
+   "text": "Wie ein *Scheibenwischer*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8,
+   "to": 10.5,
+   "anchor": "elbowL",
+   "r": 55,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "ring",
+   "from": 8,
+   "to": 10.5,
+   "anchor": "elbowR",
+   "r": 55,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "handL",
+   "fix": true,
+   "ox": 30,
+   "oy": 70,
+   "dx": 120,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "handR",
+   "fix": true,
+   "ox": -30,
+   "oy": 70,
+   "dx": -120,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 12.8,
+   "to": 14.2,
+   "anchor": "chest",
+   "ox": -280,
+   "oy": 40
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Band mit beiden Händen halten, Handflächen nach oben. Ellbogen am Bauch, rechtwinklig gebeugt."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Beide Unterarme nach außen drehen, wie ein Scheibenwischer. 1 Sek. halten, langsam zurück."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Der Oberkörper darf nicht mitdrehen."
+  },
+  {
+   "t": 14.2,
+   "label": "Nochmal",
+   "text": "Die Ellbogen bleiben die ganze Zeit am Körper."
+  }
+ ]
+}

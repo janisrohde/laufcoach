@@ -1,0 +1,145 @@
+{
+ "id": "xz1",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Große Zehe",
+    "in den Boden drücken"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 17.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Barfuß · Hand an die *Wand*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Große Zehe *fest drücken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 8.2,
+   "text": "*5 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.2,
+   "to": 10.7,
+   "text": "Andere Zehen *locker*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.3,
+   "text": "Zehen *krallen* sich ein",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 17.5,
+   "text": "Nur die *große Zehe* drückt",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.6,
+   "to": 8,
+   "anchor": "gz",
+   "fix": true,
+   "ox": 0,
+   "oy": -230,
+   "dx": 0,
+   "dy": 130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 15,
+   "to": 17.3,
+   "anchor": "gz",
+   "fix": true,
+   "ox": 0,
+   "oy": -230,
+   "dx": 0,
+   "dy": 130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 12.8,
+   "to": 14.2,
+   "anchor": "ankleR",
+   "ox": -230,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Barfuß hinstellen, Füße hüftbreit, eine Hand an der Wand."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Die große Zehe fest in den Boden drücken. 5 Sek. halten, locker lassen."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Die Zehen dürfen nicht krallen."
+  },
+  {
+   "t": 14.2,
+   "label": "Nochmal",
+   "text": "Nur die große Zehe drückt, die anderen bleiben locker. Dann der andere Fuß."
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "id": "xs1",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Band",
+    "auseinanderziehen"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Band *vor der Brust* · Arme lang",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "*Auseinanderziehen* bis zur Brust",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 7.6,
+   "text": "Langsam *zurück*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 7.6,
+   "to": 10.7,
+   "text": "Schultern bleiben *unten*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.3,
+   "text": "Rücken im *Hohlkreuz*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 18,
+   "text": "Schulterblätter *zusammen*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "handL",
+   "fix": true,
+   "ox": 40,
+   "oy": -70,
+   "dx": 130,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "handR",
+   "fix": true,
+   "ox": -40,
+   "oy": -70,
+   "dx": -130,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 12.8,
+   "to": 14.2,
+   "anchor": "chest",
+   "ox": -260,
+   "oy": 60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Gerade hinstellen, Band vor der Brust, Arme gestreckt."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Band bis zur Brust auseinanderziehen, Schulterblätter zusammen. Langsam zurück."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Kein Hohlkreuz machen."
+  },
+  {
+   "t": 14.2,
+   "label": "Nochmal",
+   "text": "Schultern bleiben unten, Bauch fest, Arme lang."
+  }
+ ]
+}

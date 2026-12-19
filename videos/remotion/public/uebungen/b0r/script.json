@@ -1,0 +1,134 @@
+{
+ "id": "b0r",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Start",
+    "Rücken und Schultern"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 6.65,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 13.75,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 18.75,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 23.75,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Stuhl und *Besenstiel* bereit",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.7,
+   "text": "Bein 10× *schwingen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7,
+   "to": 9.5,
+   "text": "10 *Armkreise*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.6,
+   "to": 11.6,
+   "text": "10 *halbe* Kniebeugen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.7,
+   "to": 13.8,
+   "text": "10 *Hüftkreise*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 15,
+   "to": 18.8,
+   "text": "Kurzer Fuß · *Bogen hoch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 19.1,
+   "to": 23.8,
+   "text": "Nur die *Brust dreht* · Becken bleibt",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 24.2,
+   "to": 27.6,
+   "text": "Arme als *W* an die Wand",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 27.8,
+   "to": 31,
+   "text": "Schultern *weg von den Ohren*",
+   "color": "cyan"
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Neben die Wand. Stuhl und Besenstiel liegen bereit."
+  },
+  {
+   "t": 3.0,
+   "label": "Beine",
+   "text": "Jedes Bein 10× vor und zurück schwingen."
+  },
+  {
+   "t": 6.7,
+   "label": "Kreise",
+   "text": "10 Armkreise, 10 halbe Kniebeugen, 10 Hüftkreise."
+  },
+  {
+   "t": 13.8,
+   "label": "Fuß",
+   "text": "Auf dem Stuhl: kurzer Fuß, 5× 5 Sek. je Fuß. Zehen nicht krallen."
+  },
+  {
+   "t": 18.8,
+   "label": "Drehen",
+   "text": "Besenstiel hinten quer auf die Schultern. 1 min langsam links und rechts drehen. Der Bauchnabel zeigt nach vorn, nur die Brust dreht."
+  },
+  {
+   "t": 23.8,
+   "label": "Wand",
+   "text": "Rücken an die Wand, Arme als W. Schulterblätter nach hinten unten ziehen, 3 Sek. halten, 1 min lang."
+  }
+ ]
+}

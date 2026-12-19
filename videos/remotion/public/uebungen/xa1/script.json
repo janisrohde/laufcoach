@@ -1,0 +1,139 @@
+{
+ "id": "xa1",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Fuß nach außen",
+    "gegen das Band"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.65,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.3,
+   "to": 14.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.9,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Tischbein *links* neben dem Fuß",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4,
+   "text": "Spitze *leicht runter*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4,
+   "to": 5.6,
+   "text": "Fuß *nach außen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 8.4,
+   "text": "*3 Sek.* langsam zurück",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 8.4,
+   "to": 11,
+   "text": "Knie bleibt *ruhig*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.6,
+   "text": "Das *ganze Bein* dreht mit",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.9,
+   "to": 18.5,
+   "text": "Nur der *Fuß* bewegt sich",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 4,
+   "to": 5.6,
+   "anchor": "toeR",
+   "fix": true,
+   "ox": -30,
+   "oy": -40,
+   "dx": -170,
+   "dy": 20,
+   "bend": -30,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 13,
+   "to": 14.5,
+   "anchor": "kneeR",
+   "ox": -230,
+   "oy": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Boden setzen, rechtes Bein lang. Das Tischbein steht links neben dem rechten Fuß. Schlaufe um die Fußmitte, Band leicht gespannt."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Fußspitze leicht runter, dann den Fuß nach außen drehen, weg vom Tischbein. 3 Sek. langsam zurück."
+  },
+  {
+   "t": 10.8,
+   "label": "Fehler",
+   "text": "Nicht das ganze Bein mitdrehen."
+  },
+  {
+   "t": 14.5,
+   "label": "Nochmal",
+   "text": "Das Knie bleibt ruhig, nur der Fuß bewegt sich. Danach umsetzen für links."
+  }
+ ]
+}

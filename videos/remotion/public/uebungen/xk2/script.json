@@ -1,0 +1,155 @@
+{
+ "id": "xk2",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Bein heben",
+    "in Seitlage"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.65,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.3,
+   "to": 14.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.9,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Unteres Bein *krumm* · oberes *lang*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Oberes Bein *nach hinten hoch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 8.6,
+   "text": "*3 Sek.* langsam ablegen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.6,
+   "to": 11,
+   "text": "Fußspitze zeigt *nach vorn*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.6,
+   "text": "Becken *kippt nach hinten*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.9,
+   "to": 18.5,
+   "text": "Becken *still* · Fuß nach vorn",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 9.2,
+   "to": 10.9,
+   "anchor": "toeR",
+   "r": 50,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5.2,
+   "anchor": "ankleR",
+   "fix": true,
+   "ox": 40,
+   "oy": -20,
+   "dx": 0,
+   "dy": -150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.5,
+   "to": 14.4,
+   "anchor": "hipR",
+   "fix": true,
+   "ox": -30,
+   "oy": -60,
+   "dx": 130,
+   "dy": -60,
+   "bend": -50,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13,
+   "to": 14.5,
+   "anchor": "chest",
+   "ox": 0,
+   "oy": -230
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf die linke Seite legen, Kopf auf den Arm. Unteres Bein beugen, oberes strecken, ein kleines bisschen nach hinten."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Oberes Bein leicht nach hinten und hoch heben, 1 Sek. halten, in 3 Sek. ablegen."
+  },
+  {
+   "t": 10.8,
+   "label": "Fehler",
+   "text": "Das Becken darf nicht nach hinten kippen."
+  },
+  {
+   "t": 14.5,
+   "label": "Nochmal",
+   "text": "Die Fußspitze zeigt nach vorn, nicht zur Decke. Dann andere Seite."
+  }
+ ]
+}

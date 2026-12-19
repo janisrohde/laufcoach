@@ -1,0 +1,155 @@
+{
+ "id": "xh3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Brücke",
+    "mit Marschieren"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.65,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.3,
+   "to": 14.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.9,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Füße aufstellen · *Becken hoch*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Ein *Knie* anheben",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 8.2,
+   "text": "Absetzen · dann das *andere*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.2,
+   "to": 11,
+   "text": "Becken bleibt *oben und gerade*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.6,
+   "text": "Rücken im *Hohlkreuz*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.9,
+   "to": 18.5,
+   "text": "Po fest · *nichts kippt*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 12.6,
+   "to": 14.4,
+   "anchor": "kreuz",
+   "r": 65,
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": -90,
+   "oy": 0,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 8.6,
+   "to": 10.8,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.1,
+   "to": 14.5,
+   "anchor": "chest",
+   "ox": 100,
+   "oy": -210
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Rücken legen, Füße aufstellen, Becken hochheben."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Ein Knie anheben, Becken bleibt gerade. Fuß absetzen, dann das andere Knie. Ruhig weiteratmen."
+  },
+  {
+   "t": 10.8,
+   "label": "Fehler",
+   "text": "Kein Hohlkreuz machen."
+  },
+  {
+   "t": 14.5,
+   "label": "Nochmal",
+   "text": "Das Becken kippt nicht zur Seite. Es bleibt oben, wie ein Tisch."
+  }
+ ]
+}

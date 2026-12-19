@@ -1,0 +1,178 @@
+{
+ "id": "b5",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Liegestütz",
+    "an der Stufe"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.75,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.3,
+   "to": 14.7,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Hände auf *Stufe oder Sofa*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5,
+   "text": "Brust in *2 Sek. zur Kante*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5,
+   "to": 6,
+   "text": "Unten *1 Sek.*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6,
+   "to": 7.8,
+   "text": "*Wegdrücken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.8,
+   "to": 11,
+   "text": "Gerade wie ein *Brett*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.7,
+   "text": "Po *hängt durch*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15,
+   "to": 18.5,
+   "text": "Kopf, Po, Fersen: *eine Linie*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "chest",
+   "fix": true,
+   "ox": -10,
+   "oy": -190,
+   "dx": 0,
+   "dy": 110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.6,
+   "to": 14.4,
+   "anchor": "P",
+   "fix": true,
+   "ox": 0,
+   "oy": -190,
+   "dx": 0,
+   "dy": 120,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 8,
+   "to": 10.8,
+   "anchors": [
+    "neck",
+    "P",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 12.9,
+   "to": 14.5,
+   "anchors": [
+    "neck",
+    "P",
+    "ankleR"
+   ],
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.2,
+   "to": 14.6,
+   "anchor": "P",
+   "ox": -230,
+   "oy": -250
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Hände schulterbreit auf Stufe oder Sofa, Füße nach hinten. Ab Woche 9 auf dem Boden."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Brust in 2 Sek. zur Kante senken, 1 Sek. unten, wieder wegdrücken."
+  },
+  {
+   "t": 10.8,
+   "label": "Fehler",
+   "text": "Der Po darf nicht durchhängen und nicht hochstehen."
+  },
+  {
+   "t": 14.6,
+   "label": "Nochmal",
+   "text": "Kopf, Po und Fersen in einer Linie. Ellbogen zeigen schräg nach hinten."
+  }
+ ]
+}

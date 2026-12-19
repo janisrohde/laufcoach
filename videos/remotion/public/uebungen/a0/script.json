@@ -1,0 +1,120 @@
+{
+ "id": "a0",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Aufwärmen",
+    "Beine und Füße"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 7.05,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 15.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 23.95,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Barfuß · Hand an die *Wand*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.1,
+   "to": 7,
+   "text": "10× hoch auf die *Zehen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.3,
+   "to": 11,
+   "text": "10× *Fußspitzen hoch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 15.9,
+   "text": "10 *halbe* Kniebeugen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 16.2,
+   "to": 20.2,
+   "text": "Bein 10× *vor und zurück*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 20.4,
+   "to": 23.8,
+   "text": "Dann 10× *zur Seite*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 24.4,
+   "to": 31.6,
+   "text": "Große Zehe hoch · dann die *kleinen*",
+   "color": "green"
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Barfuß neben die Wand, eine Hand an der Wand, Füße hüftbreit."
+  },
+  {
+   "t": 2.9,
+   "label": "Zehen",
+   "text": "10× langsam auf die Zehen hoch und wieder runter."
+  },
+  {
+   "t": 7.1,
+   "label": "Spitzen",
+   "text": "10× beide Fußspitzen hoch. Die Fersen bleiben am Boden."
+  },
+  {
+   "t": 11.1,
+   "label": "Knie",
+   "text": "10 halbe Kniebeugen: Po nach hinten, als ob du dich auf einen hohen Hocker setzt. Nicht zu schnell, nicht zu tief."
+  },
+  {
+   "t": 16.0,
+   "label": "Schwung",
+   "text": "Jedes Bein 10× locker vor und zurück, dann 10× zur Seite."
+  },
+  {
+   "t": 24.0,
+   "label": "Zeh",
+   "text": "Nur die große Zehe hoch, dann nur die 4 kleinen. Je 10× pro Fuß."
+  }
+ ]
+}

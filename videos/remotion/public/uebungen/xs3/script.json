@@ -1,0 +1,145 @@
+{
+ "id": "xs3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Y und T",
+    "in Bauchlage"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.05,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.65,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.3,
+   "to": 14.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.9,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Stirn aufs *Handtuch* · Daumen hoch",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 6.2,
+   "text": "Arme als *Y* hoch · *2 Sek.*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.2,
+   "to": 8,
+   "text": "*Ablegen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 8,
+   "to": 11,
+   "text": "Arme als *T* hoch",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.6,
+   "text": "*Kopf* hochreißen",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.9,
+   "to": 18.5,
+   "text": "Nacken *lang* · Blick zum Boden",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5,
+   "anchor": "handR",
+   "fix": true,
+   "ox": -30,
+   "oy": -30,
+   "dx": 0,
+   "dy": -110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5,
+   "anchor": "handL",
+   "fix": true,
+   "ox": 30,
+   "oy": -30,
+   "dx": 0,
+   "dy": -110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 13.1,
+   "to": 14.5,
+   "anchor": "head",
+   "ox": 0,
+   "oy": -200
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Bauch legen, Stirn auf ein Handtuch, Daumen nach oben."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Arme als Y leicht vom Boden heben, 2 Sek. halten, ablegen. Dann als T heben und langsam ablegen."
+  },
+  {
+   "t": 10.8,
+   "label": "Fehler",
+   "text": "Den Kopf nicht hochreißen."
+  },
+  {
+   "t": 14.5,
+   "label": "Nochmal",
+   "text": "Der Nacken bleibt lang, du schaust zum Boden. Y und T zusammen sind 1 Wiederholung."
+  }
+ ]
+}

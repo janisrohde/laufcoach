@@ -1,0 +1,142 @@
+{
+ "id": "b5p",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Drücken",
+    "mit Band"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "*Rücken* zur Tür · Band auf Brusthöhe",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Band *nach vorn* drücken",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 7.6,
+   "text": "In *2 Sek.* zurück",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 7.6,
+   "to": 10.7,
+   "text": "Bauch fest · *Becken dreht nicht*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.3,
+   "text": "Rücken geht ins *Hohlkreuz*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 18,
+   "text": "Rücken *gerade* · Schulter unten",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 12.5,
+   "to": 14.2,
+   "anchor": "kreuz",
+   "r": 60,
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.8,
+   "anchor": "handR",
+   "fix": true,
+   "ox": 40,
+   "oy": -70,
+   "dx": 170,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 12.9,
+   "to": 14.3,
+   "anchor": "chest",
+   "ox": -190,
+   "oy": -180
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Rücken zum Türanker, Band in einer Hand auf Brusthöhe, leicht gespannt. Ein Fuß vorn, einer hinten."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Band nach vorn drücken, bis der Arm gerade ist. In 2 Sek. zurück."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Beim Drücken nicht ins Hohlkreuz gehen."
+  },
+  {
+   "t": 14.2,
+   "label": "Nochmal",
+   "text": "Bauch fest, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "po",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Po seitlich",
+    "mit dem Tennisball"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 7.949999999999999,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Auf die Seite · *Unterarm* stützt",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 7.9,
+   "text": "Ball an die *seitliche Hosentasche*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.3,
+   "to": 12.2,
+   "text": "Nur *2–3 cm* vor und zurück",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 12.2,
+   "to": 16,
+   "text": "*2 Minuten* · dann andere Seite",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 4.6,
+   "to": 7.8,
+   "anchor": "bp",
+   "r": 62,
+   "color": "green",
+   "label": "BALL HIER",
+   "lx": 0,
+   "ly": -250
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf die rechte Seite legen, auf den rechten Unterarm stützen. Linker Fuß steht vor dem rechten Knie."
+  },
+  {
+   "t": 3.0,
+   "label": "Stelle",
+   "text": "Ball unter die Seite vom Po: eine Handbreit unter dem harten Hüftknochen, da wo seitlich die Hosentasche ist."
+  },
+  {
+   "t": 8.0,
+   "label": "Rollen",
+   "text": "Auf den Ball sinken lassen, nur 2–3 cm vor und zurück. Nach 2 min andere Seite."
+  }
+ ]
+}

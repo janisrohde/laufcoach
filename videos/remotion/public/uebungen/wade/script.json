@@ -1,0 +1,87 @@
+{
+ "id": "wade",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Wade",
+    "mit der Rolle"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.75,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Rolle *unter die Wade*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.5,
+   "text": "Langsam *von der Ferse …*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.5,
+   "to": 9.7,
+   "text": "*… bis unters Knie* und zurück",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 10.1,
+   "to": 13.6,
+   "text": "Feste Stelle · *20–30 Sek.* bleiben",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 13.6,
+   "to": 17.5,
+   "text": "Dabei den *Fuß kreisen*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 10.6,
+   "to": 13.4,
+   "anchor": "calfR",
+   "r": 60,
+   "color": "green",
+   "label": "FESTE STELLE",
+   "lx": -60,
+   "ly": -210
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Boden setzen, Rolle unter eine Wade, Hände hinter dir aufstützen."
+  },
+  {
+   "t": 3.0,
+   "label": "Rollen",
+   "text": "Langsam von der Ferse bis kurz unter das Knie rollen."
+  },
+  {
+   "t": 9.8,
+   "label": "Bleiben",
+   "text": "An einer festen Stelle 20–30 Sek. bleiben und den Fuß langsam kreisen. Dann das andere Bein, je 2 min."
+  }
+ ]
+}

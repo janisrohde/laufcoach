@@ -1,0 +1,139 @@
+{
+ "id": "xa3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Stern-Tippen",
+    "auf einem Bein"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.55,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.15,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.8,
+   "to": 15.1,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.4,
+   "to": 19,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Auf *ein Bein* · Hände an die Hüfte",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5,
+   "text": "*Vorn* antippen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5,
+   "to": 7,
+   "text": "Zur *Seite*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7,
+   "to": 9.2,
+   "text": "Schräg nach *hinten*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.2,
+   "to": 11.5,
+   "text": "Immer zurück *zur Mitte*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.8,
+   "to": 15.1,
+   "text": "Gewicht auf dem *Tippfuß*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.4,
+   "to": 19,
+   "text": "Nur *ganz leicht* tippen",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.8,
+   "to": 14.6,
+   "anchor": "kneeL",
+   "fix": true,
+   "ox": 150,
+   "oy": -90,
+   "dx": 0,
+   "dy": 150,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13.4,
+   "to": 14.9,
+   "anchor": "chest",
+   "ox": 240,
+   "oy": 60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Neben die Wand auf das rechte Bein stellen, Hände an die Hüfte, Standknie leicht beugen."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Mit dem freien Fuß nach vorn tippen, zur Seite, dann schräg nach hinten. Jedes Mal zurück zur Mitte. Das ist 1 Runde."
+  },
+  {
+   "t": 11.3,
+   "label": "Fehler",
+   "text": "Nicht mit dem Tippfuß abstützen."
+  },
+  {
+   "t": 15.0,
+   "label": "Nochmal",
+   "text": "Nur ganz leicht antippen. Standknie über dem 2. Zeh, Ferse bleibt am Boden."
+  }
+ ]
+}

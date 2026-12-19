@@ -1,0 +1,145 @@
+{
+ "id": "fp39",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Unterarmstütz",
+    "Plank"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.55,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 13.55,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 9.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 9.8,
+   "to": 13.5,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 13.8,
+   "to": 17,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Ellbogen *unter die Schultern*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.6,
+   "text": "Gerade wie ein *Brett*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 9.5,
+   "text": "Bauch fest · *ruhig atmen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9.8,
+   "to": 11.7,
+   "text": "Po *zu hoch*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 11.7,
+   "to": 13.5,
+   "text": "Po *hängt durch*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 13.8,
+   "to": 17,
+   "text": "*20–30 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 4.2,
+   "to": 9.2,
+   "anchors": [
+    "neck",
+    "P",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 14.4,
+   "to": 16.8,
+   "anchors": [
+    "neck",
+    "P",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 10.9,
+   "to": 13.4,
+   "anchor": "P",
+   "ox": 220,
+   "oy": -190
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Unterarme auf den Boden, Ellbogen unter den Schultern."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Körper gerade wie ein Brett. Bauch fest, ruhig weiteratmen."
+  },
+  {
+   "t": 9.3,
+   "label": "Fehler",
+   "text": "Der Po darf nicht zu hoch sein und nicht durchhängen."
+  },
+  {
+   "t": 13.4,
+   "label": "Nochmal",
+   "text": "20–30 Sek. halten, 2 Runden."
+  }
+ ]
+}

@@ -1,0 +1,119 @@
+{
+ "id": "xi3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Zehengang",
+    "Fersen zusammen"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.95,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.55,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.899999999999999,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.2,
+   "to": 14.5,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.8,
+   "to": 18.2,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Auf die *Zehen* · Fersen zusammen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.6,
+   "text": "Kleine Schritte auf den *Zehen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 8.3,
+   "text": "Fersen *hoch* und *zur Mitte*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.3,
+   "to": 10.8,
+   "text": "Gewicht auf der *großen Zehe*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.2,
+   "to": 14.5,
+   "text": "Füße rollen *nach außen*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.8,
+   "to": 18.2,
+   "text": "Druck auf der *großen Zehe*",
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 12.8,
+   "to": 14.3,
+   "anchor": "ankleR",
+   "ox": -250,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Barfuß auf die Zehen stellen. Die Fersen berühren sich fast."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Auf den Zehen gehen. Fersen hoch und zur Mitte halten."
+  },
+  {
+   "t": 10.7,
+   "label": "Fehler",
+   "text": "Die Füße dürfen nicht nach außen rollen."
+  },
+  {
+   "t": 14.4,
+   "label": "Nochmal",
+   "text": "Das Gewicht liegt auf dem Ballen der großen Zehe. Dann kurz Pause."
+  }
+ ]
+}

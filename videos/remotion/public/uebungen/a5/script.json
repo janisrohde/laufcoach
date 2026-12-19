@@ -1,0 +1,141 @@
+{
+ "id": "a5",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Seitschritte",
+    "mit Band"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.85,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.799999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.1,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Band *über die Knöchel*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Schritt *zur Seite*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 7.4,
+   "text": "Band bleibt *gespannt*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.4,
+   "to": 10.7,
+   "text": "Fußspitzen *nach vorn* wie Schienen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.8,
+   "text": "Füße *wie eine Ente* · Knie fallen rein",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.1,
+   "to": 18,
+   "text": "Füße gerade · *Band auf Zug*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 1.2,
+   "to": 2.8,
+   "anchor": "ankleL",
+   "r": 46,
+   "color": "green",
+   "label": "BAND HIER",
+   "lx": 130,
+   "ly": -130
+  },
+  {
+   "type": "ring",
+   "from": 8.2,
+   "to": 10.4,
+   "anchor": "seiteL",
+   "r": 50,
+   "color": "green",
+   "label": "HIER BRENNT ES",
+   "lx": 130,
+   "ly": -120
+  },
+  {
+   "type": "x",
+   "from": 12.6,
+   "to": 14.6,
+   "anchor": "bauch",
+   "ox": 260,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Kleines Band knapp über die Knöchel. Füße hüftbreit, Knie leicht beugen, Po etwas nach hinten."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Schritt zur Seite, anderen Fuß nur so weit nachziehen, dass das Band gespannt bleibt. Erst rechts, dann zurück."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Fußspitzen nicht nach außen drehen, Knie nicht nach innen fallen lassen."
+  },
+  {
+   "t": 14.7,
+   "label": "Nochmal",
+   "text": "Füße zeigen nach vorn, Knie über den Füßen. Es brennt außen an der Hüfte."
+  }
+ ]
+}

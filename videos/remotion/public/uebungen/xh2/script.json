@@ -1,0 +1,171 @@
+{
+ "id": "xh2",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Seitstütz",
+    "Knie auf dem Stuhl"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Oberes Knie *auf den Stuhl*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5,
+   "text": "Hüfte *hochdrücken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5,
+   "to": 8,
+   "text": "*15 Sek.* halten · atmen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8,
+   "to": 10.7,
+   "text": "Kopf, Hüfte, Knie: *eine Linie*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.3,
+   "text": "Hüfte *hängt durch*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 18,
+   "text": "Hüfte *oben halten*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.9,
+   "anchor": "P",
+   "fix": true,
+   "ox": -120,
+   "oy": 60,
+   "dx": 0,
+   "dy": -150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.2,
+   "to": 14,
+   "anchor": "P",
+   "fix": true,
+   "ox": -120,
+   "oy": -90,
+   "dx": 0,
+   "dy": 150,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 5.4,
+   "to": 10.5,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 12.6,
+   "to": 14.2,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeR"
+   ],
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13,
+   "to": 14.3,
+   "anchor": "chest",
+   "ox": 0,
+   "oy": -250
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Seitlich neben einen Stuhl legen. Linker Ellbogen unter der Schulter, Innenseite vom rechten Knie auf der Sitzfläche. Linkes Bein liegt gebeugt am Boden."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Hüfte hochdrücken, bis Kopf, Hüfte und Knie eine Linie sind. Halten, bis der Timer piept."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Die Hüfte darf nicht durchhängen."
+  },
+  {
+   "t": 14.2,
+   "label": "Nochmal",
+   "text": "Gerade Linie halten, weiteratmen, langsam ablegen. Dann andere Seite."
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "id": "huefte",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Hüfte vorne",
+    "mit dem Tennisball"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 7.949999999999999,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Bauchlage · *leicht gedreht*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 7.9,
+   "text": "Ball an die *vordere Hosentasche*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.3,
+   "to": 12,
+   "text": "Ruhig liegen · *atmen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 12,
+   "to": 15.5,
+   "text": "Je Seite *1 Minute*",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 4.6,
+   "to": 7.8,
+   "anchor": "bp",
+   "r": 62,
+   "color": "green",
+   "label": "BALL HIER",
+   "lx": 0,
+   "ly": -260
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf den Bauch legen, leicht zur Seite gedreht."
+  },
+  {
+   "t": 3.0,
+   "label": "Stelle",
+   "text": "Ball eine Handbreit unter und neben den vorderen Hüftknochen, da wo vorn die Hosentasche ist."
+  },
+  {
+   "t": 8.0,
+   "label": "Bleiben",
+   "text": "Ruhig liegen und atmen, ab und zu ein wenig bewegen. Je Seite 1 min."
+  }
+ ]
+}

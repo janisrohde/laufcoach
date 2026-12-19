@@ -1,0 +1,171 @@
+{
+ "id": "fp47",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Schulterblätter",
+    "an der Wand"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.55,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.15,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 10.8,
+   "to": 14.1,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.4,
+   "to": 17.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Rücken an die *Wand* · Ellbogen krumm",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5,
+   "text": "Schulterblätter *zusammen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5,
+   "to": 7.2,
+   "text": "*2 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.2,
+   "to": 10.5,
+   "text": "Ellbogen *drücken* an die Wand",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10.8,
+   "to": 14.1,
+   "text": "Schultern ziehen *zu den Ohren*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.4,
+   "to": 17.5,
+   "text": "Schultern *weg von den Ohren*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.9,
+   "anchor": "shL",
+   "fix": true,
+   "ox": 90,
+   "oy": -60,
+   "dx": -20,
+   "dy": 130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.9,
+   "anchor": "shR",
+   "fix": true,
+   "ox": -90,
+   "oy": -60,
+   "dx": 20,
+   "dy": 130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12,
+   "to": 13.8,
+   "anchor": "shL",
+   "fix": true,
+   "ox": 90,
+   "oy": 40,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 12,
+   "to": 13.8,
+   "anchor": "shR",
+   "fix": true,
+   "ox": -90,
+   "oy": 40,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 12.7,
+   "to": 14,
+   "anchor": "chest",
+   "ox": -330,
+   "oy": 110
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Mit dem Rücken an die Wand stellen, Ellbogen angewinkelt."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Ellbogen an die Wand drücken, Schulterblätter nach hinten unten zusammenziehen. 2 Sek. halten, lösen."
+  },
+  {
+   "t": 10.3,
+   "label": "Fehler",
+   "text": "Die Schultern dürfen nicht zu den Ohren hochziehen."
+  },
+  {
+   "t": 14.0,
+   "label": "Nochmal",
+   "text": "2× 10 Wiederholungen, ruhig weiteratmen."
+  }
+ ]
+}

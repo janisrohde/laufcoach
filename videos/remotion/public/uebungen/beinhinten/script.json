@@ -1,0 +1,79 @@
+{
+ "id": "beinhinten",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Oberschenkel hinten",
+    "mit dem Ball"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 9.55,
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Ball unter den *Oberschenkel*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.3,
+   "text": "Bein langsam *strecken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.3,
+   "to": 9.5,
+   "text": "Und wieder *beugen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.9,
+   "to": 15.5,
+   "text": "Ball *verschieben* · wiederholen",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 3.4,
+   "to": 6,
+   "anchor": "bp",
+   "r": 50,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf einen Stuhl setzen, Ball unter den hinteren Oberschenkel."
+  },
+  {
+   "t": 3.0,
+   "label": "Strecken",
+   "text": "Das Bein langsam strecken und beugen."
+  },
+  {
+   "t": 9.6,
+   "label": "Weiter",
+   "text": "Den Ball etwas verschieben und wiederholen. Je Bein 1 min."
+  }
+ ]
+}

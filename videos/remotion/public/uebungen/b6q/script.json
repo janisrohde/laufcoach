@@ -1,0 +1,147 @@
+{
+ "id": "b6q",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Vierfüßler",
+    "über Kreuz"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.35,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.95,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.299999999999999,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.6,
+   "to": 14.899999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.2,
+   "to": 18.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Knie *unter der Hüfte*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5,
+   "text": "*Rechter* Arm · *linkes* Bein",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5,
+   "to": 7.5,
+   "text": "*2 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.5,
+   "to": 11.3,
+   "text": "Dann *linker* Arm · *rechtes* Bein",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.6,
+   "to": 14.9,
+   "text": "*Hohlkreuz* · Becken dreht auf",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.2,
+   "to": 18.5,
+   "text": "Glas Wasser auf dem Rücken: *nichts kippt*",
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 4.6,
+   "to": 6.4,
+   "anchors": [
+    "handR",
+    "neck",
+    "P",
+    "ankleL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 16.6,
+   "to": 18.4,
+   "anchors": [
+    "handR",
+    "neck",
+    "P",
+    "ankleL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.2,
+   "to": 14.8,
+   "anchor": "P",
+   "ox": 60,
+   "oy": -250
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Auf alle viere. Hände unter den Schultern, Knie unter der Hüfte."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Rechten Arm nach vorn, linkes Bein nach hinten. 2 Sek. halten, zurück, dann die andere Seite."
+  },
+  {
+   "t": 11.1,
+   "label": "Fehler",
+   "text": "Kein Hohlkreuz, das Becken darf nicht aufdrehen."
+  },
+  {
+   "t": 14.8,
+   "label": "Nochmal",
+   "text": "Stell dir ein Glas Wasser auf dem Rücken vor. Es darf nicht umkippen."
+  }
+ ]
+}

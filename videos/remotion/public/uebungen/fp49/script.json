@@ -1,0 +1,142 @@
+{
+ "id": "fp49",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Beinrückseite",
+    "dehnen"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.55,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.15,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 10.8,
+   "to": 14.1,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.4,
+   "to": 17.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Ein Bein *gestreckt* auf die Ferse",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.4,
+   "text": "Aus der *Hüfte* nach vorn",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.4,
+   "to": 8,
+   "text": "Rücken bleibt *gerade*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8,
+   "to": 10.5,
+   "text": "Je Bein *1 Minute* · atmen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 10.8,
+   "to": 14.1,
+   "text": "Rücken *rund* · wippen",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.4,
+   "to": 17.5,
+   "text": "Nur *angenehm* ziehen",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8.2,
+   "to": 10.4,
+   "anchor": "hamR",
+   "r": 60,
+   "color": "green",
+   "label": "HIER ZIEHT ES",
+   "lx": -40,
+   "ly": 210
+  },
+  {
+   "type": "line",
+   "from": 5.2,
+   "to": 8,
+   "anchors": [
+    "neck",
+    "P"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 12.6,
+   "to": 14,
+   "anchor": "chest",
+   "ox": 60,
+   "oy": -230
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Ein Bein gestreckt vor dich auf die Ferse stellen."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Mit geradem Rücken aus der Hüfte nach vorn beugen. Ruhig atmen, je Bein 1 min."
+  },
+  {
+   "t": 10.3,
+   "label": "Fehler",
+   "text": "Nicht wippen und den Rücken nicht rund machen."
+  },
+  {
+   "t": 14.0,
+   "label": "Nochmal",
+   "text": "Nur angenehm ziehen lassen. Dann das andere Bein."
+  }
+ ]
+}

@@ -120,13 +120,14 @@ def _material(name, color, rough=0.38, coat=0.25):
     return m
 
 
-def build(name='Figur'):
+def build(name='Figur', toes5=False):
     J = joints()
-    used = {n for e in edges() for n in e}
+    EDG = [e for e in edges() if not (toes5 and e[1].split('.')[0] in ('toe', 'bigtoe', 'smalltoe'))]
+    used = {n for e in EDG for n in e}
     names = [n for n in J if n in used]
     idx = {n: i for i, n in enumerate(names)}
     me = bpy.data.meshes.new(name + '_skel')
-    me.from_pydata([J[n] for n in names], [(idx[a], idx[b]) for a, b in edges()], [])
+    me.from_pydata([J[n] for n in names], [(idx[a], idx[b]) for a, b in EDG], [])
     ob = bpy.data.objects.new(name + '_skel', me)
     bpy.context.collection.objects.link(ob)
     skin = ob.modifiers.new('skin', 'SKIN')
@@ -135,6 +136,8 @@ def build(name='Figur'):
     for n, i in idx.items():
         sv = me.skin_vertices[0].data[i]
         r = RADIUS.get(n, (0.03, 0.03))
+        if toes5 and n.startswith('ball.'): r = (0.062, 0.021)
+        if toes5 and n.startswith('mid.'): r = (0.046, 0.026)
         sv.radius = (r[0] * SCALE, r[1] * SCALE)
         sv.use_root = (n == 'pelvis')
     sub = ob.modifiers.new('sub', 'SUBSURF')
@@ -259,3 +262,65 @@ def _seam_material():
     nt.links.new(ca.outputs['Color'], ramp.inputs['Fac'])
     nt.links.new(ramp.outputs['Color'], p.inputs['Base Color'])
     return m
+
+
+# ---------- Fuenf einzelne Zehen fuer Nahaufnahmen (wie eine Glieder-Puppe) ----------
+# (seitlich ab Ballen nach innen negativ, vorn, Laenge, Radius)
+TOES = [(-0.030, 0.012, 0.050, 0.0165), (-0.004, 0.018, 0.043, 0.0115), (0.017, 0.014, 0.038, 0.0105), (0.036, 0.006, 0.033, 0.010), (0.053, -0.006, 0.028, 0.0095)]
+
+
+def toe_objects(body):
+    out = {}
+    for s in 'LR':
+        for i, (dx, fy, ln, r) in enumerate(TOES):
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=24, ring_count=16)
+            o = bpy.context.active_object
+            for v in o.data.vertices:       # Kapsel entlang -Y, Gelenk im Ursprung
+                y = v.co.y
+                v.co = Vector((v.co.x * r, (-ln if y < 0 else 0) + y * r, v.co.z * r * 0.85))
+            for p in o.data.polygons: p.use_smooth = True
+            m = _material('Zeh' + s, FIG_COLOR); o.data.materials.append(m)
+            o.rotation_mode = 'QUATERNION'; out[(s, i)] = o
+    return out
+
+
+def place_toes(objs, st, J, amt={}):
+    import math
+    for q in 'LR':
+      p = bpy.data.materials['Zeh' + q].node_tree.nodes['Principled BSDF']; a = amt.get(q, 0) * .9
+      p.inputs['Base Color'].default_value = [x + (y - x) * a for x, y in zip(FIG_COLOR, (1, .043, .043, 1))]; p.inputs['Emission Color'].default_value = (1, .043, .043, 1); p.inputs['Emission Strength'].default_value = a
+    for (s, i), o in objs.items():
+        g = 1 if s == 'L' else -1
+        dx, fy, ln, r = TOES[i]
+        Rt = J['Rt' + s]
+        base = J['ball' + s] + Rt @ Vector((dx * g, -fy + 0.022, -0.004 + (0.004 if i == 0 else 0)))
+        up = st.get(f'B{i + 1}{s}', 0.0)
+        R = Rt @ Matrix.Rotation(math.radians(-up), 3, 'X') @ Matrix.Rotation(math.radians(-g * (i - 1) * 4), 3, 'Z')
+        o.location = base; o.rotation_quaternion = R.to_quaternion()
+
+
+def arch_keys(body):
+    """Formschluessel: Fussgewoelbe hoch, Ballen etwas zur Ferse (kurzer Fuss)."""
+    import math
+    body.shape_key_add(name='Basis'); out = {}
+    for s in 'LR':
+        g = 1 if s == 'L' else -1; k = body.shape_key_add(name='arch' + s); k.value = 0; k.slider_max = 1; k.slider_min = -1
+        for v in body.data.vertices:
+            x, y, z = v.co.x * g, v.co.y, v.co.z
+            if 0 < x < .2 and z < .10 and -.2 < y < .06:
+                w = math.exp(-((y + .045) / .045) ** 2) * max(0, 1 - max(0, z - .02) / .08) * max(0.15, min(1, (.135 - x) / .05))
+                k.data[v.index].co = Vector((v.co.x, y, z + .020 * w))
+        out[s] = k
+    return out
+
+
+def belly_key(body):
+    import math
+    if not body.data.shape_keys: body.shape_key_add(name='Basis')
+    k = body.shape_key_add(name='bauch'); k.value = 0
+    for v in body.data.vertices:
+        x, y, z = v.co
+        if abs(x) < .17 and .92 < z < 1.32 and y < .06:
+            w = math.exp(-((z - 1.10) / .09) ** 2) * math.exp(-(x / .11) ** 2)
+            k.data[v.index].co = Vector((x * (1 + .10 * w), y - .045 * w * (1 if y < 0 else .3), z))
+    return k

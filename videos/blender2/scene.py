@@ -118,7 +118,7 @@ def look_at(cam, loc, target, lens=None):
     d = Vector(target) - Vector(loc)
     cam.rotation_mode = 'QUATERNION'
     cam.rotation_quaternion = d.to_track_quat('-Z', 'Y')
-    if lens:
+    if lens and cam.type == 'CAMERA':
         cam.data.lens = lens
 
 

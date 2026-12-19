@@ -266,10 +266,10 @@
    {
     "t": 0,
     "label": "Aufbau",
-    "text": "Neben die Wand stellen, Fingerspitzen an die Wand, anderes Knie leicht hoch."
+    "text": "Neben die Wand stellen, Finger an die Wand, anderes Knie leicht hoch."
    },
    {
-    "t": 2.9,
+    "t": 2.7,
     "label": "Richtig",
     "text": "Kurzer Fuß: Zehen bleiben lang, große Zehe drückt leicht in den Boden. Still halten."
    },
@@ -279,7 +279,7 @@
     "text": "Die Hüfte vom Standbein darf nicht zur Seite rausschieben."
    },
    {
-    "t": 15.3,
+    "t": 15.0,
     "label": "Nochmal",
     "text": "Hüfte über dem Fuß, Becken gerade wie ein Tablett."
    }
@@ -386,6 +386,1701 @@
     "t": 16.7,
     "label": "Nochmal",
     "text": "Gewicht unter der großen Zehe, Ferse zeigt gerade nach hinten. Dann Bein wechseln."
+   }
+  ]
+ },
+ "A3:Wandsitz": {
+  "src": "videos/A3-Wandsitz.mp4",
+  "poster": "videos/A3-Wandsitz.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken an die Wand, Füße hüftbreit, etwa 2 Schuhlängen davor."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Runterrutschen, bis du die Knie gerade noch über den Zehen siehst. Still halten, ruhig atmen."
+   },
+   {
+    "t": 10.0,
+    "label": "Fehler",
+    "text": "Nicht zu tief gehen. Halb gebeugt reicht."
+   },
+   {
+    "t": 13.4,
+    "label": "Nochmal",
+    "text": "Wie auf einem Barhocker sitzen, der Rücken bleibt an der Wand."
+   }
+  ]
+ },
+ "A3:Runtertippen vom Buch": {
+  "src": "videos/A3-Buch.mp4",
+  "poster": "videos/A3-Buch.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Seitlich neben die Wand. Ein Fuß steht ganz auf dem Buch, das andere Bein hängt vorn in der Luft."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Standbein in 3 Sek. beugen, mit der Ferse kurz vorn antippen, wieder hochdrücken."
+   },
+   {
+    "t": 11.7,
+    "label": "Fehler",
+    "text": "Das Knie vom Standbein darf nicht nach innen fallen."
+   },
+   {
+    "t": 15.6,
+    "label": "Nochmal",
+    "text": "Knie zeigt zum zweiten Zeh, Becken bleibt gerade. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "X-knie-1": {
+  "src": "videos/A3-Buch.mp4",
+  "poster": "videos/A3-Buch.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Seitlich neben die Wand. Ein Fuß steht ganz auf dem Buch, das andere Bein hängt vorn in der Luft."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Standbein in 3 Sek. beugen, mit der Ferse kurz vorn antippen, wieder hochdrücken."
+   },
+   {
+    "t": 11.7,
+    "label": "Fehler",
+    "text": "Das Knie vom Standbein darf nicht nach innen fallen."
+   },
+   {
+    "t": 15.6,
+    "label": "Nochmal",
+    "text": "Knie zeigt zum zweiten Zeh, Becken bleibt gerade. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "A5": {
+  "src": "videos/A5.mp4",
+  "poster": "videos/A5.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Kleines Band knapp über die Knöchel. Füße hüftbreit, Knie leicht beugen, Po etwas nach hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Schritt zur Seite, anderen Fuß nur so weit nachziehen, dass das Band gespannt bleibt. Erst rechts, dann zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Fußspitzen nicht nach außen drehen, Knie nicht nach innen fallen lassen."
+   },
+   {
+    "t": 14.7,
+    "label": "Nochmal",
+    "text": "Füße zeigen nach vorn, Knie über den Füßen. Es brennt außen an der Hüfte."
+   }
+  ]
+ },
+ "A8": {
+  "src": "videos/A8.mp4",
+  "poster": "videos/A8.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß hinstellen, Füße hüftbreit."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Auf *beide Füße*"
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Nicht den Po rausschieben und ins Hohlkreuz gehen."
+   },
+   {
+    "t": 13.8,
+    "label": "Nochmal",
+    "text": "Kopf lang, wie an einem Faden nach oben gezogen. Der Bauch bleibt weich."
+   }
+  ]
+ },
+ "B8": {
+  "src": "videos/A8.mp4",
+  "poster": "videos/A8.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß hinstellen, Füße hüftbreit."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Auf *beide Füße*"
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Nicht den Po rausschieben und ins Hohlkreuz gehen."
+   },
+   {
+    "t": 13.8,
+    "label": "Nochmal",
+    "text": "Kopf lang, wie an einem Faden nach oben gezogen. Der Bauch bleibt weich."
+   }
+  ]
+ },
+ "36": {
+  "src": "videos/A8.mp4",
+  "poster": "videos/A8.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß hinstellen, Füße hüftbreit."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Auf *beide Füße*"
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Nicht den Po rausschieben und ins Hohlkreuz gehen."
+   },
+   {
+    "t": 13.8,
+    "label": "Nochmal",
+    "text": "Kopf lang, wie an einem Faden nach oben gezogen. Der Bauch bleibt weich."
+   }
+  ]
+ },
+ "51": {
+  "src": "videos/B1.mp4",
+  "poster": "videos/B1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Neben die Wand stellen, Finger an die Wand, anderes Knie leicht hoch."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Kurzer Fuß: Zehen bleiben lang, große Zehe drückt leicht in den Boden. Still halten."
+   },
+   {
+    "t": 11.4,
+    "label": "Fehler",
+    "text": "Die Hüfte vom Standbein darf nicht zur Seite rausschieben."
+   },
+   {
+    "t": 15.0,
+    "label": "Nochmal",
+    "text": "Hüfte über dem Fuß, Becken gerade wie ein Tablett."
+   }
+  ]
+ },
+ "B3": {
+  "src": "videos/B3.mp4",
+  "poster": "videos/B3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Seitlich neben die Wand, auf ein Bein, Fingerspitzen an die Wand."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Oberkörper langsam nach vorn kippen, freies Bein gerade nach hinten. Dann mit dem Po wieder hoch."
+   },
+   {
+    "t": 11.3,
+    "label": "Fehler",
+    "text": "Die Hüfte vom freien Bein darf nicht nach oben aufdrehen."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Rücken wie ein Brett, Zehen vom freien Bein zeigen zum Boden. Nur so weit, wie es ruhig geht."
+   }
+  ]
+ },
+ "B3:Waage mit Hantel (2 kg)": {
+  "src": "videos/B3-Hantel.mp4",
+  "poster": "videos/B3-Hantel.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Frei auf ein Bein stellen. Stehst du links, ist die Hantel rechts."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Oberkörper langsam nach vorn kippen, freies Bein gerade nach hinten. Die Hantel hängt gerade runter."
+   },
+   {
+    "t": 11.3,
+    "label": "Fehler",
+    "text": "Die Hüfte vom freien Bein darf nicht nach oben aufdrehen."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Rücken wie ein Brett, Zehen vom freien Bein zeigen zum Boden. Nur so weit, wie es ruhig geht."
+   }
+  ]
+ },
+ "B3:Waage mit Hantel (3 kg)": {
+  "src": "videos/B3-Hantel.mp4",
+  "poster": "videos/B3-Hantel.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Frei auf ein Bein stellen. Stehst du links, ist die Hantel rechts."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Oberkörper langsam nach vorn kippen, freies Bein gerade nach hinten. Die Hantel hängt gerade runter."
+   },
+   {
+    "t": 11.3,
+    "label": "Fehler",
+    "text": "Die Hüfte vom freien Bein darf nicht nach oben aufdrehen."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Rücken wie ein Brett, Zehen vom freien Bein zeigen zum Boden. Nur so weit, wie es ruhig geht."
+   }
+  ]
+ },
+ "B4:Rudern mit Band": {
+  "src": "videos/B4-Band.mp4",
+  "poster": "videos/B4-Band.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Großes Band über die Klimmzugstange hängen, davor knien, beide Enden greifen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Ellbogen eng am Körper nach hinten ziehen, Schulterblätter zusammen. Langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Schultern dürfen nicht zu den Ohren hochziehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Schultern bleiben unten. Stell dir einen Stift zwischen den Schulterblättern vor."
+   }
+  ]
+ },
+ "B4": {
+  "src": "videos/B4-Band.mp4",
+  "poster": "videos/B4-Band.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Großes Band über die Klimmzugstange hängen, davor knien, beide Enden greifen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Ellbogen eng am Körper nach hinten ziehen, Schulterblätter zusammen. Langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Schultern dürfen nicht zu den Ohren hochziehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Schultern bleiben unten. Stell dir einen Stift zwischen den Schulterblättern vor."
+   }
+  ]
+ },
+ "B4:Rudern mit einer Hantel": {
+  "src": "videos/B4-Hantel.mp4",
+  "poster": "videos/B4-Hantel.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Eine Hand und ein Knie auf Stuhl oder Sofa. Der Rücken ist gerade wie ein Tisch."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Hantel zur Hüfte hochziehen, wie beim Rasenmäher. Oben 1 Sek. halten, langsam runter."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Der Oberkörper darf beim Ziehen nicht aufdrehen."
+   },
+   {
+    "t": 14.4,
+    "label": "Nochmal",
+    "text": "Rücken bleibt flach, der Ellbogen streift am Körper vorbei. Alle Wdh., dann Seite wechseln."
+   }
+  ]
+ },
+ "B4:Langsam vom Klimmzug runter + Rudern": {
+  "src": "videos/B4-Klimmzug.mp4",
+  "poster": "videos/B4-Klimmzug.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Stuhl unter die Klimmzugstange stellen, Stange mit beiden Händen greifen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit den Beinen hochdrücken, bis das Kinn über der Stange ist. Füße weg, in 3–5 Sek. langsam runter. Füße wieder auf den Stuhl."
+   },
+   {
+    "t": 11.8,
+    "label": "Fehler",
+    "text": "Nicht unten einfach fallen lassen."
+   },
+   {
+    "t": 15.0,
+    "label": "Nochmal",
+    "text": "Zähl laut mit. Danach 2×12 Rudern mit der Hantel je Seite."
+   }
+  ]
+ },
+ "B4:Rudern mit einem Arm am Band": {
+  "src": "videos/B4-ein-Arm.mp4",
+  "poster": "videos/B4-ein-Arm.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Band im Türanker auf Brusthöhe, so weit weg, bis es leicht gespannt ist. Ein Fuß vorn, einer hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band mit einem Arm zur Hüfte ziehen, Bauch fest. Langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Schulter darf nicht zum Ohr hochziehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Schulter unten, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+   }
+  ]
+ },
+ "57": {
+  "src": "videos/B4-ein-Arm.mp4",
+  "poster": "videos/B4-ein-Arm.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Band im Türanker auf Brusthöhe, so weit weg, bis es leicht gespannt ist. Ein Fuß vorn, einer hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band mit einem Arm zur Hüfte ziehen, Bauch fest. Langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Schulter darf nicht zum Ohr hochziehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Schulter unten, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+   }
+  ]
+ },
+ "B4:Rudern mit einem Arm, Gleichgewicht": {
+  "src": "videos/B4-Gleichgewicht.mp4",
+  "poster": "videos/B4-Gleichgewicht.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Band im Türanker auf Brusthöhe, so weit weg, bis es leicht gespannt ist. Erst ein Fuß vorn, einer hinten. Nach 2 Wochen auf einem Bein."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band mit einem Arm zur Hüfte ziehen, Bauch fest. Langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Das Becken darf nicht zur Seite wegkippen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Schulter unten, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+   }
+  ]
+ },
+ "B5:Drücken mit Band": {
+  "src": "videos/B5-Druecken.mp4",
+  "poster": "videos/B5-Druecken.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken zum Türanker, Band in einer Hand auf Brusthöhe, leicht gespannt. Ein Fuß vorn, einer hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band nach vorn drücken, bis der Arm gerade ist. In 2 Sek. zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Beim Drücken nicht ins Hohlkreuz gehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Bauch fest, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+   }
+  ]
+ },
+ "B5:Drücken mit einem Arm, Becken ruhig": {
+  "src": "videos/B5-Druecken.mp4",
+  "poster": "videos/B5-Druecken.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken zum Türanker, Band in einer Hand auf Brusthöhe, leicht gespannt. Ein Fuß vorn, einer hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band nach vorn drücken, bis der Arm gerade ist. In 2 Sek. zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Beim Drücken nicht ins Hohlkreuz gehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Bauch fest, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+   }
+  ]
+ },
+ "58": {
+  "src": "videos/B5-Druecken.mp4",
+  "poster": "videos/B5-Druecken.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken zum Türanker, Band in einer Hand auf Brusthöhe, leicht gespannt. Ein Fuß vorn, einer hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band nach vorn drücken, bis der Arm gerade ist. In 2 Sek. zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Beim Drücken nicht ins Hohlkreuz gehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Bauch fest, Becken dreht nicht mit. Alle Wdh., dann Arm wechseln."
+   }
+  ]
+ },
+ "63": {
+  "src": "videos/FP63.mp4",
+  "poster": "videos/FP63.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ausfallschritt, Band auf Brusthöhe am Türanker, leicht gespannt."
+   },
+   {
+    "t": 3.0,
+    "label": "Rudern",
+    "text": "Gesicht zur Tür: Zieh mit dem Arm der Seite, deren Bein vorne steht. Langsam zurück."
+   },
+   {
+    "t": 10.0,
+    "label": "Drücken",
+    "text": "Rücken zur Tür: Drück mit dem Arm der Seite, deren Bein hinten steht. Rumpf fest."
+   }
+  ]
+ },
+ "B6:Stütz-Runde leicht (Knie unten)": {
+  "src": "videos/B6-leicht.mp4",
+  "poster": "videos/B6-leicht.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, Unterarme auf die Matte, Ellbogen unter den Schultern."
+   },
+   {
+    "t": 2.8,
+    "label": "Stütz",
+    "text": "30 Sek. halten. Die Knie dürfen am Boden bleiben. Kopf bis Knie ist eine Linie."
+   },
+   {
+    "t": 8.9,
+    "label": "Fehler",
+    "text": "Der Po darf nicht zu hoch gehen. Nicht die Luft anhalten."
+   },
+   {
+    "t": 11.8,
+    "label": "Links",
+    "text": "Linker Ellbogen unter der Schulter, Hüfte hoch, 20 Sek. halten. Knie gebeugt, Füße hinter dir."
+   },
+   {
+    "t": 16.2,
+    "label": "Rechts",
+    "text": "Das Gleiche rechts, 20 Sek.. Das ist 1 Runde."
+   }
+  ]
+ },
+ "B6": {
+  "src": "videos/B6.mp4",
+  "poster": "videos/B6.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, Unterarme auf die Matte, Ellbogen unter den Schultern."
+   },
+   {
+    "t": 2.8,
+    "label": "Stütz",
+    "text": "40 Sek. halten. Dabei abwechselnd ein Bein 2 Sek. anheben. Das Becken bleibt still."
+   },
+   {
+    "t": 8.9,
+    "label": "Fehler",
+    "text": "Bein nicht zu hoch heben, sonst gehst du ins Hohlkreuz."
+   },
+   {
+    "t": 11.8,
+    "label": "Links",
+    "text": "Linker Ellbogen unter der Schulter, Hüfte hoch, 40 Sek. halten. Rechter Fuß vor dem linken."
+   },
+   {
+    "t": 16.2,
+    "label": "Rechts",
+    "text": "Das Gleiche rechts, 40 Sek.. Das ist 1 Runde."
+   }
+  ]
+ },
+ "B6:Stütz-Runde mit Bein heben": {
+  "src": "videos/B6.mp4",
+  "poster": "videos/B6.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, Unterarme auf die Matte, Ellbogen unter den Schultern."
+   },
+   {
+    "t": 2.8,
+    "label": "Stütz",
+    "text": "40 Sek. halten. Dabei abwechselnd ein Bein 2 Sek. anheben. Das Becken bleibt still."
+   },
+   {
+    "t": 8.9,
+    "label": "Fehler",
+    "text": "Bein nicht zu hoch heben, sonst gehst du ins Hohlkreuz."
+   },
+   {
+    "t": 11.8,
+    "label": "Links",
+    "text": "Linker Ellbogen unter der Schulter, Hüfte hoch, 40 Sek. halten. Rechter Fuß vor dem linken."
+   },
+   {
+    "t": 16.2,
+    "label": "Rechts",
+    "text": "Das Gleiche rechts, 40 Sek.. Das ist 1 Runde."
+   }
+  ]
+ },
+ "B6:Stütz-Runde schwer": {
+  "src": "videos/B6.mp4",
+  "poster": "videos/B6.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, Unterarme auf die Matte, Ellbogen unter den Schultern."
+   },
+   {
+    "t": 2.8,
+    "label": "Stütz",
+    "text": "40 Sek. halten. Dabei abwechselnd ein Bein 2 Sek. anheben. Das Becken bleibt still."
+   },
+   {
+    "t": 8.9,
+    "label": "Fehler",
+    "text": "Bein nicht zu hoch heben, sonst gehst du ins Hohlkreuz."
+   },
+   {
+    "t": 11.8,
+    "label": "Links",
+    "text": "Linker Ellbogen unter der Schulter, Hüfte hoch, 40 Sek. halten. Rechter Fuß vor dem linken."
+   },
+   {
+    "t": 16.2,
+    "label": "Rechts",
+    "text": "Das Gleiche rechts, 40 Sek.. Das ist 1 Runde."
+   }
+  ]
+ },
+ "B6:Stütz-Runde schwer (Beine gestreckt)": {
+  "src": "videos/B6-schwer.mp4",
+  "poster": "videos/B6-schwer.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, Unterarme auf die Matte, Ellbogen unter den Schultern."
+   },
+   {
+    "t": 2.8,
+    "label": "Stütz",
+    "text": "45 Sek. halten. Körper gerade wie ein Brett, Bauch und Po fest, weiteratmen."
+   },
+   {
+    "t": 8.9,
+    "label": "Fehler",
+    "text": "Der Po darf nicht zu hoch gehen. Nicht die Luft anhalten."
+   },
+   {
+    "t": 11.8,
+    "label": "Links",
+    "text": "Linker Ellbogen unter der Schulter, Hüfte hoch, 40 Sek. halten. Rechter Fuß vor dem linken."
+   },
+   {
+    "t": 16.2,
+    "label": "Rechts",
+    "text": "Das Gleiche rechts, 40 Sek.. Das ist 1 Runde."
+   }
+  ]
+ },
+ "X-knie-2": {
+  "src": "videos/X-knie-2.mp4",
+  "poster": "videos/X-knie-2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf die linke Seite legen, Kopf auf den Arm. Unteres Bein beugen, oberes strecken, ein kleines bisschen nach hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Oberes Bein leicht nach hinten und hoch heben, 1 Sek. halten, in 3 Sek. ablegen."
+   },
+   {
+    "t": 10.8,
+    "label": "Fehler",
+    "text": "Das Becken darf nicht nach hinten kippen."
+   },
+   {
+    "t": 14.5,
+    "label": "Nochmal",
+    "text": "Die Fußspitze zeigt nach vorn, nicht zur Decke. Dann andere Seite."
+   }
+  ]
+ },
+ "X-innen-1": {
+  "src": "videos/X-innen-1.mp4",
+  "poster": "videos/X-innen-1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß neben die Wand auf das rechte Bein stellen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Kurzer Fuß: Ballen Richtung Ferse, der Bogen innen wird höher, Zehen lang. Halten und ruhig atmen."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Der Fuß darf nicht nach innen knicken."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Der Bogen bleibt hoch. Dann Seite wechseln."
+   }
+  ]
+ },
+ "X-innen-2": {
+  "src": "videos/X-innen-2.mp4",
+  "poster": "videos/X-innen-2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Stuhl setzen, rechter Fuß barfuß flach am Boden."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Ballen der großen Zehe Richtung Ferse ziehen. Der Bogen innen wird höher. 5 Sek. halten, locker lassen."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Zehen dürfen nicht krallen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Die Zehen bleiben lang und flach. Erst alle Wdh. rechts, dann links."
+   }
+  ]
+ },
+ "X-aussen-1": {
+  "src": "videos/X-aussen-1.mp4",
+  "poster": "videos/X-aussen-1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Boden setzen, rechtes Bein lang. Das Tischbein steht links neben dem rechten Fuß. Schlaufe um die Fußmitte, Band leicht gespannt."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Fußspitze leicht runter, dann den Fuß nach außen drehen, weg vom Tischbein. 3 Sek. langsam zurück."
+   },
+   {
+    "t": 10.8,
+    "label": "Fehler",
+    "text": "Nicht das ganze Bein mitdrehen."
+   },
+   {
+    "t": 14.5,
+    "label": "Nochmal",
+    "text": "Das Knie bleibt ruhig, nur der Fuß bewegt sich. Danach umsetzen für links."
+   }
+  ]
+ },
+ "X-aussen-3": {
+  "src": "videos/X-aussen-3.mp4",
+  "poster": "videos/X-aussen-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Neben die Wand auf das rechte Bein stellen, Hände an die Hüfte, Standknie leicht beugen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit dem freien Fuß nach vorn tippen, zur Seite, dann schräg nach hinten. Jedes Mal zurück zur Mitte. Das ist 1 Runde."
+   },
+   {
+    "t": 11.3,
+    "label": "Fehler",
+    "text": "Nicht mit dem Tippfuß abstützen."
+   },
+   {
+    "t": 15.0,
+    "label": "Nochmal",
+    "text": "Nur ganz leicht antippen. Standknie über dem 2. Zeh, Ferse bleibt am Boden."
+   }
+  ]
+ },
+ "X-zeh-1": {
+  "src": "videos/X-zeh-1.mp4",
+  "poster": "videos/X-zeh-1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß hinstellen, Füße hüftbreit, eine Hand an der Wand."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Die große Zehe fest in den Boden drücken. 5 Sek. halten, locker lassen."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Zehen dürfen nicht krallen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Nur die große Zehe drückt, die anderen bleiben locker. Dann der andere Fuß."
+   }
+  ]
+ },
+ "X-zeh-2": {
+  "src": "videos/X-zeh-2.mp4",
+  "poster": "videos/X-zeh-2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Stuhl setzen, beide Füße barfuß flach auf den Boden."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Nur die große Zehe hoch, die anderen bleiben unten. Dann nur die kleinen hoch. Immer abwechseln."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Der ganze Fuß darf nicht mitrollen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Langsam, der Fuß bleibt flach. Klappt es nicht: Halt die kleinen Zehen mit der Hand fest."
+   }
+  ]
+ },
+ "X-zeh-3": {
+  "src": "videos/X-zeh-3.mp4",
+  "poster": "videos/X-zeh-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Vor die Wand, beide Hände an der Wand. Kleiner Schritt: rechter Fuß hinten."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Rechte Ferse hoch, die Zehen bleiben am Boden. Knie langsam nach vorn unten schieben, bis es unter der Fußsohle angenehm zieht. Halten."
+   },
+   {
+    "t": 10.7,
+    "label": "Fehler",
+    "text": "Nicht ruckartig drücken."
+   },
+   {
+    "t": 14.4,
+    "label": "Nochmal",
+    "text": "Es zieht unter der großen Zehe, höchstens 3 von 10. Dann links."
+   }
+  ]
+ },
+ "X-wade-3": {
+  "src": "videos/X-wade-3.mp4",
+  "poster": "videos/X-wade-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ballen auf die Stufenkante, Gesicht zur Treppe, Hand am Geländer."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit beiden Beinen hoch. Anderen Fuß hinten anheben. Ferse vom Standbein in 4 Sek. senken. Fuß wieder dazu, von vorn."
+   },
+   {
+    "t": 11.8,
+    "label": "Fehler",
+    "text": "Nicht runterplumpsen lassen."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Zähl „21, 22, 23, 24“. Die Ferse geht nur knapp unter die Stufe."
+   }
+  ]
+ },
+ "X-ferse-2": {
+  "src": "videos/X-wade-3.mp4",
+  "poster": "videos/X-wade-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ballen auf die Stufenkante, Gesicht zur Treppe, Hand am Geländer."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit beiden Beinen hoch. Anderen Fuß hinten anheben. Ferse vom Standbein in 4 Sek. senken. Fuß wieder dazu, von vorn."
+   },
+   {
+    "t": 11.8,
+    "label": "Fehler",
+    "text": "Nicht runterplumpsen lassen."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Zähl „21, 22, 23, 24“. Die Ferse geht nur knapp unter die Stufe."
+   }
+  ]
+ },
+ "X-huefte-1": {
+  "src": "videos/X-huefte-1.mp4",
+  "poster": "videos/X-huefte-1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf die linke Seite legen, Kopf auf den Arm. Beide Knie beugen, Füße hinter dem Po. Hand auf die Hüfte."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Füße bleiben zusammen. Nur das obere Knie etwa eine Faust weit heben, 1 Sek. halten, in 2 Sek. schließen."
+   },
+   {
+    "t": 10.8,
+    "label": "Fehler",
+    "text": "Das Becken darf nicht nach hinten kippen."
+   },
+   {
+    "t": 14.5,
+    "label": "Nochmal",
+    "text": "Die Hand auf der Hüfte spürt keine Bewegung. Es brennt hinten seitlich am Po. Dann andere Seite."
+   }
+  ]
+ },
+ "X-huefte-2": {
+  "src": "videos/X-huefte-2.mp4",
+  "poster": "videos/X-huefte-2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Seitlich neben einen Stuhl legen. Linker Ellbogen unter der Schulter, Innenseite vom rechten Knie auf der Sitzfläche. Linkes Bein liegt gebeugt am Boden."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Hüfte hochdrücken, bis Kopf, Hüfte und Knie eine Linie sind. Halten, bis der Timer piept."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Die Hüfte darf nicht durchhängen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Gerade Linie halten, weiteratmen, langsam ablegen. Dann andere Seite."
+   }
+  ]
+ },
+ "X-huefte-3": {
+  "src": "videos/X-huefte-3.mp4",
+  "poster": "videos/X-huefte-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Rücken legen, Füße aufstellen, Becken hochheben."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Ein Knie anheben, Becken bleibt gerade. Fuß absetzen, dann das andere Knie. Ruhig weiteratmen."
+   },
+   {
+    "t": 10.8,
+    "label": "Fehler",
+    "text": "Kein Hohlkreuz machen."
+   },
+   {
+    "t": 14.5,
+    "label": "Nochmal",
+    "text": "Das Becken kippt nicht zur Seite. Es bleibt oben, wie ein Tisch."
+   }
+  ]
+ },
+ "X-schulter-1": {
+  "src": "videos/X-schulter-1.mp4",
+  "poster": "videos/X-schulter-1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Gerade hinstellen, Band vor der Brust, Arme gestreckt."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Band bis zur Brust auseinanderziehen, Schulterblätter zusammen. Langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Kein Hohlkreuz machen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Schultern bleiben unten, Bauch fest, Arme lang."
+   }
+  ]
+ },
+ "X-schulter-2": {
+  "src": "videos/X-schulter-2.mp4",
+  "poster": "videos/X-schulter-2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Band mit beiden Händen halten, Handflächen nach oben. Ellbogen am Bauch, rechtwinklig gebeugt."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Beide Unterarme nach außen drehen, wie ein Scheibenwischer. 1 Sek. halten, langsam zurück."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Der Oberkörper darf nicht mitdrehen."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Die Ellbogen bleiben die ganze Zeit am Körper."
+   }
+  ]
+ },
+ "X-schulter-3": {
+  "src": "videos/X-schulter-3.mp4",
+  "poster": "videos/X-schulter-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, Stirn auf ein Handtuch, Daumen nach oben."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Arme als Y leicht vom Boden heben, 2 Sek. halten, ablegen. Dann als T heben und langsam ablegen."
+   },
+   {
+    "t": 10.8,
+    "label": "Fehler",
+    "text": "Den Kopf nicht hochreißen."
+   },
+   {
+    "t": 14.5,
+    "label": "Nochmal",
+    "text": "Der Nacken bleibt lang, du schaust zum Boden. Y und T zusammen sind 1 Wiederholung."
+   }
+  ]
+ },
+ "wade": {
+  "src": "videos/Wade.mp4",
+  "poster": "videos/Wade.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Boden setzen, Rolle unter eine Wade, Hände hinter dir aufstützen."
+   },
+   {
+    "t": 3.0,
+    "label": "Rollen",
+    "text": "Langsam von der Ferse bis kurz unter das Knie rollen."
+   },
+   {
+    "t": 9.8,
+    "label": "Bleiben",
+    "text": "An einer festen Stelle 20–30 Sek. bleiben und den Fuß langsam kreisen. Dann das andere Bein, je 2 min."
+   }
+  ]
+ },
+ "innenwade": {
+  "src": "videos/Innenwade.mp4",
+  "poster": "videos/Innenwade.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Hinsetzen, ein Bein lang. Knie und Fuß nach innen drehen, dann liegt die Innenseite der Wade auf dem Ball."
+   },
+   {
+    "t": 3.0,
+    "label": "Rollen",
+    "text": "Langsam auf und ab rollen, je Bein 1 min."
+   },
+   {
+    "t": 9.8,
+    "label": "Achtung",
+    "text": "Nie direkt hinter dem Innenknöchel und nie an der Schienbeinkante. Nicht bei Schienbeinschmerz."
+   }
+  ]
+ },
+ "fusssohle": {
+  "src": "videos/Fusssohle.mp4",
+  "poster": "videos/Fusssohle.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Im Stehen den Ball unter die Fußsohle legen, an der Wand festhalten."
+   },
+   {
+    "t": 3.0,
+    "label": "Rollen",
+    "text": "Mit etwas Gewicht langsam von der Ferse bis zu den Zehen rollen."
+   },
+   {
+    "t": 9.8,
+    "label": "Zurück",
+    "text": "Ruhig weiterrollen, je Fuß 1 min. Dann der andere Fuß."
+   }
+  ]
+ },
+ "po": {
+  "src": "videos/Po.mp4",
+  "poster": "videos/Po.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf die rechte Seite legen, auf den rechten Unterarm stützen. Linker Fuß steht vor dem rechten Knie."
+   },
+   {
+    "t": 3.0,
+    "label": "Stelle",
+    "text": "Ball unter die Seite vom Po: eine Handbreit unter dem harten Hüftknochen, da wo seitlich die Hosentasche ist."
+   },
+   {
+    "t": 8.0,
+    "label": "Rollen",
+    "text": "Auf den Ball sinken lassen, nur 2–3 cm vor und zurück. Nach 2 min andere Seite."
+   }
+  ]
+ },
+ "huefte": {
+  "src": "videos/Huefte.mp4",
+  "poster": "videos/Huefte.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Bauch legen, leicht zur Seite gedreht."
+   },
+   {
+    "t": 3.0,
+    "label": "Stelle",
+    "text": "Ball eine Handbreit unter und neben den vorderen Hüftknochen, da wo vorn die Hosentasche ist."
+   },
+   {
+    "t": 8.0,
+    "label": "Bleiben",
+    "text": "Ruhig liegen und atmen, ab und zu ein wenig bewegen. Je Seite 1 min."
+   }
+  ]
+ },
+ "beinhinten": {
+  "src": "videos/Beinhinten.mp4",
+  "poster": "videos/Beinhinten.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf einen Stuhl setzen, Ball unter den hinteren Oberschenkel."
+   },
+   {
+    "t": 3.0,
+    "label": "Strecken",
+    "text": "Das Bein langsam strecken und beugen."
+   },
+   {
+    "t": 9.6,
+    "label": "Weiter",
+    "text": "Den Ball etwas verschieben und wiederholen. Je Bein 1 min."
+   }
+  ]
+ },
+ "39": {
+  "src": "videos/FP39.mp4",
+  "poster": "videos/FP39.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Unterarme auf den Boden, Ellbogen unter den Schultern."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Körper gerade wie ein Brett. Bauch fest, ruhig weiteratmen."
+   },
+   {
+    "t": 9.3,
+    "label": "Fehler",
+    "text": "Der Po darf nicht zu hoch sein und nicht durchhängen."
+   },
+   {
+    "t": 13.4,
+    "label": "Nochmal",
+    "text": "20–30 Sek. halten, 2 Runden."
+   }
+  ]
+ },
+ "42": {
+  "src": "videos/FP42.mp4",
+  "poster": "videos/FP42.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Hände unter den Schultern, Knie unter der Hüfte, Zehen aufgestellt."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Knie 2 cm vom Boden anheben. Rücken gerade, ruhig atmen."
+   },
+   {
+    "t": 9.5,
+    "label": "Fehler",
+    "text": "Der Po darf nicht hochgehen, sonst wird der Rücken rund."
+   },
+   {
+    "t": 13.2,
+    "label": "Nochmal",
+    "text": "20–30 Sek. halten, 2 Runden."
+   }
+  ]
+ },
+ "44": {
+  "src": "videos/FP44.mp4",
+  "poster": "videos/FP44.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf den Rücken legen, Knie angewinkelt, Hände auf den Bauch."
+   },
+   {
+    "t": 3.0,
+    "label": "Ein",
+    "text": "Durch die Nase einatmen: Bauch und Seiten werden weit. Die Hände gehen hoch."
+   },
+   {
+    "t": 6.1,
+    "label": "Aus",
+    "text": "Langsam durch den Mund ausatmen. Der Bauch sinkt. Insgesamt 2 Minuten."
+   }
+  ]
+ },
+ "47": {
+  "src": "videos/FP47.mp4",
+  "poster": "videos/FP47.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Mit dem Rücken an die Wand stellen, Ellbogen angewinkelt."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Ellbogen an die Wand drücken, Schulterblätter nach hinten unten zusammenziehen. 2 Sek. halten, lösen."
+   },
+   {
+    "t": 10.3,
+    "label": "Fehler",
+    "text": "Die Schultern dürfen nicht zu den Ohren hochziehen."
+   },
+   {
+    "t": 14.0,
+    "label": "Nochmal",
+    "text": "2× 10 Wiederholungen, ruhig weiteratmen."
+   }
+  ]
+ },
+ "49": {
+  "src": "videos/FP49.mp4",
+  "poster": "videos/FP49.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ein Bein gestreckt vor dich auf die Ferse stellen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit geradem Rücken aus der Hüfte nach vorn beugen. Ruhig atmen, je Bein 1 min."
+   },
+   {
+    "t": 10.3,
+    "label": "Fehler",
+    "text": "Nicht wippen und den Rücken nicht rund machen."
+   },
+   {
+    "t": 14.0,
+    "label": "Nochmal",
+    "text": "Nur angenehm ziehen lassen. Dann das andere Bein."
+   }
+  ]
+ },
+ "PCS": {
+  "src": "videos/FP49.mp4",
+  "poster": "videos/FP49.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ein Bein gestreckt vor dich auf die Ferse stellen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit geradem Rücken aus der Hüfte nach vorn beugen. Ruhig atmen, je Bein 1 min."
+   },
+   {
+    "t": 10.3,
+    "label": "Fehler",
+    "text": "Nicht wippen und den Rücken nicht rund machen."
+   },
+   {
+    "t": 14.0,
+    "label": "Nochmal",
+    "text": "Nur angenehm ziehen lassen. Dann das andere Bein."
+   }
+  ]
+ },
+ "A0": {
+  "src": "videos/A0.mp4",
+  "poster": "videos/A0.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Barfuß neben die Wand, eine Hand an der Wand, Füße hüftbreit."
+   },
+   {
+    "t": 2.9,
+    "label": "Zehen",
+    "text": "10× langsam auf die Zehen hoch und wieder runter."
+   },
+   {
+    "t": 7.1,
+    "label": "Spitzen",
+    "text": "10× beide Fußspitzen hoch. Die Fersen bleiben am Boden."
+   },
+   {
+    "t": 11.1,
+    "label": "Knie",
+    "text": "10 halbe Kniebeugen: Po nach hinten, als ob du dich auf einen hohen Hocker setzt. Nicht zu schnell, nicht zu tief."
+   },
+   {
+    "t": 16.0,
+    "label": "Schwung",
+    "text": "Jedes Bein 10× locker vor und zurück, dann 10× zur Seite."
+   },
+   {
+    "t": 24.0,
+    "label": "Zeh",
+    "text": "Nur die große Zehe hoch, dann nur die 4 kleinen. Je 10× pro Fuß."
+   }
+  ]
+ },
+ "B0": {
+  "src": "videos/B0.mp4",
+  "poster": "videos/B0.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Neben die Wand stellen, eine Hand an der Wand. Ein Stuhl steht bereit."
+   },
+   {
+    "t": 3.0,
+    "label": "Schwung",
+    "text": "Ein Bein 10× vor und zurück, dann 10× zur Seite. Dann das andere Bein."
+   },
+   {
+    "t": 9.6,
+    "label": "Arme",
+    "text": "10 große Armkreise."
+   },
+   {
+    "t": 14.0,
+    "label": "Knie",
+    "text": "10 halbe Kniebeugen, Po nach hinten."
+   },
+   {
+    "t": 18.3,
+    "label": "Hüfte",
+    "text": "10 Hüftkreise, Hände an der Hüfte."
+   },
+   {
+    "t": 22.7,
+    "label": "Fuß",
+    "text": "Kurzer Fuß, 5× 5 Sek. je Fuß: Ballen der großen Zehe Richtung Ferse schieben. Der Bogen innen wird höher, die Zehen bleiben lang und krallen nicht."
+   }
+  ]
+ },
+ "B0:Start mit Rücken und Schultern (6 min)": {
+  "src": "videos/B0-Ruecken.mp4",
+  "poster": "videos/B0-Ruecken.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Neben die Wand. Stuhl und Besenstiel liegen bereit."
+   },
+   {
+    "t": 3.0,
+    "label": "Beine",
+    "text": "Jedes Bein 10× vor und zurück schwingen."
+   },
+   {
+    "t": 6.7,
+    "label": "Kreise",
+    "text": "10 Armkreise, 10 halbe Kniebeugen, 10 Hüftkreise."
+   },
+   {
+    "t": 13.8,
+    "label": "Fuß",
+    "text": "Auf dem Stuhl: kurzer Fuß, 5× 5 Sek. je Fuß. Zehen nicht krallen."
+   },
+   {
+    "t": 18.8,
+    "label": "Drehen",
+    "text": "Besenstiel hinten quer auf die Schultern. 1 min langsam links und rechts drehen. Der Bauchnabel zeigt nach vorn, nur die Brust dreht."
+   },
+   {
+    "t": 23.8,
+    "label": "Wand",
+    "text": "Rücken an die Wand, Arme als W. Schulterblätter nach hinten unten ziehen, 3 Sek. halten, 1 min lang."
+   }
+  ]
+ },
+ "B5": {
+  "src": "videos/B5.mp4",
+  "poster": "videos/B5.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Hände schulterbreit auf Stufe oder Sofa, Füße nach hinten. Ab Woche 9 auf dem Boden."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Brust in 2 Sek. zur Kante senken, 1 Sek. unten, wieder wegdrücken."
+   },
+   {
+    "t": 10.8,
+    "label": "Fehler",
+    "text": "Der Po darf nicht durchhängen und nicht hochstehen."
+   },
+   {
+    "t": 14.6,
+    "label": "Nochmal",
+    "text": "Kopf, Po und Fersen in einer Linie. Ellbogen zeigen schräg nach hinten."
+   }
+  ]
+ },
+ "B5b": {
+  "src": "videos/B5b.mp4",
+  "poster": "videos/B5b.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Band im Türanker auf Brusthöhe. Rücken zur Tür, Griff in der rechten Hand."
+   },
+   {
+    "t": 3.0,
+    "label": "Drücken",
+    "text": "Links einen Schritt vor und rechts das Band nach vorn drücken. Dann zurück in den Stand."
+   },
+   {
+    "t": 10.0,
+    "label": "Ziehen",
+    "text": "Umdrehen, Gesicht zur Tür. Links einen Schritt zurück, rechts das Band zur Hüfte ziehen. Langsam, der Oberkörper wackelt nicht. Dann Hand und Bein wechseln."
+   }
+  ]
+ },
+ "B6q": {
+  "src": "videos/B6q.mp4",
+  "poster": "videos/B6q.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf alle viere. Hände unter den Schultern, Knie unter der Hüfte."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Rechten Arm nach vorn, linkes Bein nach hinten. 2 Sek. halten, zurück, dann die andere Seite."
+   },
+   {
+    "t": 11.1,
+    "label": "Fehler",
+    "text": "Kein Hohlkreuz, das Becken darf nicht aufdrehen."
+   },
+   {
+    "t": 14.8,
+    "label": "Nochmal",
+    "text": "Stell dir ein Glas Wasser auf dem Rücken vor. Es darf nicht umkippen."
+   }
+  ]
+ },
+ "B7": {
+  "src": "videos/B7.mp4",
+  "poster": "videos/B7.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Auf einen Stuhl setzen, Fuß flach. Band-Schlaufe um die große Zehe, das andere Ende hältst du in der Hand."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Nur die große Zehe nach unten gegen das Band drücken. 3 Sek. halten, langsam locker lassen."
+   },
+   {
+    "t": 10.5,
+    "label": "Fehler",
+    "text": "Nicht mit dem ganzen Fuß drücken."
+   },
+   {
+    "t": 14.2,
+    "label": "Nochmal",
+    "text": "Hand, Ferse und die anderen Zehen bleiben ruhig. Satz fertig, dann der andere Fuß."
+   }
+  ]
+ },
+ "X-schien-1": {
+  "src": "videos/X-schien-1.mp4",
+  "poster": "videos/X-schien-1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß auf Teppich oder Matte gerade hinstellen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Fußspitzen hochziehen und kleine Schritte nur auf den Fersen gehen."
+   },
+   {
+    "t": 10.7,
+    "label": "Fehler",
+    "text": "Der Po darf nicht nach hinten rausschieben."
+   },
+   {
+    "t": 14.4,
+    "label": "Nochmal",
+    "text": "Aufrecht bleiben, kleine Schritte. Dann kurz Pause."
+   }
+  ]
+ },
+ "X-innen-3": {
+  "src": "videos/X-innen-3.mp4",
+  "poster": "videos/X-innen-3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Barfuß auf die Zehen stellen. Die Fersen berühren sich fast."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Auf den Zehen gehen. Fersen hoch und zur Mitte halten."
+   },
+   {
+    "t": 10.7,
+    "label": "Fehler",
+    "text": "Die Füße dürfen nicht nach außen rollen."
+   },
+   {
+    "t": 14.4,
+    "label": "Nochmal",
+    "text": "Das Gewicht liegt auf dem Ballen der großen Zehe. Dann kurz Pause."
+   }
+  ]
+ },
+ "wadedehnen": {
+  "src": "videos/Wadedehnen.mp4",
+  "poster": "videos/Wadedehnen.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Hände an die Wand, ein Bein weit nach hinten. Die Ferse bleibt am Boden."
+   },
+   {
+    "t": 3.4,
+    "label": "Gestreckt",
+    "text": "Hinteres Knie gestreckt: 30 Sek. halten."
+   },
+   {
+    "t": 9.2,
+    "label": "Gebeugt",
+    "text": "Hinteres Knie leicht beugen, Ferse bleibt unten: 30 Sek. halten. Nur angenehm ziehen, nicht wippen. Dann das andere Bein."
    }
   ]
  }

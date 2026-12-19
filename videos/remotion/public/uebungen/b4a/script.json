@@ -1,0 +1,156 @@
+{
+ "id": "b4a",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Rudern",
+    "mit Band"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 10.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 10.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11,
+   "to": 14.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 18,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Band *über die Stange* · hinknien",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.6,
+   "text": "Ellbogen *eng nach hinten*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 8,
+   "text": "Langsam wieder *nach vorn*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 8,
+   "to": 10.7,
+   "text": "Schulterblätter *zusammen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11,
+   "to": 14.3,
+   "text": "Schultern ziehen *zu den Ohren*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 18,
+   "text": "Schultern *unten* · Rücken arbeitet",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 9,
+   "to": 10.6,
+   "anchor": "spb",
+   "r": 60,
+   "color": "green",
+   "label": "HIER ZUSAMMEN",
+   "lx": 160,
+   "ly": -190
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5,
+   "anchor": "elbowL",
+   "fix": true,
+   "ox": 0,
+   "oy": 60,
+   "dx": 150,
+   "dy": 20,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.2,
+   "to": 14,
+   "anchor": "shL",
+   "fix": true,
+   "ox": 60,
+   "oy": 0,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 12.9,
+   "to": 14.3,
+   "anchor": "chest",
+   "ox": -260,
+   "oy": 60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Großes Band über die Klimmzugstange hängen, davor knien, beide Enden greifen."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Ellbogen eng am Körper nach hinten ziehen, Schulterblätter zusammen. Langsam zurück."
+  },
+  {
+   "t": 10.5,
+   "label": "Fehler",
+   "text": "Die Schultern dürfen nicht zu den Ohren hochziehen."
+  },
+  {
+   "t": 14.2,
+   "label": "Nochmal",
+   "text": "Schultern bleiben unten. Stell dir einen Stift zwischen den Schulterblättern vor."
+  }
+ ]
+}
