@@ -6,6 +6,8 @@ import { analyzeRun } from '../../shared/analysis.js';
 import { spotStatus, ANSWERS } from '../../shared/followup.js';
 import { coachReply } from './ai.js';
 import { replyPromise, nextCoachRound, COACH_HOURS } from '../../shared/config.js';
+import { monthRange, isMonth, manualOverrides, sickDays, dayDone, monthDay, monthProgress, computeStreak, KRAFT_SCHWELLE, autoBrief, validateBrief } from '../../shared/month.js';
+import { planChange } from '../../shared/planchange.js';
 import { applyExTexts, buildExText, knownExId, normDone } from '../../shared/extexts.js';
 
 const followupsFor = (date, data) => spotStatus(date, weakSpots(date, data.runs, data.checks, data.athleteNotes, data.spotChecks), data.spotChecks);
@@ -71,7 +73,7 @@ const str = (v, max = 2000) => (v == null || v === '' ? null : String(v).slice(0
 // ---------- Daten laden ----------
 async function loadData(env, until) {
   const from = addDays(until, -60);
-  const [checks, runs, feedback, manual, coachPlan, athleteNotes, spotChecks, wellness] = await Promise.all([
+  const [checks, runs, feedback, manual, coachPlan, athleteNotes, spotChecks, wellness, shifts] = await Promise.all([
     env.DB.prepare('SELECT * FROM checks WHERE date >= ? ORDER BY date').bind(from).all(),
     env.DB.prepare('SELECT * FROM runs WHERE date >= ? ORDER BY date, id').bind(from).all(),
     env.DB.prepare('SELECT * FROM feedback WHERE date >= ? ORDER BY date, id').bind(from).all(),
@@ -80,8 +82,13 @@ async function loadData(env, until) {
     env.DB.prepare('SELECT * FROM athlete_notes WHERE date >= ? ORDER BY id').bind(from).all(),
     env.DB.prepare('SELECT * FROM spot_checks WHERE date >= ? ORDER BY date, id').bind(from).all(),
     env.DB.prepare('SELECT * FROM wellness WHERE date >= ? ORDER BY date').bind(from).all(),
+    loadShifts(env),
   ]);
-  return { checks: checks.results, runs: runs.results, feedback: feedback.results, manual: manual.results, coachPlan: coachPlan.results, athleteNotes: athleteNotes.results, spotChecks: spotChecks.results, wellness: wellness.results };
+  return { checks: checks.results, runs: runs.results, feedback: feedback.results, manual: manual.results, coachPlan: coachPlan.results, athleteNotes: athleteNotes.results, spotChecks: spotChecks.results, wellness: wellness.results, shifts };
+}
+/** Plan-Verschiebungen (Tabelle plan_shifts). Fehlt die Tabelle noch (Migration nicht gelaufen), gilt: keine Verschiebung. */
+async function loadShifts(env) {
+  try { return (await env.DB.prepare('SELECT from_date, days, reason FROM plan_shifts ORDER BY id').all()).results; } catch { return []; }
 }
 async function getSettings(env) {
   const { results } = await env.DB.prepare('SELECT key, value FROM settings').all();
@@ -110,8 +117,75 @@ async function loadChat(env, { before = null, limit = 60 } = {}) {
 }
 async function dayFor(env, date, data, settings, opts = {}) {
   const a = adjust(date, data);
-  const day = applyExTexts(getDay(date, { overrides: a.overrides, fpFree: settings.fpFree ?? undefined, mini: opts.mini }), settings.exTexts);
+  const day = applyExTexts(getDay(date, { overrides: a.overrides, fpFree: settings.fpFree ?? undefined, mini: opts.mini, shifts: data.shifts }), settings.exTexts);
   return { day, ampel: a.ampel, messages: a.messages };
+}
+
+// ---------- Monat, Streak, Coach-Kurzfassung ----------
+const sickFromChecks = (checks, from, to) => (checks || []).filter((c) => c.sick && c.date >= from && c.date <= to).map((c) => c.date);
+const noPause = (ov) => { const o = { ...ov }; delete o.pause; return o; };
+/** Geplanter Tag (mit Plan-Verschiebung und einzeln verschobenen Tagen, ohne Absagen/Ampel). */
+const planDayOf = (date, manual, shifts) => getDay(date, { overrides: noPause(manualOverrides(manual, date)), shifts });
+const groupBy = (rows, key) => { const m = {}; for (const r of rows) (m[r[key]] ||= []).push(r); return m; };
+
+async function buildMonth(env, m, today) {
+  const { first, last } = monthRange(m);
+  const settings = await getSettings(env);
+  const data = await loadData(env, addDays(last, 1));
+  const { results: doneRows } = await env.DB.prepare('SELECT date, item_id, value, done_at FROM done WHERE date >= ? AND date <= ?').bind(first, last).all();
+  const doneBy = groupBy(doneRows, 'date');
+  const sick = sickDays(data.manual, data.athleteNotes, first, last);
+  for (const d of sickFromChecks(data.checks, first, last)) sick.add(d);
+  const days = [];
+  for (let d = first; d <= last; d = addDays(d, 1)) {
+    const plan = planDayOf(d, data.manual, data.shifts);
+    const eff = (await dayFor(env, d, data, settings)).day;
+    const base = eff.type === plan.type ? eff : plan;
+    days.push(monthDay({ date: d, today, plan, eff, doneMap: normDone(base, doneBy[d] || []), runs: data.runs.filter((r) => r.date === d), sick: sick.has(d) }));
+  }
+  return { month: m, days, progress: monthProgress(days, today) };
+}
+async function buildStreak(env, today) {
+  const start = [PLAN.week0Start, addDays(today, -120)].sort().pop();
+  const [shifts, man, notes, chk, dn, rn] = await Promise.all([
+    loadShifts(env),
+    env.DB.prepare('SELECT * FROM overrides WHERE date >= ? ORDER BY id').bind(start).all(),
+    env.DB.prepare('SELECT date, text, created_at FROM athlete_notes WHERE date >= ?').bind(start).all(),
+    env.DB.prepare('SELECT date, sick FROM checks WHERE date >= ? AND sick = 1').bind(start).all(),
+    env.DB.prepare('SELECT date, item_id, value, done_at FROM done WHERE date >= ? AND date <= ?').bind(start, today).all(),
+    env.DB.prepare('SELECT date FROM runs WHERE date >= ? AND date <= ?').bind(start, today).all(),
+  ]);
+  const sick = sickDays(man.results, notes.results, start, today);
+  for (const d of sickFromChecks(chk.results, start, today)) sick.add(d);
+  const doneBy = groupBy(dn.results, 'date');
+  const runsBy = groupBy(rn.results, 'date');
+  const days = [];
+  for (let d = start; d <= today; d = addDays(d, 1)) {
+    const day = planDayOf(d, man.results, shifts);
+    if (day.type !== 'run' && day.type !== 'strength') { days.push({ date: d, type: day.type, done: false, sick: sick.has(d) }); continue; }
+    days.push({ date: d, type: day.type, done: dayDone(day, normDone(day, doneBy[d] || []), runsBy[d] || []), sick: sick.has(d) });
+  }
+  return computeStreak(days, today);
+}
+async function buildBrief(env, today) {
+  const stored = await env.DB.prepare("SELECT data FROM coach_plan WHERE date = ? AND kind = 'brief'").bind(today).first();
+  if (stored) { try { const b = JSON.parse(stored.data); return { date: today, gestern: b.gestern, geaendert: b.geaendert, heute: b.heute, achten: b.achten, source: 'coach' }; } catch { /* kaputt: Fallback */ } }
+  const settings = await getSettings(env);
+  const data = await loadData(env, addDays(today, 1));
+  const yDate = addDays(today, -1);
+  const y = (await dayFor(env, yDate, data, settings)).day;
+  const { results: yDone } = await env.DB.prepare('SELECT item_id, value, done_at FROM done WHERE date = ?').bind(yDate).all();
+  const t = await dayFor(env, today, data, settings);
+  const yRuns = data.runs.filter((r) => r.date === yDate);
+  const recent = data.manual.filter((o) => o.date >= addDays(today, -3) && o.date <= addDays(today, 7) && o.reason).map((o) => o.reason).reverse();
+  const focus = [];
+  for (const c of data.coachPlan) {
+    if (c.kind !== 'focus' || c.date > today || diffDays(today, c.date) > 7) continue;
+    let d; try { d = JSON.parse(c.data); } catch { continue; }
+    for (const a of d.areas || []) if (AREAS[a.area] && !focus.includes(AREAS[a.area].label)) focus.push(AREAS[a.area].label);
+  }
+  const b = autoBrief({ today, yesterday: { day: y, done: dayDone(y, normDone(y, yDone), yRuns), runs: yRuns }, todayDay: t.day, recentReasons: [...t.day.reasons, ...recent], focus: focus.slice(0, 2) });
+  return { ...b, source: 'auto' };
 }
 
 // ---------- Push ----------
@@ -205,7 +279,7 @@ async function importStravaActivity(env, id) {
   const a = await res.json();
   if (!['Run', 'TrailRun', 'VirtualRun'].includes(a.sport_type || a.type)) return 'not-run';
   const date = berlinDate(new Date(a.start_date));
-  const planned = getDay(date);
+  const planned = getDay(date, { shifts: await loadShifts(env) });
   const workout = planned.type === 'run' ? planned.workout : 'Locker (frei)';
   const existing = await env.DB.prepare("SELECT id FROM runs WHERE date = ? AND (strava_id IS NULL) AND source = 'app' ORDER BY id DESC").bind(date).first();
   const vals = [a.moving_time ?? a.elapsed_time ?? null, Math.round(a.distance || 0) || null, int(a.average_heartrate), int(a.max_heartrate), a.average_cadence ? Math.round(a.average_cadence * 2) : null];
@@ -295,6 +369,14 @@ async function handle(req, env, ctx) {
   // Coach-Schnittstelle für Claude (eigener Token, nur lesen + Notiz schreiben)
   if (path.startsWith('/coach/')) {
     const auth = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
+    if (path === '/coach/brief' && req.method === 'GET') {
+      // Die App liest die 4 Zeilen mit dem App-Token (der Coach darf es auch mit seinem Token)
+      const sess = await verifyToken(env, auth);
+      const appOk = !!sess && (!sess.s || sess.s === 'app');
+      const coachOk = !!env.COACH_TOKEN && safeEqual(auth, env.COACH_TOKEN);
+      if (!appOk && !coachOk) return reply({ error: 'unauthorized' }, 401);
+      return reply(await buildBrief(env, berlinDate()));
+    }
     if (!env.COACH_TOKEN || !safeEqual(auth, env.COACH_TOKEN)) return reply({ error: 'unauthorized' }, 401);
     const date = berlinDate();
     if (path === '/coach/summary') {
@@ -403,6 +485,37 @@ async function handle(req, env, ctx) {
       await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('exTexts', ?)").bind(JSON.stringify(ex)).run();
       return reply({ ok: true, exId, saved: ex[exId] || null, undo: 'POST /coach/exercise {"exId", "undo": true} stellt die vorige Version wieder her' });
     }
+    if (path === '/coach/brief' && req.method === 'POST') {
+      // Die 4 Zeilen „Coach in 4 Zeilen“ (je höchstens 120 Zeichen)
+      const v = validateBrief(await req.json().catch(() => null));
+      if (v.error) return reply({ ok: false, error: v.error }, 400);
+      const bDate = v.date || date;
+      if (Math.abs(diffDays(bDate, date)) > 1) return reply({ ok: false, error: 'date: nur gestern, heute oder morgen' }, 400);
+      await env.DB.prepare("INSERT OR REPLACE INTO coach_plan (date, kind, data, created_at) VALUES (?, 'brief', ?, ?)").bind(bDate, JSON.stringify(v.brief), now()).run();
+      return reply({ ok: true, date: bDate });
+    }
+    if (path === '/coach/plan-change' && req.method === 'POST') {
+      // Der Coach ändert den Plan wirklich – aber nur per Whitelist und mit Sicherheitsregeln (shared/planchange.js)
+      const b = await req.json().catch(() => null);
+      const since = addDays(date, -30);
+      const [man, notes, shifts] = await Promise.all([
+        env.DB.prepare('SELECT * FROM overrides WHERE date >= ? ORDER BY id').bind(since).all(),
+        env.DB.prepare('SELECT date, text, created_at FROM athlete_notes WHERE date >= ?').bind(since).all(),
+        loadShifts(env),
+      ]);
+      const res = planChange(b, { today: date, shifts, manual: man.results, notes: notes.results });
+      if (res.ok && res.ops.length) {
+        try {
+          await env.DB.batch(res.ops.map((o) => (o.table === 'plan_shifts'
+            ? env.DB.prepare('INSERT INTO plan_shifts (from_date, days, reason, created_at) VALUES (?, ?, ?, ?)').bind(o.from_date, o.days, o.reason, now())
+            : env.DB.prepare('INSERT INTO overrides (date, field, value, reason, created_at) VALUES (?, ?, ?, ?, ?)').bind(o.date, o.field, o.value, o.reason, now()))));
+        } catch (e) {
+          const msg = /plan_shifts/i.test(String(e?.message || e)) ? 'Plan-Verschiebung noch nicht eingerichtet (Migration 0005 fehlt)' : 'Plan-Änderung konnte nicht gespeichert werden';
+          return reply({ ok: false, applied: [], refused: [msg] });
+        }
+      }
+      return reply({ ok: res.ok, applied: res.applied, refused: res.refused }, res.invalid ? 400 : 200);
+    }
     if (path === '/coach/override' && req.method === 'POST') {
       const b = await req.json().catch(() => ({}));
       if (!isDate(b.date) || !['workout', 'runNote', 'pause'].includes(b.field)) return reply({ error: 'date/field ungültig' }, 400);
@@ -441,6 +554,12 @@ async function handle(req, env, ctx) {
     const before = url.searchParams.get('before');
     return reply(await loadChat(env, { before: before && /^\d{4}-/.test(before) ? before : null, limit: 60 }));
   }
+  if (path === '/month' && req.method === 'GET') {
+    const m = url.searchParams.get('m') || berlinDate().slice(0, 7);
+    if (!isMonth(m)) return reply({ error: 'm muss JJJJ-MM sein' }, 400);
+    return reply(await buildMonth(env, m, berlinDate()));
+  }
+  if (path === '/streak' && req.method === 'GET') return reply(await buildStreak(env, berlinDate()));
   if (path === '/week' && req.method === 'GET') {
     const settings = await getSettings(env);
     const mon = addDays(date, -((weekday(date) + 6) % 7));
@@ -457,7 +576,7 @@ async function handle(req, env, ctx) {
       const dn = normDone(day, done.filter((x) => x.date === d));
       const fullDone = exItems.filter((it) => { const v = dn[it.id]; const n = (it.setList || []).length; return v && (n > 1 ? v >= n : true); }).length;
       days.push({ date: d, label: day.label, type: day.type, title: day.title, workout: day.workout, adjusted: !!day.adjusted || day.reasons.length > 0, done: ids.length, total, ran,
-        complete: day.type === 'run' ? ran : day.type === 'strength' || day.type === 'fp' ? total > 0 && fullDone >= Math.ceil(total * 0.6) : false });
+        complete: day.type === 'run' ? ran : day.type === 'strength' || day.type === 'fp' ? total > 0 && fullDone >= Math.ceil(total * KRAFT_SCHWELLE) : false });
     }
     return reply({ week: planWeek(mon), days });
   }
@@ -604,6 +723,8 @@ async function handle(req, env, ctx) {
       const allowed = ['push', 'morningWeek', 'morningWeekend', 'fpFree', 'fpLinks', 'onboarded'];
       for (const [k, v] of Object.entries(body)) {
         if (!allowed.includes(k)) continue;
+        if ((k === 'morningWeek' || k === 'morningWeekend') && !/^\d{2}:\d{2}$/.test(String(v))) continue;
+        if (k === 'fpLinks' && !(v && typeof v === 'object' && Object.values(v).every((x) => typeof x === 'string' && /^https:\/\//.test(x)))) continue;
         const val = k === 'fpLinks' ? JSON.stringify(v) : typeof v === 'boolean' ? (v ? '1' : '0') : String(v);
         await env.DB.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').bind(k, val).run();
       }

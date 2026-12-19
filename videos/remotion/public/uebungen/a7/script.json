@@ -1,0 +1,27 @@
+{
+  "id": "a7",
+  "plan": "A7 Fuß nach innen gegen das Band",
+  "elements": [
+    {"type": "title", "from": 0.2, "to": 2.7, "lines": ["Fuß nach innen", "gegen das Band"]},
+    {"type": "ring", "from": 1.0, "to": 2.7, "anchor": "fuss", "r": 34, "color": "green", "label": "BAND UM DIE FUSSMITTE", "lx": 40, "ly": 120},
+    {"type": "wipe", "at": 2.65, "color": "cyan"},
+    {"type": "badge", "from": 3.0, "to": 11.4, "kind": "RICHTIG"},
+    {"type": "caption", "from": 3.0, "to": 3.95, "text": "Spitze leicht *runter*", "color": "green"},
+    {"type": "caption", "from": 3.95, "to": 4.95, "text": "Fuß nach *innen*", "color": "green"},
+    {"type": "arrow", "from": 3.7, "to": 5.0, "anchor": "zehe", "fix": true, "ox": -10, "oy": -70, "dx": 190, "dy": 10, "bend": -60, "color": "green"},
+    {"type": "caption", "from": 4.95, "to": 7.9, "text": "*3 Sek.* langsam zurück", "color": "cyan"},
+    {"type": "ring", "from": 5.3, "to": 11.2, "anchor": "knie", "r": 48, "color": "green", "label": "KNIE ZEIGT HOCH", "lx": -60, "ly": -120},
+    {"type": "caption", "from": 7.9, "to": 11.4, "text": "Nur der *Fuß* bewegt sich", "color": "green"},
+    {"type": "arrow", "from": 8.3, "to": 9.6, "anchor": "zehe", "fix": true, "ox": -10, "oy": -70, "dx": 190, "dy": 10, "bend": -60, "color": "green"},
+    {"type": "wipe", "at": 11.55, "color": "red"},
+    {"type": "badge", "from": 12.2, "to": 15.1, "kind": "FALSCH"},
+    {"type": "caption", "from": 12.3, "to": 15.1, "text": "Ganzes Bein *dreht mit*", "color": "red"},
+    {"type": "ring", "from": 12.6, "to": 15.0, "anchor": "knie", "r": 44, "color": "red"},
+    {"type": "arrow", "from": 12.5, "to": 14.0, "anchor": "knie", "fix": true, "ox": -40, "oy": -60, "dx": 120, "dy": 20, "bend": -50, "color": "red"},
+    {"type": "x", "from": 13.6, "to": 15.0, "anchor": "knie", "ox": 230, "oy": 40},
+    {"type": "wipe", "at": 15.25, "color": "green"},
+    {"type": "badge", "from": 15.8, "to": 18.5, "kind": "RICHTIG"},
+    {"type": "caption", "from": 15.8, "to": 18.5, "text": "Knie *hoch* · nur der *Fuß*", "color": "green"},
+    {"type": "arrow", "from": 16.0, "to": 17.4, "anchor": "zehe", "fix": true, "ox": -10, "oy": -70, "dx": 190, "dy": 10, "bend": -60, "color": "green"}
+  ]
+}

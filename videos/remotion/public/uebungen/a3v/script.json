@@ -1,0 +1,196 @@
+{
+ "id": "a3v",
+ "plan": "A3 ab Woche 6: Ausfallschritt",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Ausfallschritt",
+    "so tief es sauber geht"
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 0.5,
+   "to": 2.8,
+   "text": "Großer Schritt nach *vorn*",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 1.8,
+   "to": 2.9,
+   "anchor": "fuss_v",
+   "r": 38,
+   "color": "green",
+   "label": "SCHRITT: 2 FUSSLÄNGEN",
+   "lx": -170,
+   "ly": -120
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 12.3,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 3.0,
+   "to": 5.2,
+   "text": "Hinteres Knie *runter*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.1,
+   "to": 5.0,
+   "anchor": "knie_h",
+   "fix": true,
+   "ox": 40,
+   "oy": -40,
+   "dx": 0,
+   "dy": 150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 4.8,
+   "to": 6.6,
+   "anchor": "knie_h",
+   "r": 40,
+   "color": "green",
+   "label": "KNIE BLEIBT ÜBER DEM BODEN",
+   "lx": -120,
+   "ly": 120
+  },
+  {
+   "type": "caption",
+   "from": 5.3,
+   "to": 6.8,
+   "text": "Vorderes Bein *drückt hoch*",
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 7.4,
+   "to": 9.6,
+   "anchors": [
+    "huefte",
+    "knie_v",
+    "fuss_v"
+   ],
+   "color": "green",
+   "label": "KNIE ÜBER DEM FUSS",
+   "ly": -120
+  },
+  {
+   "type": "caption",
+   "from": 7.0,
+   "to": 9.8,
+   "text": "Knie bleibt *über dem Fuß*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.8,
+   "to": 12.3,
+   "text": "Oberkörper *gerade*",
+   "color": "cyan"
+  },
+  {
+   "type": "line",
+   "from": 10.0,
+   "to": 12.0,
+   "anchors": [
+    "kopf",
+    "schulter",
+    "huefte"
+   ],
+   "color": "green"
+  },
+  {
+   "type": "wipe",
+   "at": 12.45,
+   "color": "red"
+  },
+  {
+   "type": "badge",
+   "from": 12.7,
+   "to": 16.3,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "caption",
+   "from": 12.8,
+   "to": 16.3,
+   "text": "Knie fällt *nach innen*",
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 13.8,
+   "to": 15.4,
+   "anchor": "knie_v",
+   "fix": true,
+   "ox": -60,
+   "oy": -20,
+   "dx": 130,
+   "dy": 0,
+   "bend": -30,
+   "color": "red"
+  },
+  {
+   "type": "ring",
+   "from": 14.2,
+   "to": 16.0,
+   "anchor": "knie_v",
+   "r": 50,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 14.7,
+   "to": 16.0,
+   "anchor": "knie_v",
+   "ox": 210,
+   "oy": -120
+  },
+  {
+   "type": "wipe",
+   "at": 16.65,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 16.9,
+   "to": 21.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 16.9,
+   "to": 21.0,
+   "text": "Langsam runter · *tief* · hoch",
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 18.4,
+   "to": 20.0,
+   "anchors": [
+    "huefte",
+    "knie_v",
+    "fuss_v"
+   ],
+   "color": "green"
+  }
+ ]
+}

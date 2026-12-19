@@ -1,0 +1,13 @@
+{
+ "1": {"class_type": "UNETLoader", "inputs": {"unet_name": "wan2.2_ti2v_5B_fp16.safetensors", "weight_dtype": "default"}},
+ "2": {"class_type": "CLIPLoader", "inputs": {"clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "type": "wan", "device": "default"}},
+ "3": {"class_type": "VAELoader", "inputs": {"vae_name": "wan2.2_vae.safetensors"}},
+ "4": {"class_type": "ModelSamplingSD3", "inputs": {"model": ["1", 0], "shift": 8}},
+ "5": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": "A smooth grey 3D mannequin figure lying on its back on a blue exercise mat in a blue studio performs a glute bridge exercise: knees bent, feet flat, it slowly lifts the hips up until knees, hips and shoulders form one straight line, holds two seconds, then slowly lowers the hips back down to the mat. Static camera, clean 3D render, smooth slow motion, anatomically correct."}},
+ "6": {"class_type": "CLIPTextEncode", "inputs": {"clip": ["2", 0], "text": "deformed body, extra limbs, morphing, melting, blurry, camera shake, text, watermark, bright colors, overexposed, static, frozen"}},
+ "7": {"class_type": "LoadImage", "inputs": {"image": "a4_start.png"}},
+ "8": {"class_type": "Wan22ImageToVideoLatent", "inputs": {"vae": ["3", 0], "width": 640, "height": 640, "length": 73, "batch_size": 1, "start_image": ["7", 0]}},
+ "9": {"class_type": "KSampler", "inputs": {"model": ["4", 0], "positive": ["5", 0], "negative": ["6", 0], "latent_image": ["8", 0], "seed": 42, "steps": 20, "cfg": 5, "sampler_name": "uni_pc", "scheduler": "simple", "denoise": 1}},
+ "10": {"class_type": "VAEDecode", "inputs": {"samples": ["9", 0], "vae": ["3", 0]}},
+ "11": {"class_type": "SaveImage", "inputs": {"images": ["10", 0], "filename_prefix": "wan_a4/f"}}
+}

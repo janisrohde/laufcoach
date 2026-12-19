@@ -121,7 +121,7 @@ export const parseTime = (s) => {
 const fmtPace = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
 
 /** Geplanter (unangepasster) Lauf an einem Datum. */
-const plannedRun = (d) => { const x = getDay(d); return x.type === 'run' ? x.workout : null; };
+const plannedRun = (d, shifts) => { const x = getDay(d, shifts && shifts.length ? { shifts } : {}); return x.type === 'run' ? x.workout : null; };
 
 /**
  * Hauptfunktion: Anpassungen für `date`.
@@ -138,8 +138,8 @@ export function adjust(date, data = {}) {
   const manToday = (data.manual || []).filter((x) => x.date === date);
   const movedAway = manToday.some((m) => m.field === 'moved');
   const addedRun = [...manToday].reverse().find((m) => m.field === 'addRun' && PLAN.workouts[m.value])?.value || null;
-  const planned = movedAway ? addedRun : plannedRun(date) || addedRun;
-  const baseType = getDay(date).type;
+  const planned = movedAway ? addedRun : plannedRun(date, data.shifts) || addedRun;
+  const baseType = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type;
   const addedSession = manToday.some((m) => m.field === 'addSession');
   // Echter Tagestyp nach Verschieben: weg verschoben = frei, Lauf/Kraft dazu = Lauf/Kraft
   const effType = planned ? 'run' : movedAway ? (addedSession ? 'strength' : 'rest') : addedSession && baseType === 'rest' ? 'strength' : baseType;
@@ -284,7 +284,7 @@ export function adjust(date, data = {}) {
     const mon = mondayOf(date);
     const monCheck = checks.find((c) => c.date === mon);
     const prevSun = addDays(date, -7);
-    const prevPlanned = planWeek(prevSun) >= 1 ? plannedRun(prevSun) : null;
+    const prevPlanned = planWeek(prevSun) >= 1 ? plannedRun(prevSun, data.shifts) : null;
     const prevLongRun = runs.find((r) => r.date === prevSun && kindOf(r.workout) === 'long');
     const prevKm = prevLongRun && PLAN.workouts[prevLongRun.workout] ? PLAN.workouts[prevLongRun.workout].km : prevPlanned && kindOf(prevPlanned) === 'long' ? PLAN.workouts[prevPlanned].km : null;
     if (monCheck && monCheck.squat != null && monCheck.squat > 2 && prevKm && km > prevKm) {
@@ -366,7 +366,7 @@ export function adjust(date, data = {}) {
   const status = spotStatus(date, weakSpots(date, runs, checks, data.athleteNotes || [], data.spotChecks || []), data.spotChecks || []);
   // „weg“ gemeldet: noch 7 Tage Vorbeugung, dann fällt die Stelle raus
   const focus = status.filter((f) => !(f.closed && f.closedDays > 7));
-  const dayType = getDay(date).type;
+  const dayType = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type;
   for (const f of status) {
     if (f.worse && ['schienbein', 'knie', 'innenknoechel', 'aussenknoechel', 'wade', 'grosszehe'].includes(f.area) && dayType === 'run' && !ov.pause) {
       ov.runNote = 'Lauf heute nur locker und flach, höchstens 30 min. Tut es beim Laufen mehr als 3 von 10 weh? Dann geh sofort.';
@@ -395,7 +395,7 @@ export function adjust(date, data = {}) {
   }
 
   // ---------- Plan von Claude (Coach-Routine) ----------
-  const isStrengthDay = getDay(date).type === 'strength';
+  const isStrengthDay = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type === 'strength';
   for (const c of data.coachPlan || []) {
     let d;
     try { d = typeof c.data === 'string' ? JSON.parse(c.data) : c.data; } catch { continue; }
@@ -508,7 +508,7 @@ export function weekReport(date, data, doneByDate = {}) {
   const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
   let planned = 0; let done = 0;
   for (const d of days) {
-    const day = getDay(d, { overrides: adjust(d, data).overrides });
+    const day = getDay(d, { overrides: adjust(d, data).overrides, shifts: data.shifts });
     if (day.type === 'run' || day.type === 'strength') {
       planned++;
       const ids = doneByDate[d] || [];

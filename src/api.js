@@ -21,6 +21,7 @@ export async function api(path, { method = 'GET', body } = {}) {
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json().catch(() => ({}));
+  if (res.status === 401 && path.startsWith('/coach/')) throw new Error(data.error || 'Fehler 401'); // Coach-Pfade melden nie ab
   if (res.status === 401 && path !== '/auth') { setToken(null); throw new AuthError('Bitte neu anmelden.'); }
   if (!res.ok) throw new Error(data.error || `Fehler ${res.status}`);
   return data;

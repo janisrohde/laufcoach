@@ -20,3 +20,7 @@ Wenn Janis das schreibt, ohne Nachfrage komplett umsetzen:
 4. Coach-Chat soll Janis' Nachrichten von heute (athlete_notes 2026-11-17) nochmal lesen und antworten: Routine einmal „Jetzt ausführen“.
 5. Functional-Patterns-Teil in der App überprüfen – Janis findet die FP-Übung dort schlecht/unklar: einfacher, klarer, passend zum Plan.
 6. Kurz zeigen, was geändert wurde; Gehirn `Projekte/Laufcoach-App.md` aktualisieren.
+
+
+## ⭐ NEUER AUFTRAG (18.12.2026): Remake
+Wenn Janis „Remake starten“ oder „weiter mit dem Remake“ schreibt: `AUFTRAG-REMAKE.md` lesen und komplett ausführen (Stand in `remake/FORTSCHRITT-REMAKE.md`). Skizzen in `remake/skizzen/`.

@@ -1,0 +1,176 @@
+{
+ "id": "a6",
+ "plan": "A6 Fußspitzen hoch an der Wand",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.4,
+   "lines": [
+    "Fußspitzen hoch",
+    "an der Wand"
+   ]
+  },
+  {
+   "type": "line",
+   "from": 0.6,
+   "to": 2.8,
+   "anchors": [
+    "wand",
+    "ferse"
+   ],
+   "color": "green",
+   "label": "2 FUSSLÄNGEN · 50 CM",
+   "ly": 90
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Po + Schultern an die *Wand*",
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 2.95,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.1,
+   "to": 12.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 3.1,
+   "to": 5.6,
+   "text": "Spitzen *so hoch es geht*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5.0,
+   "anchor": "zehe",
+   "fix": true,
+   "ox": 30,
+   "oy": 0,
+   "dx": 0,
+   "dy": -170,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 3.6,
+   "to": 5.6,
+   "anchor": "ferse",
+   "r": 36,
+   "color": "green",
+   "label": "FERSE BLEIBT UNTEN",
+   "lx": -30,
+   "ly": 110
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 7.9,
+   "text": "*2 Sek.* halten · *2 Sek.* runter",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 7.9,
+   "to": 10.5,
+   "text": "Nur *kurz antippen* · gleich wieder hoch",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 9.0,
+   "to": 12.5,
+   "anchor": "schienbein",
+   "r": 52,
+   "color": "green",
+   "label": "HIER BRENNT ES NACH ~10×",
+   "lx": 0,
+   "ly": -120
+  },
+  {
+   "type": "caption",
+   "from": 10.5,
+   "to": 12.7,
+   "text": "Vorn am *Schienbein* brennt es",
+   "color": "green"
+  },
+  {
+   "type": "wipe",
+   "at": 12.85,
+   "color": "red"
+  },
+  {
+   "type": "badge",
+   "from": 13.1,
+   "to": 17.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "caption",
+   "from": 13.1,
+   "to": 17.6,
+   "text": "Füße *zu nah* · du spürst fast *nichts*",
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 14.0,
+   "to": 17.4,
+   "anchors": [
+    "wand",
+    "ferse"
+   ],
+   "color": "red",
+   "label": "NUR 15 CM",
+   "ly": 90
+  },
+  {
+   "type": "x",
+   "from": 14.8,
+   "to": 17.3,
+   "anchor": "ferse",
+   "ox": 200,
+   "oy": -160
+  },
+  {
+   "type": "wipe",
+   "at": 17.75,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 18.0,
+   "to": 22.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 18.0,
+   "to": 22.0,
+   "text": "Füße *weit weg* · dann brennt's",
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 18.3,
+   "to": 19.6,
+   "anchors": [
+    "wand",
+    "ferse"
+   ],
+   "color": "green",
+   "label": "50 CM",
+   "ly": 80
+  }
+ ]
+}

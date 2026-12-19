@@ -4,12 +4,13 @@
   "start_url": "./#heute",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f5f4f0",
-  "theme_color": "#ff5b2e",
+  "background_color": "#06142B",
+  "theme_color": "#06142B",
   "lang": "de",
   "icons": [
     { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/logo.svg", "sizes": "any", "type": "image/svg+xml" }
   ]
 }

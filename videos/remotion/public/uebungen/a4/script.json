@@ -1,0 +1,29 @@
+{
+  "id": "a4",
+  "plan": "A4 Brücke",
+  "elements": [
+    {"type": "title", "from": 0.2, "to": 2.8, "lines": ["Brücke", "Po hoch, Rücken flach"]},
+    {"type": "ring", "from": 1.2, "to": 2.8, "anchor": "fuss", "r": 40, "color": "green", "label": "FERSEN EINE HAND VOR DEM PO", "lx": 60, "ly": 130},
+    {"type": "wipe", "at": 2.75, "color": "cyan"},
+    {"type": "badge", "from": 3.0, "to": 12.6, "kind": "RICHTIG"},
+    {"type": "caption", "from": 3.0, "to": 3.6, "text": "Po *anspannen*", "color": "green"},
+    {"type": "ring", "from": 3.0, "to": 4.6, "anchor": "po", "r": 46, "color": "green", "label": "PO FEST", "lx": 20, "ly": 120},
+    {"type": "caption", "from": 3.6, "to": 4.8, "text": "Becken *hoch*", "color": "green"},
+    {"type": "arrow", "from": 3.5, "to": 4.9, "anchor": "huefte", "fix": true, "ox": 0, "oy": -30, "dx": 0, "dy": -170, "bend": 0, "color": "green"},
+    {"type": "line", "from": 4.8, "to": 6.8, "anchors": ["knie", "huefte", "schulter"], "color": "green", "label": "GERADE LINIE", "ly": -110},
+    {"type": "caption", "from": 4.8, "to": 6.8, "text": "Oben *2 Sek.* halten", "color": "cyan"},
+    {"type": "caption", "from": 6.8, "to": 8.9, "text": "*Langsam* ablegen", "color": "cyan"},
+    {"type": "caption", "from": 9.0, "to": 12.6, "text": "Du spürst es im *Po*", "color": "green"},
+    {"type": "ring", "from": 10.2, "to": 11.4, "anchor": "po", "r": 46, "color": "green"},
+    {"type": "wipe", "at": 12.75, "color": "red"},
+    {"type": "badge", "from": 13.2, "to": 16.5, "kind": "FALSCH"},
+    {"type": "caption", "from": 13.3, "to": 16.5, "text": "Rücken drückt hoch · *Hohlkreuz*", "color": "red"},
+    {"type": "arrow", "from": 13.5, "to": 15.0, "anchor": "bauch", "fix": true, "ox": 0, "oy": -30, "dx": 0, "dy": -140, "bend": 0, "color": "red"},
+    {"type": "ring", "from": 14.3, "to": 16.3, "anchor": "ruecken", "r": 56, "color": "red"},
+    {"type": "x", "from": 14.8, "to": 16.3, "anchor": "ruecken", "ox": 40, "oy": -200},
+    {"type": "wipe", "at": 16.75, "color": "green"},
+    {"type": "badge", "from": 17.0, "to": 21.0, "kind": "RICHTIG"},
+    {"type": "caption", "from": 17.0, "to": 21.0, "text": "Po drückt hoch · Rücken *flach*", "color": "green"},
+    {"type": "line", "from": 18.2, "to": 19.5, "anchors": ["knie", "huefte", "schulter"], "color": "green"}
+  ]
+}

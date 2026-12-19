@@ -1,0 +1,392 @@
+{
+ "A7": {
+  "src": "videos/A7.mp4",
+  "poster": "videos/A7.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Sitzen, Bein lang. Band um die Fußmitte, anderes Ende innen am Tischbein."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Spitze leicht runter, dann den Fuß nach innen ziehen. 3 Sekunden langsam zurück."
+   },
+   {
+    "t": 11.7,
+    "label": "Fehler",
+    "text": "Nicht das ganze Bein eindrehen. Das Knie zeigt die ganze Zeit nach oben."
+   },
+   {
+    "t": 15.4,
+    "label": "Nochmal",
+    "text": "Nur der Fuß bewegt sich. Du spürst es innen am Unterschenkel."
+   }
+  ]
+ },
+ "A4": {
+  "src": "videos/A4.mp4",
+  "poster": "videos/A4.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken liegt, Füße flach. Fersen eine Hand breit vor dem Po."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Po anspannen, Becken hoch bis Knie, Hüfte und Schulter eine Linie sind. 2 Sek. halten."
+   },
+   {
+    "t": 12.7,
+    "label": "Fehler",
+    "text": "Kein Hohlkreuz: Nicht mit dem Rücken hochdrücken, der Po macht die Arbeit."
+   },
+   {
+    "t": 16.6,
+    "label": "Nochmal",
+    "text": "Po drückt hoch, Rücken bleibt flach. Langsam ablegen."
+   }
+  ]
+ },
+ "A4:Brücke auf einem Bein": {
+  "src": "videos/A4-einbeinig.mp4",
+  "poster": "videos/A4-einbeinig.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ein Fuß steht, das andere Bein gestreckt in der Luft. Beide Knie gleich hoch."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit dem Fuß am Boden das Becken hochdrücken bis zur geraden Linie. 2 Sek. halten, langsam ab."
+   },
+   {
+    "t": 12.5,
+    "label": "Fehler",
+    "text": "Das Becken darf nicht zur Seite vom freien Bein kippen."
+   },
+   {
+    "t": 16.6,
+    "label": "Nochmal",
+    "text": "Beide Hüften bleiben gleich hoch, wie ein Brett. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "A3:Ausfallschritt (halb tief)": {
+  "src": "videos/A3-halb.mp4",
+  "poster": "videos/A3-halb.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Großer Schritt nach vorn, ca. 2 Fußlängen. Füße hüftbreit wie auf Schienen, hinten auf dem Ballen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Hinteres Knie langsam runter, nur halb so tief. Vorderes Bein drückt dich hoch."
+   },
+   {
+    "t": 12.2,
+    "label": "Fehler",
+    "text": "Das vordere Knie darf nicht nach innen fallen."
+   },
+   {
+    "t": 16.5,
+    "label": "Nochmal",
+    "text": "Knie über dem Fuß, Oberkörper gerade. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "A6": {
+  "src": "videos/A6.mp4",
+  "poster": "videos/A6.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken an die Wand, Fersen 2 Fußlängen (50 cm) weg, Handtuch unter die Fersen."
+   },
+   {
+    "t": 2.8,
+    "label": "Richtig",
+    "text": "Spitzen so hoch es geht, Fersen bleiben unten. 2 Sek. halten, 2 Sek. runter, nur kurz antippen."
+   },
+   {
+    "t": 12.6,
+    "label": "Fehler",
+    "text": "Füße zu nah an der Wand: dann spürst du fast nichts."
+   },
+   {
+    "t": 17.6,
+    "label": "Nochmal",
+    "text": "Füße weit weg, dann brennt es nach ca. 10× vorn am Schienbein."
+   }
+  ]
+ },
+ "A4:Brücke langsam": {
+  "src": "videos/A4.mp4",
+  "poster": "videos/A4.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Rücken liegt, Füße flach. Fersen eine Hand breit vor dem Po."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Po anspannen, Becken hoch bis Knie, Hüfte und Schulter eine Linie sind. 2 Sek. halten."
+   },
+   {
+    "t": 12.7,
+    "label": "Fehler",
+    "text": "Kein Hohlkreuz: Nicht mit dem Rücken hochdrücken, der Po macht die Arbeit."
+   },
+   {
+    "t": 16.6,
+    "label": "Nochmal",
+    "text": "Po drückt hoch, Rücken bleibt flach. Langsam ablegen."
+   }
+  ]
+ },
+ "A4:Brücke auf einem Bein (3 s halten)": {
+  "src": "videos/A4-einbeinig.mp4",
+  "poster": "videos/A4-einbeinig.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ein Fuß steht, das andere Bein gestreckt in der Luft. Beide Knie gleich hoch."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mit dem Fuß am Boden das Becken hochdrücken bis zur geraden Linie. 2 Sek. halten, langsam ab."
+   },
+   {
+    "t": 12.5,
+    "label": "Fehler",
+    "text": "Das Becken darf nicht zur Seite vom freien Bein kippen."
+   },
+   {
+    "t": 16.6,
+    "label": "Nochmal",
+    "text": "Beide Hüften bleiben gleich hoch, wie ein Brett. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "A3:Ausfallschritt": {
+  "src": "videos/A3.mp4",
+  "poster": "videos/A3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Großer Schritt nach vorn, ca. 2 Fußlängen. Füße hüftbreit wie auf Schienen, hinten auf dem Ballen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Hinteres Knie langsam runter, so tief es sauber geht. Es berührt den Boden nicht."
+   },
+   {
+    "t": 12.2,
+    "label": "Fehler",
+    "text": "Das vordere Knie darf nicht nach innen fallen."
+   },
+   {
+    "t": 16.5,
+    "label": "Nochmal",
+    "text": "Knie über dem Fuß, Oberkörper gerade. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "B2": {
+  "src": "videos/B2.mp4",
+  "poster": "videos/B2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Po an die Wand, Füße eine Fußlänge davor, Knie leicht gebeugt wie beim Skifahren."
+   },
+   {
+    "t": 2.9,
+    "label": "Richtig",
+    "text": "Hoch auf die Zehen, Knie bleiben krumm. 1 Sek. halten, in 3 Sek. runter."
+   },
+   {
+    "t": 12.7,
+    "label": "Fehler",
+    "text": "Die Beine dürfen sich beim Hochgehen nicht strecken."
+   },
+   {
+    "t": 16.6,
+    "label": "Nochmal",
+    "text": "Knie die ganze Zeit gebeugt. Du spürst es tief unten in der Wade."
+   }
+  ]
+ },
+ "A1": {
+  "src": "videos/A1.mp4",
+  "poster": "videos/A1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Gerade hinstellen, Füße hüftbreit, Knie fast gerade."
+   },
+   {
+    "t": 2.9,
+    "label": "Richtig",
+    "text": "Klein und schnell hüpfen, ca. 3 cm, nur aus den Füßen. Leise auf dem Vorfuß landen."
+   },
+   {
+    "t": 11.2,
+    "label": "Fehler",
+    "text": "Nicht hoch springen und nicht tief in die Knie gehen."
+   },
+   {
+    "t": 15.4,
+    "label": "Nochmal",
+    "text": "Wie ein Flummi: klein, schnell, leise."
+   }
+  ]
+ },
+ "B1": {
+  "src": "videos/B1.mp4",
+  "poster": "videos/B1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Neben die Wand stellen, Fingerspitzen an die Wand, anderes Knie leicht hoch."
+   },
+   {
+    "t": 2.9,
+    "label": "Richtig",
+    "text": "Kurzer Fuß: Zehen bleiben lang, große Zehe drückt leicht in den Boden. Still halten."
+   },
+   {
+    "t": 11.4,
+    "label": "Fehler",
+    "text": "Die Hüfte vom Standbein darf nicht zur Seite rausschieben."
+   },
+   {
+    "t": 15.3,
+    "label": "Nochmal",
+    "text": "Hüfte über dem Fuß, Becken gerade wie ein Tablett."
+   }
+  ]
+ },
+ "A2": {
+  "src": "videos/A2.mp4",
+  "poster": "videos/A2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ballen auf die Stufenkante, Fersen hängen frei, Ball zwischen den Fersen, Hand am Geländer."
+   },
+   {
+    "t": 3.0,
+    "label": "Richtig",
+    "text": "In 1 Sek. hoch, 1 Sek. halten, in 3 Sek. runter bis auf Höhe der Stufe."
+   },
+   {
+    "t": 13.5,
+    "label": "Fehler",
+    "text": "Die Füße dürfen nicht nach außen kippen, sonst fällt der Ball raus."
+   },
+   {
+    "t": 17.3,
+    "label": "Nochmal",
+    "text": "Gerade hoch und runter, der Ball bleibt drin. Du spürst es in der Wade."
+   }
+  ]
+ },
+ "A2:Wadenheben auf einem Bein": {
+  "src": "videos/A2-einbeinig.mp4",
+  "poster": "videos/A2-einbeinig.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ballen eines Fußes auf die Kante, anderen Fuß hinten an der Wade einhaken, Hand am Geländer."
+   },
+   {
+    "t": 2.9,
+    "label": "Richtig",
+    "text": "Hoch auf die Zehen, 1 Sek. halten, in 3 Sek. runter bis knapp unter die Stufe."
+   },
+   {
+    "t": 12.9,
+    "label": "Fehler",
+    "text": "Der Fuß darf nicht auf die Außenkante rollen."
+   },
+   {
+    "t": 16.7,
+    "label": "Nochmal",
+    "text": "Gewicht unter der großen Zehe, Ferse zeigt gerade nach hinten. Dann Bein wechseln."
+   }
+  ]
+ },
+ "A3:Ausfallschritt mit Hanteln": {
+  "src": "videos/A3.mp4",
+  "poster": "videos/A3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Großer Schritt nach vorn, ca. 2 Fußlängen. Füße hüftbreit wie auf Schienen, hinten auf dem Ballen."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Hinteres Knie langsam runter, so tief es sauber geht. Es berührt den Boden nicht."
+   },
+   {
+    "t": 12.2,
+    "label": "Fehler",
+    "text": "Das vordere Knie darf nicht nach innen fallen."
+   },
+   {
+    "t": 16.5,
+    "label": "Nochmal",
+    "text": "Knie über dem Fuß, Oberkörper gerade. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "A2:Wadenheben auf einem Bein mit Hantel": {
+  "src": "videos/A2-einbeinig.mp4",
+  "poster": "videos/A2-einbeinig.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Ballen eines Fußes auf die Kante, anderen Fuß hinten an der Wade einhaken, Hand am Geländer."
+   },
+   {
+    "t": 2.9,
+    "label": "Richtig",
+    "text": "Hoch auf die Zehen, 1 Sek. halten, in 3 Sek. runter bis knapp unter die Stufe."
+   },
+   {
+    "t": 12.9,
+    "label": "Fehler",
+    "text": "Der Fuß darf nicht auf die Außenkante rollen."
+   },
+   {
+    "t": 16.7,
+    "label": "Nochmal",
+    "text": "Gewicht unter der großen Zehe, Ferse zeigt gerade nach hinten. Dann Bein wechseln."
+   }
+  ]
+ }
+}

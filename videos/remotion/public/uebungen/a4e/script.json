@@ -1,0 +1,169 @@
+{
+ "id": "a4e",
+ "plan": "A4 Brücke auf einem Bein, ab Woche 5",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Brücke",
+    "auf einem Bein"
+   ]
+  },
+  {
+   "type": "ring",
+   "from": 1.4,
+   "to": 2.8,
+   "anchor": "fuss_frei",
+   "r": 40,
+   "color": "green",
+   "label": "BEIN GESTRECKT IN DER LUFT",
+   "lx": 0,
+   "ly": 150
+  },
+  {
+   "type": "wipe",
+   "at": 2.75,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 12.6,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 3.0,
+   "to": 4.8,
+   "text": "Fuß am Boden *drückt hoch*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 4.9,
+   "anchor": "huefte",
+   "fix": true,
+   "ox": 0,
+   "oy": -30,
+   "dx": 0,
+   "dy": -170,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 4.8,
+   "to": 6.8,
+   "anchors": [
+    "knie",
+    "huefte",
+    "schulter"
+   ],
+   "color": "green",
+   "label": "GERADE LINIE",
+   "ly": -110
+  },
+  {
+   "type": "caption",
+   "from": 4.8,
+   "to": 6.8,
+   "text": "Oben *2 Sek.* halten",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 6.8,
+   "to": 9.0,
+   "text": "*Langsam* ablegen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9.0,
+   "to": 12.6,
+   "text": "Alle Wdh. · dann *Bein wechseln*",
+   "color": "green"
+  },
+  {
+   "type": "wipe",
+   "at": 12.75,
+   "color": "red"
+  },
+  {
+   "type": "badge",
+   "from": 13.0,
+   "to": 16.5,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "caption",
+   "from": 13.1,
+   "to": 16.5,
+   "text": "Becken *kippt* zur Seite",
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 14.6,
+   "to": 16.3,
+   "anchors": [
+    "huefte_l",
+    "huefte_r"
+   ],
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 14.7,
+   "to": 16.0,
+   "anchor": "huefte_r",
+   "fix": true,
+   "ox": -30,
+   "oy": -60,
+   "dx": 0,
+   "dy": 110,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 15.0,
+   "to": 16.3,
+   "anchor": "huefte_l",
+   "ox": 230,
+   "oy": -150
+  },
+  {
+   "type": "wipe",
+   "at": 16.75,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 17.0,
+   "to": 21.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 17.0,
+   "to": 21.0,
+   "text": "Beide Hüften *gleich hoch*",
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 18.2,
+   "to": 19.6,
+   "anchors": [
+    "knie",
+    "huefte",
+    "schulter"
+   ],
+   "color": "green"
+  }
+ ]
+}

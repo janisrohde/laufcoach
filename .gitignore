@@ -8,3 +8,19 @@ ANLEITUNG-START.html
 .claude/
 *.log
 chats-export/
+# Arbeitsdateien (gross oder privat) bleiben nur auf dem PC
+redesign/
+remake/
+videos/blender*/out*/
+videos/remotion/out/
+videos/remotion/check/
+videos/remotion/node_modules/
+videos/remotion/public/uebungen/*/frames
+__pycache__/
+*.blend
+*.blend1
+COACH-PROMPT-REMAKE.txt
+AUFTRAG-REMAKE.md
+videos/final.mp4
+videos/blender2/test/
+videos/blender2/dbg*.py

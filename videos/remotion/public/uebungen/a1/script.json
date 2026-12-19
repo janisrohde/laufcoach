@@ -1,0 +1,128 @@
+{
+ "id": "a1",
+ "plan": "A1 Pogo-Hüpfer",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Pogo-Hüpfer",
+    "klein und schnell"
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Füße hüftbreit · Knie *fast gerade*",
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 3.0,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.2,
+   "to": 11.4,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 6.0,
+   "text": "Nur aus den *Füßen* · ca. 3 cm",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 3.6,
+   "to": 6.0,
+   "anchor": "fuss",
+   "r": 40,
+   "color": "green",
+   "label": "LANDEN AUF DEM VORFUSS",
+   "lx": 0,
+   "ly": -110
+  },
+  {
+   "type": "caption",
+   "from": 6.0,
+   "to": 8.8,
+   "text": "Wie ein *Flummi* · leise",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 6.4,
+   "to": 8.8,
+   "anchor": "knie",
+   "r": 44,
+   "color": "green",
+   "label": "KNIE FAST GERADE",
+   "lx": 0,
+   "ly": -110
+  },
+  {
+   "type": "caption",
+   "from": 8.8,
+   "to": 11.4,
+   "text": "Fersen berühren *kaum* den Boden",
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.5,
+   "color": "red"
+  },
+  {
+   "type": "badge",
+   "from": 11.7,
+   "to": 15.5,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "caption",
+   "from": 11.7,
+   "to": 15.5,
+   "text": "Hoch springen · Knie *tief beugen*",
+   "color": "red"
+  },
+  {
+   "type": "ring",
+   "from": 12.0,
+   "to": 15.2,
+   "anchor": "knie",
+   "r": 50,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 12.6,
+   "to": 15.2,
+   "anchor": "huefte",
+   "ox": 230,
+   "oy": -160
+  },
+  {
+   "type": "wipe",
+   "at": 15.6,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 15.8,
+   "to": 18.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 15.8,
+   "to": 18.0,
+   "text": "Klein · schnell · *leise*",
+   "color": "green"
+  }
+ ]
+}

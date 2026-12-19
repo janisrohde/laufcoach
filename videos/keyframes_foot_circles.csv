@@ -1,0 +1,5 @@
+phase,start_s,end_s,leg_motion,camera,overlay_text
+title,0.0,1.5,still,wide,Fußkreise mit Band
+right1,1.5,4.2,ankle circle 34deg about ankle (period 1.05s),close (zoom on foot),RICHTIG / Nur der Fuß kreist / green arrow
+wrong,4.2,7.0,whole leg circle 21deg about hip (leg red),mid,FALSCH / Nicht das ganze Bein drehen / red X + red orbit
+right2,7.0,9.6,ankle circle 34deg about ankle,close,RICHTIG / Nur der Fuß kreist / 3 x 15 je Seite

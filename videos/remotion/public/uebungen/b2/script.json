@@ -1,0 +1,154 @@
+{
+ "id": "b2",
+ "plan": "B2 Wadenheben mit krummen Knien",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Wadenheben",
+    "mit krummen Knien"
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 0.5,
+   "to": 2.8,
+   "text": "Po an der Wand · Knie *leicht gebeugt*",
+   "color": "cyan"
+  },
+  {
+   "type": "line",
+   "from": 1.0,
+   "to": 2.8,
+   "anchors": [
+    "wand",
+    "ferse"
+   ],
+   "color": "green",
+   "label": "1 FUSSLÄNGE",
+   "ly": -70,
+   "lx": 130
+  },
+  {
+   "type": "wipe",
+   "at": 3.0,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.2,
+   "to": 12.9,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 5.0,
+   "text": "Hoch auf die *Zehen*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 4.9,
+   "anchor": "ferse",
+   "fix": true,
+   "ox": -20,
+   "oy": 10,
+   "dx": 0,
+   "dy": -150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 4.0,
+   "to": 6.5,
+   "anchor": "knie",
+   "r": 44,
+   "color": "green",
+   "label": "KNIE BLEIBT KRUMM",
+   "lx": 0,
+   "ly": -110
+  },
+  {
+   "type": "caption",
+   "from": 5.0,
+   "to": 8.0,
+   "text": "*3 Sek.* langsam runter",
+   "color": "cyan"
+  },
+  {
+   "type": "ring",
+   "from": 9.2,
+   "to": 12.6,
+   "anchor": "wade",
+   "r": 50,
+   "color": "green",
+   "label": "TIEF IN DER WADE",
+   "lx": 0,
+   "ly": -110
+  },
+  {
+   "type": "caption",
+   "from": 8.4,
+   "to": 12.9,
+   "text": "Knie *die ganze Zeit* gebeugt",
+   "color": "green"
+  },
+  {
+   "type": "wipe",
+   "at": 13.0,
+   "color": "red"
+  },
+  {
+   "type": "badge",
+   "from": 13.2,
+   "to": 16.6,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "caption",
+   "from": 13.2,
+   "to": 16.6,
+   "text": "Beine *strecken sich*",
+   "color": "red"
+  },
+  {
+   "type": "ring",
+   "from": 14.0,
+   "to": 16.2,
+   "anchor": "knie",
+   "r": 46,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 14.5,
+   "to": 16.2,
+   "anchor": "knie",
+   "ox": 200,
+   "oy": -140
+  },
+  {
+   "type": "wipe",
+   "at": 16.8,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 17.0,
+   "to": 21.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 17.0,
+   "to": 21.0,
+   "text": "Hoch · Knie *krumm* · 3 Sek. runter",
+   "color": "green"
+  }
+ ]
+}

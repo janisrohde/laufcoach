@@ -454,8 +454,37 @@ function getDayBase(date, ctx = {}) {
 
 const CHECK_ITEM = () => ({ id: 'day:check', kind: 'check', name: 'Morgen-Check (30 s)', hop: false, questions: PLAN.rules.morningCheck });
 
+/**
+ * Plan-Verschiebung: Datum → Datum im ursprünglichen Plan.
+ * shifts = [{ from_date, days }] in der Reihenfolge, wie sie angelegt wurden.
+ * Jede Verschiebung schiebt den Plan ab `from_date` um `days` Tage nach hinten; die Lücke sind freie Tage.
+ * Ohne shifts: { planDate: date, gap: false } (altes Verhalten).
+ */
+export function shiftedPlanDate(date, shifts) {
+  let cur = date;
+  const list = Array.isArray(shifts) ? shifts : [];
+  for (let i = list.length - 1; i >= 0; i--) {
+    const s = list[i];
+    const from = s.from_date || s.from;
+    const n = Number(s.days);
+    if (!from || !(n >= 1) || cur < from) continue;
+    cur = addDays(cur, -n);
+    if (cur < from) return { planDate: cur, gap: true };
+  }
+  return { planDate: cur, gap: false };
+}
+
 export function getDay(date, ctx = {}) {
-  let d = withSession(date, ctx);
+  let d;
+  const sh = ctx.shifts && ctx.shifts.length ? shiftedPlanDate(date, ctx.shifts) : null;
+  if (!sh) d = withSession(date, ctx);
+  else if (sh.gap) {
+    const wk = planWeek(date);
+    d = wk < 0 ? getDayBase(date, ctx) : { date, week: wk, level: weekInfo(wk).level, easy: !!weekInfo(wk).easy, weekday: weekday(date), label: formatLong(date), reasons: (ctx.overrides || {}).reasons || [], fpFree: ctx.fpFree ?? expectedFpWeek(Math.max(wk, 1)), type: 'rest', title: 'Ruhetag (Plan verschoben)', workout: null, minutes: 0, note: 'Dein Plan ist wegen einer Pause verschoben. Heute ist frei.', items: [], shifted: true };
+  } else {
+    d = withSession(sh.planDate, ctx);
+    d = { ...d, date, label: formatLong(date), weekday: weekday(date), ...(sh.planDate !== date ? { shifted: true } : {}) };
+  }
   const ov = ctx.overrides || {};
   if (d.type === 'before') return d;
   // Verschobener Lauf

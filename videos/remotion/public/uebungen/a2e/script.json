@@ -1,0 +1,22 @@
+{"id": "a2e", "plan": "A2 ab Woche 5: Wadenheben auf einem Bein", "elements": [
+  {"type": "title", "from": 0.2, "to": 2.6, "lines": ["Wadenheben", "auf einem Bein"]},
+  {"type": "caption", "from": 0.6, "to": 3.0, "text": "Anderen Fuß *hinten einhaken*", "color": "cyan"},
+  {"type": "ring", "from": 1.2, "to": 3.0, "anchor": "fuss_l", "r": 38, "color": "green", "label": "AN DER WADE EINGEHAKT", "lx": 0, "ly": -110},
+  {"type": "wipe", "at": 3.1, "color": "cyan"},
+  {"type": "badge", "from": 3.2, "to": 13.1, "kind": "RICHTIG"},
+  {"type": "caption", "from": 3.2, "to": 4.3, "text": "Hoch auf die *Zehen*", "color": "green"},
+  {"type": "ring", "from": 3.4, "to": 5.4, "anchor": "grosszeh", "r": 34, "color": "green", "label": "GEWICHT UNTER DER GROSSEN ZEHE", "lx": 0, "ly": 110},
+  {"type": "caption", "from": 4.3, "to": 5.2, "text": "Oben *1 Sek.* halten", "color": "cyan"},
+  {"type": "caption", "from": 5.2, "to": 8.3, "text": "In *3 Sek.* runter", "color": "cyan"},
+  {"type": "arrow", "from": 5.3, "to": 8.0, "anchor": "ferse", "fix": true, "ox": 40, "oy": -30, "dx": 0, "dy": 140, "bend": 0, "color": "green"},
+  {"type": "caption", "from": 8.3, "to": 10.6, "text": "Ferse *knapp unter* die Stufe", "color": "green"},
+  {"type": "caption", "from": 10.6, "to": 13.1, "text": "Alle Wdh. · dann *Bein wechseln*", "color": "green"},
+  {"type": "wipe", "at": 13.2, "color": "red"},
+  {"type": "badge", "from": 13.4, "to": 16.8, "kind": "FALSCH"},
+  {"type": "caption", "from": 13.4, "to": 16.8, "text": "Fuß rollt auf die *Außenkante*", "color": "red"},
+  {"type": "arrow", "from": 14.0, "to": 16.0, "anchor": "knoechel_r", "fix": true, "ox": -30, "oy": 0, "dx": -120, "dy": 20, "bend": 30, "color": "red"},
+  {"type": "x", "from": 14.8, "to": 16.6, "anchor": "ferse", "ox": 220, "oy": -180},
+  {"type": "wipe", "at": 16.95, "color": "green"},
+  {"type": "badge", "from": 17.1, "to": 21.0, "kind": "RICHTIG"},
+  {"type": "caption", "from": 17.1, "to": 21.0, "text": "Ferse zeigt *gerade nach hinten*", "color": "green"}
+]}

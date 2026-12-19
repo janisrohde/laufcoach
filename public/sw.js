@@ -1,5 +1,5 @@
 // Service Worker: Offline-Start + Benachrichtigungen
-const CACHE = 'laufcoach-v4';
+const CACHE = 'laufcoach-v5';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])).catch(() => {}));
   self.skipWaiting();
@@ -12,7 +12,8 @@ self.addEventListener('activate', (e) => {
 });
 self.addEventListener('fetch', (e) => {
   const url = new URL(e.request.url);
-  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('version.json')) return;
+  if (e.request.method !== 'GET' || url.origin !== location.origin || url.pathname.endsWith('version.json') || url.pathname.endsWith('.mp4')) return;
+  // Videos (Range-Anfragen) gehen direkt ans Netz – Safari braucht 206-Antworten ungefiltert
   // Netz zuerst (Seiten ohne HTTP-Cache), bei Offline aus dem Cache
   const req = e.request.mode === 'navigate' ? new Request(e.request, { cache: 'no-cache' }) : e.request;
   e.respondWith(fetch(req).then((res) => {

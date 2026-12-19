@@ -1,0 +1,144 @@
+{
+ "id": "b1",
+ "plan": "B1 Auf einem Bein stehen",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Auf einem Bein",
+    "stehen"
+   ]
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Neben die *Wand* · barfuß",
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 3.0,
+   "color": "cyan"
+  },
+  {
+   "type": "badge",
+   "from": 3.2,
+   "to": 11.6,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 3.2,
+   "to": 5.6,
+   "text": "Anderes Knie *leicht* hoch",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.6,
+   "to": 8.4,
+   "text": "Große Zehe *in den Boden*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 5.8,
+   "to": 8.4,
+   "anchor": "zeh",
+   "r": 34,
+   "color": "green",
+   "label": "ZEHEN BLEIBEN LANG",
+   "lx": -170,
+   "ly": -90
+  },
+  {
+   "type": "line",
+   "from": 8.4,
+   "to": 11.4,
+   "anchors": [
+    "huefte_r",
+    "huefte_l"
+   ],
+   "color": "green",
+   "label": "BECKEN WIE EIN TABLETT",
+   "ly": -110
+  },
+  {
+   "type": "caption",
+   "from": 8.4,
+   "to": 11.6,
+   "text": "Still halten · *nichts kippt*",
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.7,
+   "color": "red"
+  },
+  {
+   "type": "badge",
+   "from": 11.9,
+   "to": 15.4,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "caption",
+   "from": 11.9,
+   "to": 15.4,
+   "text": "Hüfte schiebt *zur Seite raus*",
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 12.2,
+   "to": 14.6,
+   "anchor": "huefte_r",
+   "fix": true,
+   "ox": 20,
+   "oy": 0,
+   "dx": -150,
+   "dy": 0,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 12.6,
+   "to": 15.2,
+   "anchors": [
+    "huefte_r",
+    "huefte_l"
+   ],
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13.2,
+   "to": 15.2,
+   "anchor": "huefte_l",
+   "ox": 200,
+   "oy": -170
+  },
+  {
+   "type": "wipe",
+   "at": 15.5,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 15.7,
+   "to": 18.0,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 15.7,
+   "to": 18.0,
+   "text": "Hüfte *über dem Fuß* · Becken gerade",
+   "color": "green"
+  }
+ ]
+}
