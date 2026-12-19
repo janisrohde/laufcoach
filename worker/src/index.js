@@ -6,7 +6,7 @@ import { analyzeRun } from '../../shared/analysis.js';
 import { spotStatus, ANSWERS } from '../../shared/followup.js';
 import { coachReply } from './ai.js';
 import { replyPromise, nextCoachRound, COACH_HOURS } from '../../shared/config.js';
-import { monthRange, isMonth, manualOverrides, sickDays, dayDone, monthDay, monthProgress, computeStreak, KRAFT_SCHWELLE, autoBrief, validateBrief } from '../../shared/month.js';
+import { monthRange, isMonth, isDateStr, manualOverrides, sickDays, dayDone, monthDay, monthProgress, computeStreak, KRAFT_SCHWELLE, autoBrief, validateBrief } from '../../shared/month.js';
 import { planChange } from '../../shared/planchange.js';
 import { applyExTexts, buildExText, knownExId, normDone } from '../../shared/extexts.js';
 
@@ -72,7 +72,7 @@ const str = (v, max = 2000) => (v == null || v === '' ? null : String(v).slice(0
 
 // ---------- Daten laden ----------
 async function loadData(env, until) {
-  const from = addDays(until, -60);
+  const from = [addDays(until, -60), addDays(berlinDate(), -60)].sort()[0]; // auch für spätere Monate die letzten echten Läufe kennen
   const [checks, runs, feedback, manual, coachPlan, athleteNotes, spotChecks, wellness, shifts] = await Promise.all([
     env.DB.prepare('SELECT * FROM checks WHERE date >= ? ORDER BY date').bind(from).all(),
     env.DB.prepare('SELECT * FROM runs WHERE date >= ? ORDER BY date, id').bind(from).all(),
@@ -84,7 +84,7 @@ async function loadData(env, until) {
     env.DB.prepare('SELECT * FROM wellness WHERE date >= ? ORDER BY date').bind(from).all(),
     loadShifts(env),
   ]);
-  return { checks: checks.results, runs: runs.results, feedback: feedback.results, manual: manual.results, coachPlan: coachPlan.results, athleteNotes: athleteNotes.results, spotChecks: spotChecks.results, wellness: wellness.results, shifts };
+  return { checks: checks.results, runs: runs.results, feedback: feedback.results, manual: manual.results, coachPlan: coachPlan.results, athleteNotes: athleteNotes.results, spotChecks: spotChecks.results, wellness: wellness.results, shifts, today: berlinDate() };
 }
 /** Plan-Verschiebungen (Tabelle plan_shifts). Fehlt die Tabelle noch (Migration nicht gelaufen), gilt: keine Verschiebung. */
 async function loadShifts(env) {
@@ -118,7 +118,7 @@ async function loadChat(env, { before = null, limit = 60 } = {}) {
 async function dayFor(env, date, data, settings, opts = {}) {
   const a = adjust(date, data);
   const day = applyExTexts(getDay(date, { overrides: a.overrides, fpFree: settings.fpFree ?? undefined, mini: opts.mini, shifts: data.shifts }), settings.exTexts);
-  return { day, ampel: a.ampel, messages: a.messages };
+  return { day, ampel: a.ampel, messages: a.messages, paused: !!a.overrides.pause };
 }
 
 // ---------- Monat, Streak, Coach-Kurzfassung ----------
@@ -139,14 +139,43 @@ async function buildMonth(env, m, today) {
   const days = [];
   for (let d = first; d <= last; d = addDays(d, 1)) {
     const plan = planDayOf(d, data.manual, data.shifts);
-    const eff = (await dayFor(env, d, data, settings)).day;
+    const { day: eff, paused } = await dayFor(env, d, data, settings);
     const base = eff.type === plan.type ? eff : plan;
-    days.push(monthDay({ date: d, today, plan, eff, doneMap: normDone(base, doneBy[d] || []), runs: data.runs.filter((r) => r.date === d), sick: sick.has(d) }));
+    days.push(monthDay({ date: d, today, plan, eff, doneMap: normDone(base, doneBy[d] || []), runs: data.runs.filter((r) => r.date === d), sick: sick.has(d), paused }));
   }
   return { month: m, days, progress: monthProgress(days, today) };
 }
+/** Von Janis gelöschte Läufe (nicht wieder importieren). */
+async function deletedRuns(env) {
+  try { return JSON.parse((await env.DB.prepare("SELECT value FROM settings WHERE key = 'deletedRuns'").first())?.value || '[]'); } catch { return []; }
+}
+/** Plan-Änderung prüfen und speichern. Genutzt von /coach/plan-change, /coach/plan (run) und /coach/override (workout). */
+async function changePlan(env, b, date) {
+  const since = addDays(date, -30);
+  const [man, notes, shifts] = await Promise.all([
+    env.DB.prepare('SELECT * FROM overrides WHERE date >= ? ORDER BY id').bind(since).all(),
+    env.DB.prepare('SELECT date, text, created_at FROM athlete_notes WHERE date >= ?').bind(since).all(),
+    loadShifts(env),
+  ]);
+  const res = planChange(b, { today: date, shifts, manual: man.results, notes: notes.results });
+  if (!res.ok || !res.ops.length) return res;
+  const at = now();
+  try {
+    await env.DB.batch(res.ops.map((o) => {
+      if (o.table === 'plan_shifts') return env.DB.prepare('INSERT INTO plan_shifts (from_date, days, reason, created_at) VALUES (?, ?, ?, ?)').bind(o.from_date, o.days, o.reason, at);
+      if (o.table === 'move_override') return env.DB.prepare('UPDATE overrides SET date = ? WHERE id = ?').bind(o.date, o.id);
+      if (o.table === 'delete_override') return env.DB.prepare('DELETE FROM overrides WHERE id = ?').bind(o.id);
+      return env.DB.prepare('INSERT INTO overrides (date, field, value, reason, created_at) VALUES (?, ?, ?, ?, ?)').bind(o.date, o.field, o.value, o.reason, at);
+    }));
+  } catch (e) {
+    const msg = /plan_shifts/i.test(String(e?.message || e)) ? 'Plan-Verschiebung noch nicht eingerichtet (Migration 0005 fehlt)' : 'Plan-Änderung konnte nicht gespeichert werden';
+    return { ok: false, applied: [], refused: [msg] };
+  }
+  return res;
+}
 async function buildStreak(env, today) {
   const start = [PLAN.week0Start, addDays(today, -120)].sort().pop();
+  const data = await loadData(env, addDays(today, 1));
   const [shifts, man, notes, chk, dn, rn] = await Promise.all([
     loadShifts(env),
     env.DB.prepare('SELECT * FROM overrides WHERE date >= ? ORDER BY id').bind(start).all(),
@@ -163,7 +192,9 @@ async function buildStreak(env, today) {
   for (let d = start; d <= today; d = addDays(d, 1)) {
     const day = planDayOf(d, man.results, shifts);
     if (day.type !== 'run' && day.type !== 'strength') { days.push({ date: d, type: day.type, done: false, sick: sick.has(d) }); continue; }
-    days.push({ date: d, type: day.type, done: dayDone(day, normDone(day, doneBy[d] || []), runsBy[d] || []), sick: sick.has(d) });
+    const ok = dayDone(day, normDone(day, doneBy[d] || []), runsBy[d] || []);
+    // Pause auf Anweisung (Schmerz, Pausen-Wunsch) bricht den Streak nicht
+    days.push({ date: d, type: day.type, done: ok, sick: sick.has(d), paused: !ok && !sick.has(d) && d >= addDays(today, -55) && !!adjust(d, data).overrides.pause });
   }
   return computeStreak(days, today);
 }
@@ -412,33 +443,41 @@ async function handle(req, env, ctx) {
     if (path === '/coach/runs' && req.method === 'POST') {
       // Läufe importieren (z. B. aus Garmin/Tredict durch die Claude-Routine)
       const b = await req.json().catch(() => ({}));
-      let added = 0; let lastDate = null;
+      if (!Array.isArray(b?.runs)) return reply({ error: 'runs muss eine Liste sein' }, 400);
+      let added = 0; let lastDate = null; const updated = [];
+      const num = (v, min, max) => { const n = int(v); return n != null && n >= min && n <= max ? n : null; };
+      const gone = await deletedRuns(env);
       const impData = await loadData(env, addDays(date, 1));
       const impSettings = await getSettings(env);
-      for (const r of (b.runs || []).slice(0, 50)) {
-        if (!isDate(r.date) || !r.ext_id) continue;
+      for (const r of b.runs.slice(0, 50)) {
+        if (!r || !isDateStr(r.date) || r.date > date || !r.ext_id) continue;
         const planned = (await dayFor(env, r.date, impData, impSettings)).day;
-        if (!lastDate || r.date > lastDate) lastDate = r.date;
         const workout = r.workout && PLAN.workouts[r.workout] ? r.workout : planned.type === 'run' ? planned.workout : 'Locker (frei)';
         const ext = `ext:${String(r.ext_id).replace(/^ext:/, '').slice(0, 80)}`;
-        const known = await env.DB.prepare('SELECT id FROM runs WHERE strava_id IN (?, ?)').bind(ext, ext.slice(4)).first();
+        if (gone.includes(ext)) continue; // von Janis gelöscht
+        const vals = [num(r.duration_s, 60, 86400), num(r.distance_m, 100, 200000), num(r.hr_avg, 60, 230), num(r.hr_max, 60, 240), num(r.cadence, 60, 260), num(r.ascent_m, 0, 9000)];
+        // gleiche ID, oder derselbe Lauf unter anderer ID (Dauer und Strecke fast gleich)
+        const known = await env.DB.prepare('SELECT id, hr_avg FROM runs WHERE strava_id IN (?, ?) OR (date = ? AND strava_id IS NOT NULL AND ABS(duration_s - ?) <= 30 AND ABS(distance_m - ?) <= 100)').bind(ext, ext.slice(4), r.date, vals[0], vals[1]).first();
         const rpe = r.rpe != null && Number.isFinite(Number(r.rpe)) ? Math.max(1, Math.min(10, Math.round(Number(r.rpe)))) : null;
         const enjoyment = r.enjoyment != null && Number.isFinite(Number(r.enjoyment)) ? Number(r.enjoyment) : null;
         if (known) {
-          if (rpe || enjoyment) await env.DB.prepare('UPDATE runs SET rpe = COALESCE(rpe, ?), enjoyment = COALESCE(enjoyment, ?) WHERE id = ?').bind(rpe, enjoyment, known.id).run();
+          // Schon da: nur fehlende Werte nachtragen (z. B. Puls, der in Tredict erst später freigegeben wurde)
+          const late = [...vals.slice(2), rpe, enjoyment];
+          if (vals[2] && !known.hr_avg) { updated.push(known.id); await env.DB.prepare('UPDATE runs SET analysis = NULL WHERE id = ?').bind(known.id).run(); }
+          if (late.some((v) => v != null)) await env.DB.prepare('UPDATE runs SET hr_avg = COALESCE(hr_avg, ?), hr_max = COALESCE(hr_max, ?), cadence = COALESCE(cadence, ?), ascent_m = COALESCE(ascent_m, ?), rpe = COALESCE(rpe, ?), enjoyment = COALESCE(enjoyment, ?) WHERE id = ?').bind(...late, known.id).run();
           continue;
         }
         const appRun = await env.DB.prepare("SELECT id FROM runs WHERE date = ? AND strava_id IS NULL AND source = 'app' ORDER BY id DESC").bind(r.date).first();
-        const vals = [int(r.duration_s), int(r.distance_m), int(r.hr_avg), int(r.hr_max), int(r.cadence), int(r.ascent_m)];
         if (appRun) {
           await env.DB.prepare('UPDATE runs SET duration_s = COALESCE(duration_s, ?), distance_m = COALESCE(distance_m, ?), hr_avg = COALESCE(hr_avg, ?), hr_max = COALESCE(hr_max, ?), cadence = COALESCE(cadence, ?), ascent_m = COALESCE(ascent_m, ?), rpe = COALESCE(rpe, ?), enjoyment = COALESCE(enjoyment, ?), strava_id = ? WHERE id = ?').bind(...vals, rpe, enjoyment, ext, appRun.id).run();
         } else {
           await env.DB.prepare("INSERT OR IGNORE INTO runs (date, workout, duration_s, distance_m, hr_avg, hr_max, cadence, ascent_m, rpe, enjoyment, source, strava_id, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'garmin', ?, ?)").bind(r.date, workout, ...vals, rpe, enjoyment, ext, now()).run();
         }
         added++;
+        if (!lastDate || r.date > lastDate) lastDate = r.date;
       }
-      if (added && b.push) await sendPush(env, { title: 'Wie war dein Lauf? 🏃', body: 'Dein Lauf ist da. Kurz antippen, wie es sich angefühlt hat.', url: `./#heute/${lastDate || date}` });
-      return reply({ ok: true, added });
+      if (lastDate && lastDate >= addDays(date, -1) && b.push) await sendPush(env, { title: 'Wie war dein Lauf? 🏃', body: 'Dein Lauf ist da. Kurz antippen, wie es sich angefühlt hat.', url: `./#heute/${lastDate || date}` });
+      return reply({ ok: true, added, updated });
     }
     if (path === '/coach/wellness' && req.method === 'POST') {
       // Schlaf, HRV, Ruhepuls (Tredict-Vollzugang oder iPhone-Kurzbefehl)
@@ -464,6 +503,12 @@ async function handle(req, env, ctx) {
       const b = await req.json().catch(() => ({}));
       if (!isDate(b.date) || !['focus', 'run', 'strength'].includes(b.kind) || typeof b.data !== 'object') return reply({ error: 'date, kind (focus|run|strength), data nötig' }, 400);
       if (b.kind === 'run' && b.data.workout && !PLAN.workouts[b.data.workout]) return reply({ error: 'unbekanntes Workout', allowed: Object.keys(PLAN.workouts) }, 400);
+      if (b.date < date) return reply({ error: 'Nur ab heute, nicht in der Vergangenheit.' }, 400);
+      if (b.kind === 'run' && b.data.workout) {
+        // gleiche Sicherheitsregeln wie plan-change; der geänderte Lauf wird der neueste Eintrag im Plan
+        const res = await changePlan(env, { action: 'set_workout', date: b.date, workout: b.data.workout, reason: str(b.data.reason, 200) || undefined }, date);
+        if (!res.ok && !/schon geplant|Pause\/krank/.test(res.refused.join(' '))) return reply({ ok: false, refused: res.refused }, res.invalid ? 400 : 200);
+      }
       await env.DB.prepare('INSERT OR REPLACE INTO coach_plan (date, kind, data, created_at) VALUES (?, ?, ?, ?)').bind(b.date, b.kind, JSON.stringify(b.data).slice(0, 4000), now()).run();
       return reply({ ok: true });
     }
@@ -476,8 +521,9 @@ async function handle(req, env, ctx) {
       const ex = settingsEx.exTexts;
       // Variante: Name der Übung, wie sie heute in der App steht (A3 ist z. B. erst Wandsitz, später Ausfallschritt)
       if (!b.undo && !b.name) {
-        const today = (await dayFor(env, date, await loadData(env, addDays(date, 1)), { ...settingsEx, exTexts: {} })).day;
-        b.name = today.items.find((it) => it.exId === exId)?.name || null;
+        // heute oder der nächste Tag, an dem die Übung dran ist
+        const exData = await loadData(env, addDays(date, 1));
+        for (let i = 0; i < 14 && !b.name; i++) b.name = (await dayFor(env, addDays(date, i), exData, { ...settingsEx, exTexts: {} })).day.items.find((it) => it.exId === exId)?.name || null;
       }
       const next = buildExText(ex[exId], b, now());
       if (next?.error) return reply({ error: next.error }, 400);
@@ -497,29 +543,18 @@ async function handle(req, env, ctx) {
     if (path === '/coach/plan-change' && req.method === 'POST') {
       // Der Coach ändert den Plan wirklich – aber nur per Whitelist und mit Sicherheitsregeln (shared/planchange.js)
       const b = await req.json().catch(() => null);
-      const since = addDays(date, -30);
-      const [man, notes, shifts] = await Promise.all([
-        env.DB.prepare('SELECT * FROM overrides WHERE date >= ? ORDER BY id').bind(since).all(),
-        env.DB.prepare('SELECT date, text, created_at FROM athlete_notes WHERE date >= ?').bind(since).all(),
-        loadShifts(env),
-      ]);
-      const res = planChange(b, { today: date, shifts, manual: man.results, notes: notes.results });
-      if (res.ok && res.ops.length) {
-        try {
-          await env.DB.batch(res.ops.map((o) => (o.table === 'plan_shifts'
-            ? env.DB.prepare('INSERT INTO plan_shifts (from_date, days, reason, created_at) VALUES (?, ?, ?, ?)').bind(o.from_date, o.days, o.reason, now())
-            : env.DB.prepare('INSERT INTO overrides (date, field, value, reason, created_at) VALUES (?, ?, ?, ?, ?)').bind(o.date, o.field, o.value, o.reason, now()))));
-        } catch (e) {
-          const msg = /plan_shifts/i.test(String(e?.message || e)) ? 'Plan-Verschiebung noch nicht eingerichtet (Migration 0005 fehlt)' : 'Plan-Änderung konnte nicht gespeichert werden';
-          return reply({ ok: false, applied: [], refused: [msg] });
-        }
-      }
+      const res = await changePlan(env, b, date);
       return reply({ ok: res.ok, applied: res.applied, refused: res.refused }, res.invalid ? 400 : 200);
     }
     if (path === '/coach/override' && req.method === 'POST') {
       const b = await req.json().catch(() => ({}));
       if (!isDate(b.date) || !['workout', 'runNote', 'pause'].includes(b.field)) return reply({ error: 'date/field ungültig' }, 400);
       if (b.field === 'workout' && !PLAN.workouts[b.value]) return reply({ error: 'unbekanntes Workout' }, 400);
+      if (b.date < date) return reply({ error: 'Nur ab heute, nicht in der Vergangenheit.' }, 400);
+      if (b.field === 'workout') {
+        const res = await changePlan(env, { action: 'set_workout', date: b.date, workout: b.value, reason: str(b.reason, 200) || undefined }, date);
+        return reply({ ok: res.ok, applied: res.applied, refused: res.refused }, res.invalid ? 400 : 200);
+      }
       await env.DB.prepare('INSERT INTO overrides (date, field, value, reason, created_at) VALUES (?, ?, ?, ?, ?)').bind(b.date, b.field, str(b.value, 300), str(b.reason, 300) || 'Von Claude angepasst.', now()).run();
       return reply({ ok: true });
     }
@@ -576,7 +611,7 @@ async function handle(req, env, ctx) {
       const dn = normDone(day, done.filter((x) => x.date === d));
       const fullDone = exItems.filter((it) => { const v = dn[it.id]; const n = (it.setList || []).length; return v && (n > 1 ? v >= n : true); }).length;
       days.push({ date: d, label: day.label, type: day.type, title: day.title, workout: day.workout, adjusted: !!day.adjusted || day.reasons.length > 0, done: ids.length, total, ran,
-        complete: day.type === 'run' ? ran : day.type === 'strength' || day.type === 'fp' ? total > 0 && fullDone >= Math.ceil(total * KRAFT_SCHWELLE) : false });
+        complete: day.type === 'run' ? ran : day.type === 'strength' || day.type === 'fp' ? total > 0 && (!!dn['day:mini'] || fullDone >= Math.ceil(total * KRAFT_SCHWELLE)) : false });
     }
     return reply({ week: planWeek(mon), days });
   }
@@ -674,7 +709,11 @@ async function handle(req, env, ctx) {
     return reply({ ok: true, coach: ai?.reply || null });
   }
   if (path === '/run' && req.method === 'DELETE') {
-    await env.DB.prepare('DELETE FROM runs WHERE id = ?').bind(int(url.searchParams.get('id'))).run();
+    const delId = int(url.searchParams.get('id'));
+    const del = await env.DB.prepare('SELECT strava_id FROM runs WHERE id = ?').bind(delId).first();
+    // merken, damit der Coach den Lauf nicht wieder importiert
+    if (del?.strava_id) await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('deletedRuns', ?)").bind(JSON.stringify([...(await deletedRuns(env)), del.strava_id].slice(-50))).run();
+    await env.DB.prepare('DELETE FROM runs WHERE id = ?').bind(delId).run();
     return reply({ ok: true });
   }
   if (path === '/history' && req.method === 'GET') {

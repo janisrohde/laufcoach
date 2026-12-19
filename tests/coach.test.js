@@ -24,23 +24,26 @@ describe('Ampel', () => {
     expect(kraft.items.find((i) => i.exId === 'A1')).toBeUndefined();
     expect(kraft.items.find((i) => i.exId === 'A2').doseText).toContain('beidbeinig');
   });
-  it('3 Knochenpunkt frisch → heute und morgen Pause, danach nur leicht statt 7 Tage Pause', () => {
+  it('3 Knochenpunkt frisch → Pause, bis ein Check ohne Knochenschmerz da ist, dann nur leicht', () => {
     const data = { checks: [chk('2026-11-23', { shin: 6, bone: 1 })] };
     expect(adjust('2026-11-24', data).ampel).toBe('rot');
     expect(dayWith('2026-11-24', data).type).toBe('rest');
-    // 2 Tage später ohne neuen Check: nicht abgesagt, aber locker
-    const d26 = adjust('2026-11-26', data);
+    // ohne neuen Check weiter Pause, mit Check ohne Knochenschmerz locker
+    expect(adjust('2026-11-26', data).overrides.pause).toBe(true);
+    const mitCheck = { checks: [...data.checks, chk('2026-11-25')] };
+    const d26 = adjust('2026-11-26', mitCheck);
     expect(d26.ampel).toBe('gelb');
     expect(d26.overrides.pause).toBeUndefined();
     expect(d26.messages.some((m) => m.text.includes('Drück'))).toBe(true);
-    expect(dayWith('2026-11-26', data).type).not.toBe('rest');
+    expect(dayWith('2026-11-26', mitCheck).type).not.toBe('rest');
     // nur 2 Checks ohne Knochenschmerz → noch leicht
     const few = { checks: [...data.checks, chk('2026-11-30'), chk('2026-12-01')] };
     expect(adjust('2026-12-01', few).ampel).toBe('gelb');
     // nach 7 Tagen + 5 Checks ohne Knochenschmerz wieder normal, erster langer Lauf halbiert
     const later = { checks: [...data.checks, ...['2026-11-27', '2026-11-28', '2026-11-29', '2026-11-30', '2026-12-01'].map((d) => chk(d))] };
     expect(adjust('2026-12-01', later).ampel).toBe('gruen');
-    expect(dayWith('2026-12-06', later).workout).toBe('Lang 9 km');
+    expect(dayWith('2026-12-06', later).workout).toBe('Locker (frei)');
+    expect(dayWith('2026-12-06', later).reasons.join(' ')).toContain('die Hälfte');
   });
   it('3b Knochenpunkt, aber danach „ich kann laufen“ → läuft (locker), nicht abgesagt', () => {
     const data = {
@@ -59,7 +62,8 @@ describe('Ampel', () => {
     expect(adjust('2026-11-26', data).overrides.pause).toBeUndefined();
     const ok = { checks: [...data.checks, chk('2026-11-26')] };
     expect(adjust('2026-11-26', ok).ampel).toBe('gruen');
-    expect(dayWith('2026-11-29', ok).workout).toBe('Lang 9 km'); // 2/3 von 11 = 7,3 → kleinstes Lang 9
+    expect(dayWith('2026-11-29', ok).workout).toBe('Locker (frei)'); // 2/3 von 11 = 7,3 km
+    expect(dayWith('2026-11-29', ok).note).toContain('7 km');
   });
   it('4b Hinken → Pause', () => {
     expect(adjust('2026-11-24', { checks: [chk('2026-11-24', { limp: 1 })] }).overrides.pause).toBe(true);
@@ -214,5 +218,37 @@ describe('Schwachstellen und Feedback', () => {
     expect(checkColor({ hop: 5 })).toBe('rot');
     expect(runColor({ pain: 6, pain_gone: 'schnell' })).toBe('rot');
     expect(runColor({ pain: 3, pain_gone: 'schnell' })).toBe('gruen');
+  });
+});
+
+describe('Rückkehr, Nachrichten, km-Grenzen (19.12.)', () => {
+  const run = (date, km, workout = 'Locker (frei)', o = {}) => ({ date, workout, distance_m: km * 1000, duration_s: km * 370, hr_avg: 155, ...o });
+  const echt = [run('2026-11-29', 11.1, 'Lang 11 km'), run('2026-12-01', 7), run('2026-12-03', 8.2), run('2026-12-06', 8.1), run('2026-12-08', 7.2), run('2026-12-15', 7.9, 'Di Schwelle 3x6 min'), run('2026-12-17', 7.2)];
+  it('So 20.12.: Lang 9 statt 12, danach kleine Schritte', () => {
+    const data = { runs: echt, today: '2026-12-19' };
+    expect(adjust('2026-12-20', data).overrides.workout).toBe('Lang 9 km');
+    expect(adjust('2026-12-27', data).overrides.workout).toBe('Lang 10 km');
+    expect(adjust('2027-01-03', data).overrides.workout).toBe('Lang 11 km');
+    expect(adjust('2027-01-17', data).overrides.workout).toBe('Lang 12 km');
+  });
+  it('nach Krankheit und nach langer Pause zuerst locker', () => {
+    const krank = { runs: echt, athleteNotes: [{ date: '2026-12-21', text: 'bin krank, Fieber', created_at: '2026-12-21T08:00:00Z' }] };
+    expect(adjust('2026-12-22', krank).overrides.workout).toBe('Locker (frei)');
+    expect(adjust('2027-01-17', { runs: echt }).overrides.workout).toBe('Locker (frei)');
+  });
+  it('krank = gar kein Training, auch keine Kraft', () => {
+    const d = dayWith('2026-12-23', { athleteNotes: [{ date: '2026-12-23', text: 'bin krank mit Fieber' }] });
+    expect(d.type).toBe('rest'); expect(d.items.filter((i) => i.kind === 'exercise')).toEqual([]);
+  });
+  it.each(['Schienbein tut 7 von 10 weh', 'ich hinke seit gestern', 'ein Punkt am Schienbeinknochen tut beim Drücken richtig weh', 'alles gut aber das Knie tut 7 von 10 weh'])('Schmerz-Nachricht „%s“ → kein Lauf', (text) => {
+    expect(adjust('2026-12-22', { athleteNotes: [{ date: '2026-12-22', text }] }).overrides.pause).toBe(true);
+  });
+  it.each(['Ich bin nicht mehr krank', 'kein Fieber mehr', 'Ich will morgen Pause', 'Kein Training am Freitag bitte', 'Schienbein 2 von 10', 'Schienbeine beim Drücken auf den Knochen etwas weh', 'Das war 8 von 10 anstrengend', 'Knie tut nicht mehr weh', 'ich hinke nicht mehr'])('„%s“ → Lauf bleibt', (text) => {
+    expect(adjust('2026-12-22', { athleteNotes: [{ date: '2026-12-22', text }] }).overrides.pause).toBeUndefined();
+  });
+  it('„bin wieder fit“ hebt krank auf', () => {
+    const athleteNotes = [{ date: '2026-12-22', text: 'Ich bin krank', created_at: '2026-12-22T07:00:00Z' }, { date: '2026-12-22', text: 'bin wieder fit', created_at: '2026-12-22T12:00:00Z' }];
+    const manual = [{ date: '2026-12-22', field: 'pause', value: '1', reason: 'Krank', created_at: '2026-12-22T08:00:00Z' }];
+    expect(adjust('2026-12-22', { athleteNotes, manual }).overrides.pause).toBeUndefined();
   });
 });

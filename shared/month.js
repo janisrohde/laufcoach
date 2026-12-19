@@ -35,8 +35,10 @@ export function manualOverrides(rows, date) {
  */
 export function sickDays(rows, notes, from, to) {
   const out = new Set();
-  for (const m of rows || []) {
-    if (m.field === 'pause' && m.value === '1' && /krank/i.test(m.reason || '') && m.date >= from && m.date <= to) out.add(m.date);
+  const pauses = {}; // nur die letzte Pause-Zeile je Tag gilt („0“ nimmt sie zurück)
+  for (const m of rows || []) if (m.field === 'pause') pauses[m.date] = m;
+  for (const m of Object.values(pauses)) {
+    if (m.value === '1' && /krank/i.test(m.reason || '') && m.date >= from && m.date <= to) out.add(m.date);
   }
   const byDate = {};
   for (const n of notes || []) if (n.date >= from && n.date <= to) (byDate[n.date] ||= []).push(n);
@@ -59,6 +61,7 @@ export const KRAFT_SCHWELLE = 0.6;
 export function dayDone(day, doneMap = {}, runs = []) {
   if (!day) return false;
   if (day.type === 'run') return (runs || []).some((r) => r.date === day.date);
+  if (doneMap['day:mini']) return true; // Kurze Version komplett geschafft
   const lessons = day.type === 'fp';
   const items = (day.items || []).filter((it) => (lessons ? it.kind === 'lesson' : it.kind === 'exercise'));
   if (!items.length) return false;
@@ -77,7 +80,8 @@ export function runFacts(workout) {
   if (!w) return { hr: null, km: null, kmText: null };
   if (w.kind === 'long') return { hr: '145–162', km: w.km, kmText: String(w.km) };
   if (w.kind === 'easy') return { hr: '145–162', km: 8, kmText: '6–8' };
-  if (/Schwelle|Test/.test(workout)) return { hr: '172–180', km: null, kmText: null };
+  if (/Test/.test(workout)) return { hr: null, km: 5, kmText: '5' };
+  if (/Schwelle/.test(workout)) return { hr: '172–180', km: null, kmText: null };
   if (/Zügig/.test(workout)) return { hr: '163–171', km: null, kmText: null };
   if (/Schnell/.test(workout)) return { hr: 'ab 181', km: null, kmText: null };
   return { hr: '145–162', km: null, kmText: null }; // Steigerungen: locker mit kurzen Spurts
@@ -94,7 +98,7 @@ const shortOf = (day) => {
  * Ein Tag der Monatsansicht.
  * plan = geplanter Tag (mit Verschiebungen), eff = Tag mit Anpassungen (Titel, Übungen), beide von getDay.
  */
-export function monthDay({ date, today, plan, eff, doneMap, runs, sick }) {
+export function monthDay({ date, today, plan, eff, doneMap, runs, sick, paused }) {
   const day = eff && eff.type === plan.type ? eff : plan;
   const type = plan.type === 'before' ? 'before' : plan.type;
   const facts = type === 'run' ? runFacts(day.workout || plan.workout) : { hr: null, km: null, kmText: null };
@@ -105,16 +109,16 @@ export function monthDay({ date, today, plan, eff, doneMap, runs, sick }) {
     title: type === 'before' ? '' : day.title || plan.title || '', short: shortOf(plan),
     hr: facts.hr, km: facts.km, kmText: facts.kmText,
     minutes: type === 'run' || type === 'strength' || type === 'fp' ? day.minutes || plan.minutes || 0 : 0,
-    exercises, done: doneDay, sick: !!sick, today: date === today, past: date < today,
+    exercises, done: doneDay, sick: !!sick, paused: !!paused && !doneDay && !sick, today: date === today, past: date < today,
   };
 }
 
 /** Fortschritt im Monat (Soll/Ist). Krankheitstage zählen nicht. */
 export function monthProgress(days, today) {
   const train = days.filter((d) => isTraining(d.type));
-  const counted = train.filter((d) => !d.sick);
+  const counted = train.filter((d) => !d.sick && !d.paused);
   const expected = counted.filter((d) => d.date < today || (d.date === today && d.done)).length;
-  return { done: train.filter((d) => d.done).length, expected, total: train.length, sickDays: days.filter((d) => d.sick).length };
+  return { done: train.filter((d) => d.done).length, expected, total: counted.length, sickDays: days.filter((d) => d.sick).length };
 }
 
 /** Streak: Trainings (Lauf/Kraft) in Folge erledigt, rückwärts ab heute. */
@@ -124,14 +128,14 @@ export function computeStreak(days, today) {
   let count = 0;
   for (let i = list.length - 1; i >= 0; i--) {
     const d = list[i];
-    if (!isTraining(d.type) || d.sick) continue;
+    if (!isTraining(d.type) || d.sick || (d.paused && !d.done)) continue;
     if (d.date === today && !d.done) continue; // heute zählt erst, wenn erledigt
     if (d.done) count++;
     else break;
   }
   let best = 0; let run = 0;
   for (const d of list) {
-    if (!isTraining(d.type) || d.sick) continue;
+    if (!isTraining(d.type) || d.sick || (d.paused && !d.done)) continue;
     if (d.done) { run++; best = Math.max(best, run); } else if (d.date !== today) run = 0;
   }
   return { count, best: Math.max(best, count) };
@@ -176,7 +180,7 @@ export function autoBrief({ today, yesterday, todayDay, recentReasons = [], focu
   }
   let achten = 'Locker bleiben und genug schlafen.';
   if (focus.length) achten = `Achte auf ${focus.join(' und ')}. Melde dich, wenn es zwickt.`;
-  else if (todayDay?.type === 'run') achten = 'Puls unter 164 halten, lieber langsamer.';
+  else if (todayDay?.type === 'run') achten = PLAN.workouts[todayDay.workout]?.kind === 'tempo' ? 'Erst gut einlaufen, in den Pausen wirklich traben.' : 'Puls unter 164 halten, lieber langsamer.';
   else if (todayDay?.type === 'strength') achten = 'Sauber machen ist wichtiger als schnell.';
   return { date: today, gestern: cut(gestern), geaendert: cut(geaendert), heute: cut(heute), achten: cut(achten) };
 }

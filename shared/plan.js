@@ -352,11 +352,20 @@ function fpMonday(week, fpFree, ov = {}) {
   };
 }
 
+/** Ungefähre Dauer eines Laufs in Minuten. */
+export function runMinutes(workout) {
+  const w = PLAN.workouts[workout];
+  if (w.kind === 'long') return w.km * 6.5;
+  if (/Schnell (5x2|4x2)/.test(workout)) return 40;
+  if (/Puls-Pace/.test(workout)) return 35;
+  return w.kind === 'tempo' ? 45 : 50;
+}
+
 function runItems(date, workoutName, week, ctx) {
   const w = PLAN.workouts[workoutName];
   const items = [];
   items.push({ id: 'run:check', kind: 'check', name: 'Morgen-Check (30 s)', hop: w.kind !== 'easy', questions: PLAN.rules.morningCheck });
-  items.push({ id: 'run:watch', kind: 'watch', name: `Auf der Uhr starten: ${workoutName}`, workout: workoutName, summary: w.summary, steps: w.steps, howto: PLAN.runCards[w.kind] });
+  items.push({ id: 'run:watch', kind: 'watch', name: `Auf der Uhr starten: ${workoutName}`, workout: workoutName, summary: w.summary, steps: w.steps, howto: ctx.instead ? PLAN.runCards[w.kind].map((s) => (/Trainingskalender/.test(s) ? `Im Trainingskalender der Uhr steht noch „${ctx.instead}“. Nimm heute das andere: Laufen → Up halten → Training → Trainings → „${workoutName}“ → Training ausführen.` : s)) : PLAN.runCards[w.kind] });
   if (w.kind === 'long' && week >= 7 && (ctx.fpFree ?? expectedFpWeek(week)) >= 7) {
     items.push({ id: 'run:stretch', kind: 'exercise', exId: 'PCS', name: 'Beinrückseite dehnen', why: 'Entspannt die Rückseite der Beine nach dem langen Lauf.', start: 'Direkt nach dem Lauf. Im Stehen oder auf der Matte.', steps: ['Ein Bein gestreckt vor dich auf die Ferse stellen.', 'Mit geradem Rücken aus der Hüfte nach vorne beugen.', 'Ruhig atmen, je Bein 1 min.'], watch: 'Nur angenehm ziehen.', mistake: 'Wippen.', tool: 'Matte', focus: [], doseText: '2 min', sets: 1, hold: 120, weight: 'ohne Gewicht' });
   }
@@ -388,7 +397,7 @@ function getDayBase(date, ctx = {}) {
     else type = 'rest';
   } else if (week > 12) {
     const t = PLAN.recovery.days[String(wd)];
-    if (t === 'easy') { type = 'run'; workout = 'Locker (frei)'; title = 'Locker 30–40 min'; note = PLAN.recovery.easyNote; }
+    if (t === 'easy') { type = 'run'; workout = 'Locker (frei)'; title = 'Locker 35 min'; note = PLAN.recovery.easyNote; }
     else if (t === 'strengthA') { type = 'strength'; strengthKey = 'A'; }
     else if (t === 'strengthB') { type = 'strength'; strengthKey = 'B'; }
     else { type = 'rest'; title = 'Ruhetag'; }
@@ -407,7 +416,10 @@ function getDayBase(date, ctx = {}) {
 
   // Anpassungen vom Coach
   if (ov.moved && (type === 'run' || type === 'strength')) {
-    return { ...base, type: 'rest', title: 'Auf morgen verschoben', minutes: 0, note: 'Heute frei. Dein Training ist morgen.', items: [], adjusted: true };
+    return { ...base, type: 'rest', title: 'Verschoben', minutes: 0, note: 'Heute frei. Dein Training ist an einem anderen Tag.', items: [], adjusted: true };
+  }
+  if (ov.sick && ['run', 'strength', 'fp'].includes(type)) {
+    return { ...base, type: 'rest', title: 'Krank: heute Pause', minutes: 0, plannedWorkout: workout, note: 'Heute kein Training. Ausruhen, trinken, schlafen. Bei Fieber sag deinen Eltern Bescheid.', items: [], adjusted: true };
   }
   if (type === 'strength' && ov.pause) {
     // Rot: nur Oberkörper und Rumpf
@@ -425,11 +437,11 @@ function getDayBase(date, ctx = {}) {
   let items = []; let minutes = 0; let extra = {};
   if (type === 'run') {
     title = title || workout;
-    items = runItems(date, workout, week, { fpFree });
-    minutes = PLAN.workouts[workout].kind === 'long' ? PLAN.workouts[workout].km * 6.5 : 50;
+    items = runItems(date, workout, week, { fpFree, instead: base.plannedWorkout });
+    minutes = week > 12 && workout === 'Locker (frei)' ? 35 : runMinutes(workout);
     extra.runKind = PLAN.workouts[workout].kind;
     if (ov.runNote) note = ov.runNote;
-    if (ov.workout === 'Locker (frei)' && base.plannedWorkout && PLAN.workouts[base.plannedWorkout].kind === 'tempo') note = (note ? note + ' ' : '') + `Starte auf der Uhr „Locker (frei)“, nicht „${base.plannedWorkout}“.`;
+    if (base.plannedWorkout) note = (note ? note + ' ' : '') + `Starte auf der Uhr „${workout}“, nicht „${base.plannedWorkout}“.`;
     if (week >= 1 && week <= 12 && wd === 0 && fpFree >= 7 && week >= 7) extra.postRunFp = true;
   } else if (type === 'strength') {
     const s = strengthSession(strengthKey, Math.max(week, 0), { fpFree, probe, mini: ctx.mini, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift });
@@ -488,12 +500,14 @@ export function getDay(date, ctx = {}) {
   const ov = ctx.overrides || {};
   if (d.type === 'before') return d;
   // Verschobener Lauf
-  if (ov.addRun && PLAN.workouts[ov.addRun]) {
+  if (ov.addRun && PLAN.workouts[ov.addRun] && (ov.pause || ov.sick)) {
+    if (d.type === 'rest') d = { ...d, title: ov.sick ? 'Krank: heute Pause' : 'Heute kein Lauf – Pause', plannedWorkout: ov.addRun, note: ov.runNote || 'Heute nicht laufen.', adjusted: true };
+  } else if (ov.addRun && PLAN.workouts[ov.addRun]) {
     const run = runItems(date, ov.addRun, Math.max(d.week, 0), { fpFree: d.fpFree });
     if (d.type === 'rest' || d.type === 'fp') {
-      d = { ...d, type: 'run', workout: ov.addRun, title: `${ov.addRun} (verschoben)`, items: run, runKind: PLAN.workouts[ov.addRun].kind, minutes: 50, adjusted: true, note: null };
+      d = { ...d, type: 'run', workout: ov.addRun, title: `${ov.addRun} (verschoben)`, items: run, runKind: PLAN.workouts[ov.addRun].kind, minutes: Math.round(runMinutes(ov.addRun)), adjusted: true, note: ov.runNote || null };
     } else if (d.type === 'strength') {
-      d = { ...d, workout: ov.addRun, runKind: PLAN.workouts[ov.addRun].kind, items: [...run.filter((i) => i.kind !== 'check').map((i) => ({ ...i, id: i.id === 'run:watch' || i.id === 'run:log' ? i.id : `plus:${i.id}` })), { id: 'plus:section', kind: 'section', name: 'Danach: Krafttraining' }, ...d.items], minutes: d.minutes + 50, adjusted: true };
+      d = { ...d, workout: ov.addRun, runKind: PLAN.workouts[ov.addRun].kind, items: [...run.filter((i) => i.kind !== 'check').map((i) => ({ ...i, id: i.id === 'run:watch' || i.id === 'run:log' ? i.id : `plus:${i.id}` })), { id: 'plus:section', kind: 'section', name: 'Danach: Krafttraining' }, ...d.items], minutes: d.minutes + Math.round(runMinutes(ov.addRun)), adjusted: true };
     }
   }
   // Morgen-Check jeden Tag (für Ampel, Montags-Hocke, Rückkehr nach Rot)
@@ -507,14 +521,14 @@ function withSession(date, ctx = {}) {
   const d = getDayBase(date, ctx);
   const ov = ctx.overrides || {};
   const add = ov.addSession;
-  if (!add || d.type === 'before' || !PLAN.strength[add.key]) return d;
+  if (!add || ov.sick || d.type === 'before' || !PLAN.strength[add.key]) return d;
   const s = strengthSession(add.key, Math.max(d.week, 0), { fpFree: d.fpFree, probe: add.probe, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift });
   const title = add.probe ? 'Kraft-A-Probe' : s.title;
   if (d.type === 'rest') {
     return { ...d, type: 'strength', strengthKey: add.key, title: `${title} (verschoben)`, minutes: add.probe ? 15 : s.minutes, items: s.items, general: s.general, hasMini: false, adjusted: true, note: null };
   }
   const extraItems = s.items.map((it) => ({ ...it, id: `plus:${it.id}` }));
-  return { ...d, items: [...d.items, { id: 'plus:section', kind: 'section', name: `Dazu heute: ${title} (von gestern verschoben)`, general: s.general }, ...extraItems], minutes: d.minutes + (add.probe ? 15 : s.minutes), adjusted: true };
+  return { ...d, items: [...d.items, { id: 'plus:section', kind: 'section', name: `Dazu heute: ${title} (verschoben)`, general: s.general }, ...extraItems], minutes: d.minutes + (add.probe ? 15 : s.minutes), adjusted: true };
 }
 
 /** Zählt, ob eine Einheit als „Training“ zählt (für 4 von 5). */

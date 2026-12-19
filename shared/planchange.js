@@ -11,6 +11,7 @@ export const ACTIONS = {
   rest: ['action', 'date', 'reason'],
   shift: ['action', 'from', 'days', 'reason'],
   sick: ['action', 'from', 'to', 'reason'],
+  undo: ['action', 'date', 'reason'],
 };
 export const MAX_MOVE_DAYS = 7;
 export const MAX_SHIFT_DAYS = 14;
@@ -35,7 +36,7 @@ const bad = (msg) => ({ ok: false, applied: [], refused: [msg], ops: [], invalid
  */
 export function planChange(body, ctx) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return bad('Body muss ein JSON-Objekt sein.');
-  const allowed = ACTIONS[body.action];
+  const allowed = Object.hasOwn(ACTIONS, body.action) ? ACTIONS[body.action] : null;
   if (!allowed) return bad(`Unbekannte action. Erlaubt: ${Object.keys(ACTIONS).join(', ')}.`);
   for (const k of Object.keys(body)) if (!allowed.includes(k)) return bad(`Unbekanntes Feld „${k}“ bei ${body.action}. Erlaubt: ${allowed.join(', ')}.`);
   const today = ctx.today;
@@ -44,7 +45,7 @@ export function planChange(body, ctx) {
   const sickSet = (from, to) => sickDays(manual, ctx.notes, from, to);
 
   const dateField = (k) => (isDateStr(body[k]) ? null : `${k} muss ein Datum JJJJ-MM-TT sein.`);
-  const need = { move: ['date', 'to'], swap: ['date', 'to'], set_workout: ['date'], rest: ['date'], shift: ['from'], sick: ['from', 'to'] }[body.action];
+  const need = { move: ['date', 'to'], swap: ['date', 'to'], set_workout: ['date'], rest: ['date'], shift: ['from'], sick: ['from', 'to'], undo: ['date'] }[body.action];
   for (const k of need) { const e = dateField(k); if (e) return bad(e); }
   if (body.reason != null && typeof body.reason !== 'string') return bad('reason muss Text sein.');
 
@@ -54,7 +55,7 @@ export function planChange(body, ctx) {
   };
   const kindOf = (day) => (day.type === 'run' && PLAN.workouts[day.workout] ? PLAN.workouts[day.workout].kind : null);
   const hasRelocation = (date) => manual.some((m) => m.date === date && RELOCATE_FIELDS.includes(m.field));
-  const isPaused = (date) => manual.some((m) => m.date === date && m.field === 'pause' && m.value === '1');
+  const isPaused = (date) => manual.filter((m) => m.date === date && m.field === 'pause').pop()?.value === '1';
   const inWindow = (d) => d >= today && diffDays(d, today) <= MAX_AHEAD;
 
   /** Regeln für das Ergebnis: `after(date)` liefert { type, workout, key } nach der Änderung, `changed` die geänderten Daten. */
@@ -97,7 +98,8 @@ export function planChange(body, ctx) {
     if (isPaused(a) || isPaused(b)) return refuse('Einer der beiden Tage ist als Pause/krank eingetragen.');
     const da = contentAt(a); const db = contentAt(b);
     if (da.type !== 'run' && da.type !== 'strength') return refuse(`Am ${fmt(a)} gibt es kein Lauf- oder Krafttraining zum Verschieben.`);
-    if (act === 'move' && db.type !== 'rest') return refuse(`Am ${fmt(b)} ist schon etwas geplant (${db.title}). Zum Tauschen swap benutzen.`);
+    if (act === 'move' && db.type === 'fp' && da.type === 'strength') return refuse(`Am ${fmt(b)} ist Lockern dran. Kraft bitte auf einen freien Tag legen.`);
+    if (act === 'move' && db.type !== 'rest' && db.type !== 'fp') return refuse(`Am ${fmt(b)} ist schon etwas geplant (${db.title}). Zum Tauschen swap benutzen.`);
     if (act === 'swap' && db.type !== 'run' && db.type !== 'strength') return refuse(`Am ${fmt(b)} gibt es nichts zum Tauschen. Zum Verschieben move benutzen.`);
     const ca = descr(da); const cb = descr(db);
     const why = cleanReason(body.reason, act === 'move' ? `Coach: ${da.title} von ${fmt(a)} auf ${fmt(b)} verschoben.` : `Coach: ${da.title} und ${db.title} getauscht.`);
@@ -117,9 +119,13 @@ export function planChange(body, ctx) {
     const d = body.date;
     if (typeof body.workout !== 'string' || !PLAN.workouts[body.workout]) return bad(`Unbekanntes Workout. Erlaubt: ${Object.keys(PLAN.workouts).join(' | ')}`);
     if (!inWindow(d)) return refuse('Nur ab heute, höchstens 60 Tage voraus. In der Vergangenheit wird nichts geändert.');
+    if (isPaused(d)) return refuse(`Am ${fmt(d)} ist Pause/krank eingetragen.`);
     const day = contentAt(d);
     if (day.type !== 'run') return refuse(`Am ${fmt(d)} ist kein Lauf geplant.`);
-    if (isPaused(d)) return refuse(`Am ${fmt(d)} ist Pause/krank eingetragen.`);
+    // Nie mehr als im Plan: nicht länger und nicht härter als der ursprüngliche Lauf an diesem Tag
+    const orig = getDay(d, { shifts, overrides: manualOverrides(manual.filter((m) => m.field !== 'workout'), d) }).workout;
+    const o = PLAN.workouts[orig]; const w = PLAN.workouts[body.workout];
+    if (o && w.kind !== 'easy' && (w.kind !== o.kind || (w.km || 0) > (o.km || 0))) return refuse(`„${body.workout}“ wäre mehr als geplant (geplant: ${orig}). Erlaubt ist nur gleich viel oder leichter.`);
     if (day.workout === body.workout) return refuse(`Am ${fmt(d)} ist „${body.workout}“ schon geplant.`);
     const c = { ...descr(day), workout: body.workout };
     const problems = checkSafety(baseAfter({ [d]: c }), [d]);
@@ -148,7 +154,26 @@ export function planChange(body, ctx) {
     if (total + body.days > MAX_SHIFT_TOTAL) return refuse(`Der Plan ist schon um ${total} Tage verschoben. Insgesamt höchstens ${MAX_SHIFT_TOTAL} Tage.`);
     if (manual.some((m) => RELOCATE_FIELDS.includes(m.field) && m.date >= from)) return refuse('Ab diesem Datum gibt es schon einzeln verschobene Tage. Erst klären, dann den ganzen Plan verschieben.');
     const why = cleanReason(body.reason, `Coach: Plan ab ${fmt(from)} um ${body.days} Tage verschoben.`);
-    return { ok: true, applied: [`Plan ab ${fmt(from)} um ${body.days} Tag${body.days > 1 ? 'e' : ''} nach hinten verschoben`], refused: [], ops: [{ table: 'plan_shifts', from_date: from, days: body.days, reason: why }] };
+    return { ok: true, applied: [`Plan ab ${fmt(from)} um ${body.days} Tag${body.days > 1 ? 'e' : ''} nach hinten verschoben`], refused: [], ops: [{ table: 'plan_shifts', from_date: from, days: body.days, reason: why },
+      // Einzelne Wünsche (z. B. „nur 9 km“) wandern mit ihrem Lauf mit
+      ...manual.filter((m) => m.id && ['workout', 'runNote'].includes(m.field) && m.date >= from).map((m) => ({ table: 'move_override', id: m.id, date: addDays(m.date, body.days) }))] };
+  }
+
+  // ---------- undo: Verschieben, Tausch, anderen Lauf oder Pause an einem Tag zurücknehmen ----------
+  if (act === 'undo') {
+    const d = body.date;
+    if (!inWindow(d)) return refuse('Nur Tage ab heute. In der Vergangenheit wird nichts geändert.');
+    const here = manual.filter((m) => m.date === d && m.id);
+    const relo = here.filter((m) => RELOCATE_FIELDS.includes(m.field));
+    const partner = (m) => manual.filter((x) => x.id && RELOCATE_FIELDS.includes(x.field) && Math.abs(Date.parse(x.created_at) - Date.parse(m.created_at)) < 3000);
+    const rows = new Set([...here, ...relo.flatMap(partner)]);
+    if (!rows.size) return refuse(`Am ${fmt(d)} gibt es nichts zurückzunehmen.`);
+    const dates = [...new Set([...rows].map((m) => m.date))].sort();
+    if (dates[0] < today) return refuse('Ein Teil davon liegt schon in der Vergangenheit.');
+    const rest = manual.filter((m) => !rows.has(m));
+    const problems = checkSafety((x) => descr(getDay(x, { shifts, overrides: manualOverrides(rest, x) })), dates).filter((t) => !/krank, dort/.test(t));
+    if (problems.length) return refuse(...problems);
+    return { ok: true, applied: [`${dates.map(fmt).join(' und ')}: wieder wie im Plan`], refused: [], ops: [...rows].map((m) => ({ table: 'delete_override', id: m.id })) };
   }
 
   // ---------- sick ----------
@@ -162,7 +187,7 @@ export function planChange(body, ctx) {
   const known = sickSet(from, to);
   let n = 0;
   for (let d = from; d <= to; d = addDays(d, 1)) {
-    if (known.has(d) || isPaused(d)) continue;
+    if (known.has(d)) continue;
     ops.push(op(d, 'pause', '1', reason)); n++;
   }
   if (!n) return refuse('Diese Tage sind schon als krank oder Pause eingetragen.');

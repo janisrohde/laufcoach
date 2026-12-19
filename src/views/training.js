@@ -182,8 +182,15 @@ function fpInfo(day) {
   </div></details>`;
 }
 
+/** Sind wir noch in diesem Training? (nicht zurückspringen, wenn man schon woanders ist) */
+const here = () => location.hash.startsWith(`#training/${ctx.date}`) && !!document.getElementById('seg');
+
 /** Nur Sätze, Segmente und Knopf neu zeichnen – das Video läuft weiter. */
 function refreshParts(it) {
+  if (!here()) return;
+  const chips = app.querySelector('.chips-inline'); const pill = chips?.querySelector('.pill.green');
+  if (chips && isDone(it) && !pill) chips.insertAdjacentHTML('beforeend', `<span class="pill green">${icon('check')}Erledigt</span>`);
+  else if (pill && !isDone(it)) pill.remove();
   document.getElementById('seg').innerHTML = segHtml();
   document.getElementById('sets').innerHTML = setsHtml(it);
   document.getElementById('action').innerHTML = actionHtml(it);
@@ -193,17 +200,30 @@ function refreshParts(it) {
 }
 
 async function save(id, value) {
-  ctx.data.done[id] = value;
-  try { await api('/done', { method: 'POST', body: { date: ctx.date, item_id: id, value } }); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); toast(ctx.data.offline ? 'Offline – Haken nicht gespeichert.' : e.message); }
+  const c = ctx; const before = c.data.done[id];
+  c.data.done[id] = value;
+  try { await api('/done', { method: 'POST', body: { date: c.date, item_id: id, value } }); } catch (e) {
+    if (e instanceof AuthError) { renderLogin(e.message); return false; }
+    c.data.done[id] = before; // nicht so tun, als wäre es gespeichert
+    toast('Kein Netz: Haken nicht gespeichert. Tipp nochmal.', 4000);
+    return false;
+  }
+  // Kurze Version: ganzen Tag als geschafft melden, sobald alles abgehakt ist
+  if (id !== 'day:mini' && c.data.mini) {
+    const all = c.items.every((x) => isDone(x)) ? 1 : 0;
+    if (all !== (c.data.done['day:mini'] || 0)) await save('day:mini', all);
+  }
+  return true;
 }
 
 function afterExerciseDone(it) {
+  if (!here()) return;
   toast(`${it.name}: fertig`);
   const isStart = it.exId?.endsWith('0') && !it.extra;
   if (!isStart && !it.extra && it.kind !== 'lesson') ctx.pendingFb = { exId: it.exId, name: it.name };
   const nextOpen = ctx.items.findIndex((x, j) => j > ctx.i && !isDone(x));
   const any = nextOpen >= 0 ? nextOpen : ctx.items.findIndex((x) => !isDone(x));
-  if (any >= 0) setTimeout(() => go(any), 450);
+  if (any >= 0) setTimeout(() => { if (here()) go(any); }, 450);
   else { ctx.pendingFb = null; refreshParts(it); }
 }
 
@@ -230,8 +250,9 @@ function bindParts(it) {
     const p = save(it.id, n);
     if (ctx.items[ctx.i] !== it) { await p; return; } // Übung wurde während des Timers gewechselt
     refreshParts(it);
-    await p;
-    if (ctx.items[ctx.i] !== it) return;
+    const ok = await p;
+    if (!here() || ctx.items[ctx.i] !== it) return;
+    if (!ok) return refreshParts(it);
     if (n >= full) return afterExerciseDone(it);
     const nx = steps[n];
     if (st && st.pause) startTimer(st.pause, 'Pause', null, { kind: 'pause', next: `Gleich: ${nx.label}` });
@@ -256,7 +277,7 @@ function bindParts(it) {
   });
   const act = (a) => app.querySelector(`[data-act="${a}"]`);
   if (act('set')) act('set').onclick = (e) => doSet(e.currentTarget);
-  if (act('tick')) act('tick').onclick = async () => { await save(it.id, 1); vibrate(15); afterExerciseDone(it); };
+  if (act('tick')) act('tick').onclick = async () => { if (!(await save(it.id, 1))) return refreshParts(it); vibrate(15); afterExerciseDone(it); };
   if (act('untick')) act('untick').onclick = async () => { await save(it.id, 0); refreshParts(it); };
   if (act('next')) act('next').onclick = () => { const n = ctx.items.findIndex((x, j) => j !== ctx.i && !isDone(x)); go(n >= 0 ? n : ctx.i + 1); };
   if (act('prev')) act('prev').onclick = () => go(ctx.i - 1);
@@ -264,7 +285,8 @@ function bindParts(it) {
   if (act('undo')) act('undo').onclick = async () => { await save(it.id, Math.max(0, doneVal(it) - 1)); refreshParts(it); };
   if (act('all')) act('all').onclick = async () => {
     if (!confirm(`Alle ${full} Sätze von „${it.name}“ auf einmal abhaken?`)) return;
-    await save(it.id, full); afterExerciseDone(it);
+    if (!(await save(it.id, full))) return refreshParts(it);
+    afterExerciseDone(it);
   };
   app.querySelectorAll('[data-fb]').forEach((b) => b.onclick = async () => {
     try {

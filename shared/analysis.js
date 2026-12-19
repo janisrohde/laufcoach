@@ -40,6 +40,10 @@ export function analyzeRun(run, runs = []) {
     }
   }
 
+  if (!run.hr_avg && km && (kind === 'easy' || kind === 'long')) {
+    if (pace && pace < 345) { points.push({ icon: '⚠️', text: `${fmtPace(pace)} min pro km ist schnell für einen lockeren Lauf. Der Puls fehlt, darum prüf es selbst: Konntest du ganze Sätze reden?` }); score -= 2; } else points.push({ icon: 'ℹ️', text: 'Der Puls fehlt bei diesem Lauf. Prüf es selbst: Konntest du ganze Sätze reden?' });
+  }
+
   // --- Tempo ---
   if (pace && (kind === 'easy' || kind === 'long')) {
     if (pace < 365 && run.hr_avg && run.hr_avg > 162) points.push({ icon: '🐢', text: `Tempo ${fmtPace(pace)} min pro km – zu schnell für deinen Puls. Locker ist bei dir 6:05–6:45 oder langsamer. Das ist völlig okay.` });

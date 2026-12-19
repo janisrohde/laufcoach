@@ -12,6 +12,7 @@ const isTrain = (d) => d.type === 'run' || d.type === 'strength';
 
 function cellState(d, known = true) {
   if (d.sick) return 'sick';
+  if (d.paused) return 'rest';
   if (d.done) return 'done';
   if (d.today) return 'today';
   if (isTrain(d) && d.past) return known ? 'missed' : 'open';

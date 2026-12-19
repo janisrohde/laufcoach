@@ -1483,13 +1483,13 @@
             {
               "from": 9,
               "sets": 3,
-              "text": "3 Runden à 45 s, Seitstütz mit gestreckten Beinen",
+              "text": "3 Runden: 45 s Stütz + 40 s je Seite, Seitstütz mit gestreckten Beinen",
               "hold": 45,
               "weight": "ohne Gewicht",
               "holds": [
                 45,
-                45,
-                45
+                40,
+                40
               ],
               "variant": {
                 "steps": [
@@ -1508,19 +1508,19 @@
             {
               "from": 9,
               "sets": 3,
-              "text": "3 Runden à 45 s als FP Plank-Varianten, Seitstütz gestreckt",
-              "hold": 45,
+              "text": "3 Runden à 40 s als FP Plank-Varianten, Seitstütz gestreckt",
+              "hold": 40,
               "weight": "ohne Gewicht",
               "fp": 5,
               "holds": [
-                45,
-                45,
-                45
+                40,
+                40,
+                40
               ],
               "variant": {
                 "name": "Stütz-Runde schwer",
                 "steps": [
-                  "Halt den Unterarmstütz 45 s. Heb dabei abwechselnd ein Bein 2 s an.",
+                  "Halt den Unterarmstütz 40 s. Heb dabei abwechselnd ein Bein 2 s an.",
                   "Leg dich auf die linke Seite. Der linke Ellbogen steht unter der Schulter. Die Beine sind gestreckt, der rechte Fuß liegt vor dem linken. Heb die Hüfte, bis du von Kopf bis Fuß gerade bist. Halt 40 s.",
                   "Dreh dich auf die rechte Seite und mach das Gleiche, 40 s.",
                   "Das ist 1 Runde. Der Timer läuft alle 3 Teile nacheinander."

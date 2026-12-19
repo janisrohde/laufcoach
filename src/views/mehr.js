@@ -8,7 +8,7 @@ const ITEMS = [
   ['bericht', 'report', 'Wochenbericht', 'Was du diese Woche geschafft hast'],
   ['lauf', 'pen', 'Lauf selbst eintragen', 'Falls er nicht von der Uhr kommt'],
   ['hilfe', 'help', 'Hilfe', 'Zonen, Regeln, Übungen'],
-  ['einstellungen', 'settings', 'Einstellungen', 'Benachrichtigungen, Schlaf, Strava'],
+  ['einstellungen', 'settings', 'Einstellungen', 'Benachrichtigungen, Schlaf, Uhr'],
 ];
 export function renderMehr() {
   nav('mehr');

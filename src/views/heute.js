@@ -1,8 +1,8 @@
 // Heute: Kopf mit Streak, Heute-Karte, Coach in 4 Zeilen, nur bei Bedarf Check / Lauf-Frage
 import { api, AuthError } from '../api.js';
-import { addDays, formatLong } from '../../shared/plan.js';
+import { addDays, formatLong, runMinutes } from '../../shared/plan.js';
 import { replyPromise } from '../../shared/config.js';
-import { app, state, esc, today, dayLabel } from '../core/state.js';
+import { app, state, esc, today, dayLabel, setMini } from '../core/state.js';
 import { icon, nav, toast, slider, confetti, spinner, openSheet, closeSheet } from '../core/ui.js';
 import { loadDay, loadStreak, loadBrief, isItemDone, trainingItems, dayStats } from '../core/data.js';
 import { runSummary, analysisHtml } from './shared-cards.js';
@@ -79,13 +79,14 @@ function briefCard(brief, newMsg) {
 
 /** Hinweise (gelb) – Ampel, Anpassungen, Warnungen. Kein Rot. */
 function hintsHtml(data, day) {
+  const now = state.date === today();
   const out = [];
   const warn = (data.messages || []).find((m) => m.type === 'warn');
   if (warn) out.push(warn.text);
-  if (data.ampel === 'rot') out.push('Heute Pause für die Beine.');
-  else if (data.ampel === 'gelb') out.push('Heute etwas vorsichtiger.');
+  if (data.ampel === 'rot') out.push(now ? 'Heute Pause für die Beine.' : 'Pause für die Beine.');
+  else if (data.ampel === 'gelb') out.push(now ? 'Heute etwas vorsichtiger.' : 'Etwas vorsichtiger.');
   const reasons = day.reasons || [];
-  if (reasons.length) out.push(`Heute angepasst: ${reasons[0]}`);
+  if (reasons.length) out.push(`${now ? 'Heute angepasst' : 'Angepasst'}: ${reasons[0]}`);
   if (!out.length) return '';
   const more = [...reasons.slice(1), ...(data.messages || []).filter((m) => m !== warn).map((m) => m.text)];
   return `<div class="hint">${icon('info')}<div><p>${out.map(esc).join('</p><p>')}</p>${more.length ? `<details class="how"><summary>Mehr dazu (${more.length})</summary><div class="how-body">${more.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>` : ''}</div></div>`;
@@ -108,7 +109,10 @@ function headHtml(day, streak, isToday, weekLabel) {
 
 /** Die Heute-Karte: Typ, Titel, drei große Werte, Start-Knopf */
 function todayCard(day, data, counted, doneCount) {
-  const stats = dayStats(day);
+  // Zwei Trainings an einem Tag: hier nur die Dauer vom ersten zeigen
+  const extraRun = day.type === 'strength' && day.items.find((i) => i.kind === 'watch');
+  const plus = day.type === 'run' && day.items.some((i) => String(i.id).startsWith('plus:'));
+  const stats = dayStats(extraRun ? { ...day, minutes: day.minutes - Math.round(runMinutes(extraRun.workout)) } : plus ? { ...day, minutes: Math.round(runMinutes(day.workout)) } : day);
   const items = trainingItems(day);
   const doneTr = items.filter((it) => isItemDone(it, data.done)).length;
   const isTrain = day.type === 'strength' || day.type === 'fp' || (items.length && day.type !== 'run');
@@ -132,6 +136,21 @@ function todayCard(day, data, counted, doneCount) {
   </section>`;
 }
 
+/** Zweites Training am selben Tag (verschobener Lauf am Kraft-Tag oder verschobene Kraft am Lauf-Tag) */
+function secondCard(day, data) {
+  const run = day.type !== 'run' && day.items.find((i) => i.kind === 'watch');
+  if (run) {
+    const ran = (data.runs || []).length > 0;
+    return `<section class="card today-card run"><div class="today-top"><span class="type-ic">${icon('run')}</span><span class="type-l">Dazu: Lauf (verschoben)</span>${ran ? `<span class="pill green">${icon('check')}Erledigt</span>` : ''}</div>
+      <h2 class="today-title">${esc(run.workout)}</h2>${ran ? `<a class="btn block" href="#lauf/${state.date}">Lauf ansehen</a>` : '<button class="btn primary block go" id="run-start">So läuft es ab</button>'}</section>`;
+  }
+  const plus = day.type === 'run' ? trainingItems(day).filter((i) => String(i.id).startsWith('plus:')) : [];
+  if (!plus.length) return '';
+  const n = plus.filter((it) => isItemDone(it, data.done)).length;
+  return `<section class="card today-card strength"><div class="today-top"><span class="type-ic">${icon('strength')}</span><span class="type-l">Dazu: Kraft (verschoben)</span></div>
+    <h2 class="today-title">Krafttraining</h2><p class="sub">${n} von ${plus.length} Übungen erledigt</p><a class="btn primary block go" href="#training/${state.date}">${n ? 'Weitermachen' : 'Training starten'}</a></section>`;
+}
+
 /** Sheet für Lauftage: kurze Uhr-Anleitung + „Lauf eintragen“ */
 function openRunSheet(day) {
   const it = day.items.find((i) => i.kind === 'watch');
@@ -144,7 +163,7 @@ function openRunSheet(day) {
     <ol class="steps">${it.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
     <details class="how"><summary>So startest du es auf der Uhr</summary><div class="how-body"><ol>${(it.howto || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div></details>
     <a class="btn primary block" href="#lauf/${state.date}">Lauf eintragen</a>
-    ${hasEx ? `<a class="btn block" href="#training/${state.date}">Dehnen danach</a>` : ''}
+    ${hasEx ? `<a class="btn block" href="#training/${state.date}">${trainingItems(day).some((i) => String(i.id).startsWith('plus:')) ? 'Zum Krafttraining' : 'Dehnen danach'}</a>` : ''}
     <p class="small muted">Meist kommt der Lauf automatisch von der Uhr. Dann fragt dich die App nur, wie es war.</p>
   </div>`, { label: 'Lauf starten', onBind: (el) => el.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSheet)) });
 }
@@ -180,7 +199,7 @@ export async function renderToday({ openCheck = false } = {}) {
   const openRun = runs.find((r) => !r.rpe);
   if (openRun && state.date <= today()) html += feelCard(openRun);
 
-  html += todayCard(day, data, counted, doneCount);
+  html += todayCard(day, data, counted, doneCount) + secondCard(day, data);
   html += hintsHtml(data, day);
   if (isToday) html += briefCard(brief, newMsg);
 
@@ -215,7 +234,6 @@ function bindToday(day, data, openCheck) {
   app.querySelectorAll('[data-go]').forEach((b) => b.onclick = () => {
     const g = +b.dataset.go;
     const d = g === 0 ? today() : addDays(state.date, g);
-    state.mini = false;
     location.hash = d === today() ? '#heute' : `#heute/${d}`;
   });
   const rs = document.getElementById('run-start');
@@ -264,7 +282,7 @@ function bindToday(day, data, openCheck) {
     };
   }
   const mini = document.getElementById('mini');
-  if (mini) mini.onclick = () => { state.mini = !state.mini; renderToday(); };
+  if (mini) mini.onclick = () => { state.mini = !state.mini; setMini(state.date, state.mini); renderToday(); };
   const move = document.getElementById('move');
   if (move) move.onclick = async () => {
     if (!confirm('Training auf morgen verschieben? (höchstens 1 Tag, nicht nachholen)')) return;

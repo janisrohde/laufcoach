@@ -15,11 +15,14 @@ export function setToken(t) {
 export class AuthError extends Error {}
 
 export async function api(path, { method = 'GET', body } = {}) {
-  const res = await fetch(API + path, {
+  const send = () => fetch(API + path, {
     method,
     headers: { 'Content-Type': 'application/json', ...(getToken() ? { Authorization: `Bearer ${getToken()}` } : {}) },
     body: body ? JSON.stringify(body) : undefined,
   });
+  let res;
+  // Haken und Lesen dürfen einmal wiederholt werden (doppelt senden schadet nicht)
+  try { res = await send().catch((e) => { if (method !== 'GET' && path !== '/done') throw e; return new Promise((ok) => { setTimeout(ok, 900); }).then(send); }); } catch { throw new Error('Kein Netz. Bitte gleich nochmal versuchen'); }
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path.startsWith('/coach/')) throw new Error(data.error || 'Fehler 401'); // Coach-Pfade melden nie ab
   if (res.status === 401 && path !== '/auth') { setToken(null); throw new AuthError('Bitte neu anmelden.'); }

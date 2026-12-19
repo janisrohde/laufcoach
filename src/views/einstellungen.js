@@ -1,4 +1,4 @@
-// Einstellungen: Benachrichtigungen, Schlaf-Link, FP-Woche, Strava, Abmelden
+// Einstellungen: Benachrichtigungen, Schlaf-Link, FP-Woche, Läufe, Abmelden
 import { api, AuthError, setToken } from '../api.js';
 import { planWeek, expectedFpWeek } from '../../shared/plan.js';
 import { app, state, esc, today, dm } from '../core/state.js';
@@ -36,9 +36,9 @@ export async function renderSettings() {
       <details class="how"><summary>Video-Link anpassen</summary><div class="how-body"><p class="small">Passt ein Lektions-Link nicht? Lektions-Nummer und richtigen Link eintragen.</p>
         <div class="grid2"><div><label class="f" for="lid">Nummer</label><input class="in" id="lid" placeholder="z. B. 14 …" inputmode="numeric" autocomplete="off"></div><div><label class="f" for="lurl">Link</label><input class="in" id="lurl" type="url" placeholder="https://…" autocomplete="off"></div></div><button class="btn small" id="lsave">Link speichern</button></div></details>
     </section>
-    <section class="card"><div class="label">Strava</div>
-      <p>${s.strava ? 'Verbunden. Neue Läufe kommen automatisch.' : s.stravaClientId ? 'Noch nicht verbunden.' : 'Wird gerade eingerichtet.'}</p>
-      <div class="row">${s.stravaClientId && !s.strava ? '<button class="btn primary" id="strava">Mit Strava verbinden</button>' : ''}${s.strava ? '<button class="btn" id="sync">Jetzt abrufen</button>' : ''}</div>
+    <section class="card"><div class="label">Läufe von der Uhr</div>
+      <p>Kommen automatisch: <b>Garmin → Tredict → Coach → App</b>. Der Coach holt sie um 7, 10, 13, 18, 20 und 22 Uhr.</p>
+      <p class="small muted">Fehlt der Puls? Öffne tredict.de/app und beantworte dort zusammen mit deinen Eltern die Frage zu den Gesundheitsdaten.</p>
     </section>
     <section class="card"><button class="btn block" id="onb">Einführung nochmal ansehen</button><button class="btn block quiet" id="logout">Abmelden</button></section>
   </main>`;
@@ -58,10 +58,6 @@ export async function renderSettings() {
     if (!id || !/^https:\/\//.test(u)) return toast('Nummer und https-Link eintragen.');
     saveS({ fpLinks: { ...(s.fpLinks || {}), [id]: u } });
   };
-  const st = app.querySelector('#strava');
-  if (st) st.onclick = async () => { try { const r = await api('/strava/connect'); location.href = r.url; } catch (e) { toast(e.message); } };
-  const sy = app.querySelector('#sync');
-  if (sy) sy.onclick = async () => { try { const r = await api('/strava/sync', { method: 'POST' }); toast(`${r.imported} neue Läufe geholt`); } catch (e) { toast(e.message); } };
   app.querySelector('#onb').onclick = () => renderOnboarding(0);
   app.querySelector('#logout').onclick = () => { if (confirm('Wirklich abmelden? Du brauchst dann wieder den Zugangscode.')) { setToken(null); renderLogin(); } };
 }

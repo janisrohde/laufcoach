@@ -72,7 +72,7 @@ export async function renderHistory() {
   const feels = asc.filter((r) => r.rpe && ['easy', 'long'].includes(PLAN.workouts[r.workout]?.kind)).slice(-5).map((r) => r.rpe);
   const feelAvg = feels.length ? (feels.reduce((a, b) => a + b, 0) / feels.length).toFixed(1).replace('.', ',') : null;
   const SA = { weg: ['Weg', 'green'], besser: ['Besser', 'green'], gleich: ['Gleich', 'yellow'], schlimmer: ['Schlimmer', 'yellow'] };
-  const spots = (h.spots || []).map((s) => `<div class="spot-row"><div><b>${esc(AREA_NAMES[s.area] || s.area)}${s.side ? ` (${esc(s.side)})` : ''}</b><div class="sub">zuletzt ${dm(s.last)} · ${s.count}× gemeldet</div></div><span class="pill ${s.closed ? 'green' : s.lastAnswer ? SA[s.lastAnswer][1] : 'yellow'}">${s.closed ? 'Weg' : s.lastAnswer ? SA[s.lastAnswer][0] : 'Wird beobachtet'}</span></div>`).join('');
+  const spots = (h.spots || []).map((s) => `<div class="spot-row"><div><b>${esc(AREA_NAMES[s.area] || s.area)}${s.side ? ` (${s.side === 'rechte' ? 'rechts' : s.side === 'linke' ? 'links' : esc(s.side)})` : ''}</b><div class="sub">zuletzt ${dm(s.last)} · ${s.count}× gemeldet</div></div><span class="pill ${s.closed ? 'green' : s.lastAnswer ? SA[s.lastAnswer][1] : 'yellow'}">${s.closed ? 'Weg' : s.lastAnswer ? SA[s.lastAnswer][0] : 'Wird beobachtet'}</span></div>`).join('');
   const tile = (l, v, s = '') => `<div class="tile"><span class="stat-l">${l}</span><span class="stat-v">${v}</span>${s ? `<small class="sub">${s}</small>` : ''}</div>`;
   app.innerHTML = `<main class="page" id="main">${subHead('Verlauf')}
     <section class="tiles">
@@ -90,7 +90,7 @@ export async function renderHistory() {
       <p class="small muted">Gleichmäßig ist besser als hohe Spitzen: höchstens etwa 10 % mehr pro Woche.</p></section>
     <section class="card"><div class="label">Alle Läufe (${runs.length})</div>
       ${runs.length ? runs.map((r) => `<div class="run-item"><div class="run-top"><b>${esc(r.workout || 'Lauf')}</b><span class="muted small">${dm(r.date)}</span></div>
-        <div class="small">${[r.distance_m ? (r.distance_m / 1000).toFixed(1) + ' km' : null, r.duration_s ? fmtSec(r.duration_s) + ' min' : null, r.hr_avg ? 'Ø ' + r.hr_avg : null, r.rpe ? 'Gefühl ' + r.rpe : null, r.pain ? `Schmerz ${r.pain}${r.pain_where ? ' (' + esc(r.pain_where) + (r.pain_side ? ', ' + esc(r.pain_side) : '') + ')' : ''}` : null, r.source === 'strava' ? 'Strava' : null].filter(Boolean).join(' · ')}</div>
+        <div class="small">${[r.distance_m ? (r.distance_m / 1000).toFixed(1).replace('.', ',') + ' km' : null, r.duration_s ? fmtSec(r.duration_s) + ' min' : null, r.hr_avg ? 'Ø ' + r.hr_avg : null, r.rpe ? 'Gefühl ' + r.rpe : null, r.pain ? `Schmerz ${r.pain}${r.pain_where ? ' (' + esc(r.pain_where.split(',').map((x) => AREA_NAMES[x] || x).join(', ')) + (r.pain_side ? ', ' + esc(r.pain_side) : '') + ')' : ''}` : null, r.source === 'strava' ? 'Strava' : null].filter(Boolean).join(' · ')}</div>
         ${r.note ? `<div class="small muted">${esc(r.note)}</div>` : ''}
         ${r.auto ? `<details class="how"><summary>${dot(r.auto.verdict === 'gut' ? 'ok' : r.auto.verdict === 'achtung' ? 'warn' : 'info')}Coach-Auswertung</summary><div class="how-body">${r.auto.points.map((p) => `<p class="pt">${dot(dotFor(p.icon))}${esc(p.text)}</p>`).join('')}${r.auto.tip ? `<p><b>Tipp:</b> ${esc(r.auto.tip)}</p>` : ''}${r.analysis ? `<p><b>Claude:</b> ${esc(r.analysis)}</p>` : ''}</div></details>` : ''}</div>`).join('') : '<p class="empty">Noch keine Läufe eingetragen.</p>'}
     </section></main>`;

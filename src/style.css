@@ -172,8 +172,9 @@ details[open] > summary::after { transform: rotate(-135deg) translateY(-2px); }
 
 /* Listen mit Nummern (echte Reihenfolge) */
 ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: s; display: flex; flex-direction: column; gap: 10px; }
-ol.steps li { counter-increment: s; display: grid; grid-template-columns: 28px 1fr; gap: 10px; align-items: start; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 38px; min-height: 28px; }
 ol.steps li::before {
+  position: absolute; left: 0; top: 0;
   content: counter(s); width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   background: var(--surface-2); color: var(--cyan); font: 15px/1 var(--display);
 }
@@ -340,7 +341,7 @@ label.check input { width: 22px; height: 22px; flex: none; margin: 0; accent-col
 .cal-head { display: flex; align-items: center; gap: 10px; padding-top: 8px; }
 .cal-title { flex: 1; text-align: center; font: clamp(28px, 9vw, 38px)/1 var(--display); display: flex; flex-direction: column; align-items: center; gap: 4px; }
 .cal-title small { font: 800 14px var(--sans); color: var(--muted); letter-spacing: .04em; }
-.cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(3px, 1.5vw, 6px); }
 .cal-wd { text-align: center; font: 800 12px var(--sans); color: var(--muted); padding-bottom: 2px; }
 .cell {
   position: relative; aspect-ratio: 1 / 1.12; min-height: 44px; border-radius: 12px; border: 1px solid var(--line);
@@ -469,7 +470,7 @@ table.plan tr.cur td:first-child { box-shadow: inset 3px 0 0 var(--cyan); }
 .login form { display: flex; flex-direction: column; gap: 14px; }
 .in.code { font: 24px var(--display); letter-spacing: .12em; text-align: center; text-transform: uppercase; min-height: 60px; }
 .err { color: var(--hint); font-weight: 700; min-height: 22px; }
-.onb h1 { font: 30px/1.1 var(--display); text-transform: uppercase; }
+.onb h1 { font: clamp(22px, 7vw, 30px)/1.1 var(--display); overflow-wrap: anywhere; text-transform: uppercase; }
 .onb-body { display: flex; flex-direction: column; gap: 12px; font-size: 17px; }
 .onb-btns { margin-top: auto; display: flex; flex-direction: column; gap: 10px; }
 .weeklist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }

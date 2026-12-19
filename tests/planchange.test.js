@@ -58,7 +58,7 @@ describe('set_workout', () => {
     expect(planChange({ action: 'set_workout', date: '2026-12-20', workout: 'Lang 12 km' }, ctx()).refused[0]).toMatch(/schon geplant/);
     const r = planChange({ action: 'set_workout', date: '2026-12-17', workout: 'Di Schnell 5x2 min' }, ctx());
     expect(r.ok).toBe(false);
-    expect(r.refused.join(' ')).toMatch(/Beinkraft/);
+    expect(r.refused.join(' ')).toMatch(/mehr als geplant/);
   });
 });
 
@@ -173,13 +173,16 @@ describe('Regel: kein harter Lauf nach Krankheit', () => {
     const manual = [{ date: '2026-12-23', field: 'pause', value: '1', reason: 'Krank: Fieber' }];
     const r = planChange({ action: 'set_workout', date: '2026-12-24', workout: 'Di Schnell 5x2 min' }, ctx({ manual }));
     expect(r.ok).toBe(false);
-    expect(r.refused.join(' ')).toMatch(/Krankheitstag/);
+    expect(r.refused.join(' ')).toMatch(/mehr als geplant/);
+    // Tempo auf den Tag nach der Krankheit tauschen: auch nicht
+    const s = planChange({ action: 'swap', date: '2026-12-22', to: '2026-12-24' }, ctx({ manual }));
+    expect(s.refused.join(' ')).toMatch(/Krankheitstag/);
   });
   it('krank per Notiz zählt auch', () => {
     const notes = [{ date: '2026-12-14', text: 'Ich bin krank', created_at: '2026-12-14T07:00:00Z' }];
     // Mo 14.12. krank → Di 15.12. (Schwelle, schon geplant) kann nicht per set_workout auf Lang gestellt werden… aber Locker geht
     expect(planChange({ action: 'set_workout', date: '2026-12-15', workout: 'Locker (frei)' }, ctx({ notes })).ok).toBe(true);
-    expect(planChange({ action: 'set_workout', date: '2026-12-15', workout: 'Lang 9 km' }, ctx({ notes })).refused.join(' ')).toMatch(/Krankheitstag/);
+    expect(planChange({ action: 'set_workout', date: '2026-12-15', workout: 'Lang 9 km' }, ctx({ notes })).refused.join(' ')).toMatch(/mehr als geplant/);
   });
 });
 
@@ -190,4 +193,28 @@ describe('Sicherheit allgemein', () => {
     expect(r.ops[0]).toMatchObject({ table: 'overrides', field: 'pause' }); // Wert bleibt reiner Text für bind()
     expect(Object.keys(PLAN.workouts)).toContain('Locker (frei)');
   });
+});
+
+describe('Pause zurücknehmen, undo, Wünsche wandern mit', () => {
+  const row = (id, date, field, value, reason = 'x', created_at = '2026-12-14T08:00:00Z') => ({ id, date, field, value, reason, created_at });
+  it('zurückgenommene Pause blockiert keine neue', () => {
+    const manual = [row(1, '2026-12-20', 'pause', '1', 'Krank'), row(2, '2026-12-20', 'pause', '0')];
+    expect(planChange({ action: 'rest', date: '2026-12-20' }, ctx({ manual })).ok).toBe(true);
+    expect(planChange({ action: 'sick', from: '2026-12-19', to: '2026-12-21' }, ctx({ manual })).ops.filter((o) => o.field === 'pause')).toHaveLength(3);
+  });
+  it('mehr km als geplant: abgelehnt, zurück zum Plan: erlaubt', () => {
+    expect(planChange({ action: 'set_workout', date: '2026-12-20', workout: 'Lang 14 km' }, ctx()).refused[0]).toMatch(/mehr als geplant/);
+    const manual = [row(1, '2026-12-20', 'workout', 'Lang 9 km')];
+    expect(planChange({ action: 'set_workout', date: '2026-12-20', workout: 'Lang 12 km' }, ctx({ manual })).ok).toBe(true);
+  });
+  it('undo nimmt beide Tage eines Tauschs zurück', () => {
+    const manual = [row(1, '2026-12-17', 'moved', '1'), row(2, '2026-12-19', 'addRun', 'Locker (frei)')];
+    expect(planChange({ action: 'undo', date: '2026-12-17' }, ctx({ manual })).ops.map((o) => o.id)).toEqual([1, 2]);
+    expect(planChange({ action: 'undo', date: '2026-12-18' }, ctx({ manual })).ok).toBe(false);
+  });
+  it('shift nimmt „nur 9 km“ mit', () => {
+    const manual = [row(7, '2026-12-20', 'workout', 'Lang 9 km')];
+    expect(planChange({ action: 'shift', from: '2026-12-19', days: 2 }, ctx({ manual })).ops[1]).toEqual({ table: 'move_override', id: 7, date: '2026-12-22' });
+  });
+  it('unbekannte Aktion wie „constructor“ stürzt nicht ab', () => { expect(planChange({ action: 'constructor' }, ctx()).invalid).toBe(true); });
 });

@@ -23,7 +23,7 @@ export async function renderRunForm() {
     <header class="t-head"><a class="round" href="${back}" aria-label="Zurück">${icon('left')}</a><h1 class="t-title big-sub">Lauf eintragen</h1></header>
     ${!data ? `<div class="hint soft">${icon('info')}<p>Offline. Speichern geht erst wieder mit Netz.</p></div>` : ''}
     <section class="card"><div class="label">${esc(formatLong(state.date))}</div><h2>${esc(wname)}</h2>
-      <p class="small muted">${r.source === 'strava' ? 'Werte kommen von Strava. Du musst nur Gefühl und Schmerz ergänzen.' : 'Alles optional außer dem Gefühl. Werte findest du in Garmin Connect.'}</p>
+      <p class="small muted">${r.source === 'strava' || r.source === 'garmin' ? 'Werte kommen von der Uhr. Du musst nur Gefühl und Schmerz ergänzen.' : 'Alles optional außer dem Gefühl. Werte findest du in Garmin Connect.'}</p>
       <div class="grid2">
         ${field('dur', 'Dauer (min:s)', '45:30 …', r.duration_s ? fmtSec(r.duration_s) : '', 'text')}
         ${field('dist', 'Distanz (km)', '7,2 …', r.distance_m ? (r.distance_m / 1000).toFixed(2).replace('.', ',') : '', 'decimal')}
@@ -61,9 +61,15 @@ export async function renderRunForm() {
   app.querySelector('#save').onclick = async () => {
     if (!sel.rpe) { toast('Bitte noch das Gefühl (1–10) antippen.'); return; }
     const dist = app.querySelector('#dist').value.replace(',', '.');
+    const val = (id) => app.querySelector(id).value.trim();
+    const durTxt = val('#dur');
+    const dur = /^\d{1,3}$/.test(durTxt) ? +durTxt * 60 : parseTime(durTxt); // „45“ = 45 Minuten
+    if (durTxt && !(dur >= 60 && dur <= 36000)) return toast('Dauer bitte so eintragen: 45:30 (Minuten:Sekunden).', 4000);
+    if (dist && !(parseFloat(dist) >= 0.1 && parseFloat(dist) <= 60)) return toast('Distanz bitte in km eintragen, zum Beispiel 7,2.', 4000);
+    for (const id of ['#hr', '#hrmax']) if (val(id) && !(+val(id) >= 60 && +val(id) <= 230)) return toast('Der Puls muss zwischen 60 und 230 liegen.', 4000);
     const body = {
       id: r.id || undefined, date: state.date, workout: wname,
-      duration_s: parseTime(app.querySelector('#dur').value), distance_m: dist ? Math.round(parseFloat(dist) * 1000) : null,
+      duration_s: dur, distance_m: dist ? Math.round(parseFloat(dist) * 1000) : null,
       hr_avg: app.querySelector('#hr').value, hr_max: app.querySelector('#hrmax').value, cadence: app.querySelector('#cad').value,
       test_value: app.querySelector('#test')?.value || null, rpe: sel.rpe, pain: +painEl.value,
       pain_where: +painEl.value > 0 ? [...sel.where].join(',') || null : null, pain_side: +painEl.value > 0 ? sel.side : null,

@@ -24,3 +24,7 @@ export const dayLabel = (d) => {
   return `${wdShort(d)} ${dm(d)}`;
 };
 export { formatLong };
+
+/** Kurze Version je Tag merken, damit sie beim Zurückgehen und Neuladen bleibt. */
+export const isMini = (date) => { try { return localStorage.getItem(`mini:${date}`) === '1'; } catch { return false; } };
+export const setMini = (date, on) => { try { if (on) localStorage.setItem(`mini:${date}`, '1'); else localStorage.removeItem(`mini:${date}`); } catch { /* egal */ } };

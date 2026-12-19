@@ -7,7 +7,7 @@ export const dot = (cls) => `<i class="dot ${cls}" aria-hidden="true"></i>`;
 
 export function runSummary(r) {
   const pace = r.distance_m && r.duration_s ? r.duration_s / (r.distance_m / 1000) : null;
-  return [r.distance_m ? (r.distance_m / 1000).toFixed(1) + ' km' : null, r.duration_s ? Math.round(r.duration_s / 60) + ' min' : null, pace ? fmtSec(Math.round(pace)) + ' /km' : null, r.hr_avg ? 'Puls ' + r.hr_avg : null].filter(Boolean).join(' · ');
+  return [r.distance_m ? (r.distance_m / 1000).toFixed(1).replace('.', ',') + ' km' : null, r.duration_s ? Math.round(r.duration_s / 60) + ' min' : null, pace ? fmtSec(Math.round(pace)) + ' /km' : null, r.hr_avg ? 'Puls ' + r.hr_avg : null].filter(Boolean).join(' · ');
 }
 export function analysisHtml(r) {
   const a = r.auto;

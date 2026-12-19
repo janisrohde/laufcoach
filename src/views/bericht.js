@@ -1,6 +1,6 @@
 // Wochenbericht (#bericht) – auch aus der Sonntags-Benachrichtigung
 import { api, AuthError } from '../api.js';
-import { app, state, esc } from '../core/state.js';
+import { app, state, esc, today } from '../core/state.js';
 import { nav, spinner } from '../core/ui.js';
 import { subHead } from './mehr.js';
 import { renderLogin } from './login.js';
@@ -13,7 +13,7 @@ export async function renderReport() {
   nav('mehr');
   app.innerHTML = spinner();
   let r;
-  try { r = await api(`/report?date=${state.date}`); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); app.innerHTML = `<main class="page">${subHead('Wochenbericht')}<div class="hint soft"><p>${esc(e.message)}. Der Bericht braucht Netz.</p></div></main>`; return; }
+  try { r = await api(`/report?date=${today()}`); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); app.innerHTML = `<main class="page">${subHead('Wochenbericht')}<div class="hint soft"><p>${esc(e.message)}. Der Bericht braucht Netz.</p></div></main>`; return; }
   const tile = (l, v) => `<div class="tile"><span class="stat-l">${l}</span><span class="stat-v">${v}</span></div>`;
   app.innerHTML = `<main class="page" id="main">${subHead(`Wochenbericht${r.week >= 1 && r.week <= 12 ? ` · Woche ${r.week}` : ''}`)}
     <section class="tiles">

@@ -126,7 +126,7 @@ describe('Monat', () => {
       days.push({ ...mk(d, { sick }), done });
     }
     // Trainings: Di R(done), Mi K(krank), Do R(nicht), Fr K(heute, done), So R(Zukunft)
-    expect(monthProgress(days, TODAY)).toEqual({ done: 2, expected: 3, total: 5, sickDays: 1 });
+    expect(monthProgress(days, TODAY)).toEqual({ done: 2, expected: 3, total: 4, sickDays: 1 });
     const heuteOffen = days.map((x) => (x.date === TODAY ? { ...x, done: false } : x));
     expect(monthProgress(heuteOffen, TODAY)).toMatchObject({ done: 1, expected: 2 });
   });

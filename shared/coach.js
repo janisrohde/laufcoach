@@ -34,23 +34,35 @@ export function parseNote(text = '') {
   return { areas, side };
 }
 
-/** „Ich kann laufen“, „alles normal“, „keine Pause“ … */
+const NOT_SICK = /(nicht|kein\S*)\s+(mehr\s+)?(krank|erkältet|fieber|grippe|halsschmerz\S*|husten)|(fieber|grippe|erkältung|halsschmerz\S*)\s+(ist|sind)\s+(wieder\s+)?weg/i;
+/** Deutlicher Schmerz im Text: 'bone' (Punkt am Knochen), 'limp' (Hinken), 'pain' (5 bis 10 von 10) oder null. */
+export function painNote(text = '') {
+  const t = String(text);
+  const hurts = /\bweh|schmerz|stich|stech/i.test(t) && !/(nicht|nichts|kein\S*)\s+(mehr\s+)?(weh|schmerz)/i.test(t);
+  if (hurts && /knochen/i.test(t) && /punkt|stelle|drück/i.test(t) && !/(etwas|bisschen|leicht)\s+weh/i.test(t)) return 'bone';
+  if (/\b(hink|humpel)\S*/i.test(t) && !/(nicht|kein\S*)\s+(mehr\s+)?(am\s+|beim\s+)?(hink|humpel)|\b(hink|humpel)\S*\s+(\S+\s+)?nicht/i.test(t)) return 'limp';
+  if (hurts && /(?<![\d,.])([5-9]|10)\s*(von|\/|aus)\s*10\b/i.test(t)) return 'pain';
+  return null;
+}
+/** „Ich kann laufen“, „alles normal“, „bin wieder fit“, „keine Pause“ … */
 export function isOkNote(text = '') {
   const t = String(text);
-  if (/nicht\s+(mehr\s+)?(normal|gut|ok)|kann\s+nicht/i.test(t) && !/keine\s+pause/i.test(t)) return false;
-  return /kann\s+(wieder\s+|ganz\s+)?(normal\s+)?laufen|alles\s+(ist\s+)?(ganz\s+)?(normal|gut|ok|okay|fit)|keine\s+pause|mir\s+geht'?s?\s+(es\s+)?gut|\bbin\s+fit|(schmerz|es)\s+(ist\s+)?weg|tut\s+nicht(s)?\s+(mehr\s+)?weh|training\s+(heute\s+)?wieder\s+rein|mach\S*\s+(\S+\s+){0,3}wieder\s+rein/i.test(t);
+  if (painNote(t)) return false;
+  if (/nicht\s+(mehr\s+)?(normal|gut|ok|fit|gesund)|kann\s+nicht|nicht\s+weg/i.test(t) && !/keine\s+pause/i.test(t)) return false;
+  return NOT_SICK.test(t) || /kann\s+(wieder\s+|ganz\s+)?(normal\s+)?laufen|alles\s+(ist\s+)?(wieder\s+)?(ganz\s+)?(normal|gut|ok|okay|fit)|keine\s+pause|mir\s+geht'?s?\s+(es\s+)?((heute|jetzt|wieder|ganz|schon)\s+){0,3}gut|\bbin\s+((jetzt|wieder|ganz|heute)\s+){0,3}(fit|gesund)|(schmerz|es)\s+(ist\s+)?weg|tut\s+nicht(s)?\s+(mehr\s+)?weh|training\s+(heute\s+)?wieder\s+rein|mach\S*\s+(\S+\s+){0,3}wieder\s+rein/i.test(t);
 }
-/** Janis will selbst Pause. „Keine Pause“ zählt nicht. */
+/** Janis will HEUTE selbst Pause. „Keine Pause“ und andere Tage („morgen“, „am Freitag“) zählen nicht, das regelt der Coach. */
 export function wantsPause(text = '') {
   const t = String(text);
   if (/kein(e)?\s+pause/i.test(t)) return false;
+  if (!/\bheute\b/i.test(t) && /\b(über)?morgen\b|\b(mon|diens|donners|frei|sams|sonn)tags?\b|\bmittwochs?\b|nächste\s+woche/i.test(t)) return false;
   return /(will|möchte|brauch\S*|mach\S*|lieber|nehm\S*)\s+(\S+\s+){0,3}(pause|ruhetag)\b|(will|möchte|kann)\s+(heute\s+)?nicht\s+laufen|\bkein\s+training\b/i.test(t);
 }
 /** Krank laut Nachricht. */
 export function isSickNote(text = '') {
   const t = String(text);
-  if (/nicht\s+(krank|erkältet)/i.test(t)) return false;
-  return /\b(bin|fühl\S*\s+mich|werde)\s+(\S+\s+){0,2}(krank|erkältet)|\bfieber\b|\bgrippe\b|halsschmerz|magen-?darm/i.test(t);
+  if (NOT_SICK.test(t)) return false;
+  return /\b(bin|fühl\S*\s+mich|werde)\s+(\S+\s+){0,2}(krank|erkältet)|\bhab\S*\s+(mich\s+)?(\S+\s+)?(erkältet|corona)|\bfieber\b|\bgrippe\b|\berkältung\b|halsschmerz|magen-?darm|\bkotz\S*|übergeben/i.test(t);
 }
 
 const sideWord = (s) => (s === 'rechts' || s === 'rechte' ? 'rechte' : s === 'links' || s === 'linke' ? 'linke' : null);
@@ -78,13 +90,27 @@ export function runColor(r) {
 
 const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
-/** Längster Lauf der letzten 30 Tage in km (null, wenn keine Distanz bekannt). */
-function longest30(runs, date) {
-  const d = runs.filter((r) => r.distance_m && diffDays(date, r.date) > 0 && diffDays(date, r.date) <= 30).map((r) => r.distance_m / 1000);
-  return d.length ? Math.max(...d) : null;
+const LONG_KM = [9, 10, 11, 12, 13, 14];
+/** Läufe bis `date`, ergänzt um die geplanten Läufe ab heute (nur für km-Grenzen an Tagen, die noch kommen). */
+function withPlanned(date, data, runs) {
+  const today = data.today;
+  if (!today || date <= today || data.simulated) return runs;
+  const sim = (data.simCache ||= { upto: today, runs: [] });
+  for (; sim.upto < date; sim.upto = addDays(sim.upto, 1)) {
+    const d = sim.upto;
+    const man = (data.manual || []).filter((m) => m.date === d);
+    const last = (f) => man.filter((m) => m.field === f).pop()?.value;
+    if (runs.some((r) => r.date === d) || last('pause') === '1') continue;
+    const add = last('addRun');
+    let w = last('workout') || (last('moved') ? add : plannedRun(d, data.shifts) || add);
+    if (!w || !PLAN.workouts[w]) continue;
+    let km = null;
+    if (kindOf(w) === 'long' && !last('workout')) { const o = adjust(d, { ...data, runs: [...runs, ...sim.runs], simulated: true }).overrides; w = o.workout || w; km = o.limitKm; }
+    sim.runs.push({ date: d, workout: w, distance_m: (PLAN.workouts[w]?.km || km || 7) * 1000, planned: true });
+  }
+  return [...runs, ...sim.runs.filter((r) => r.date < date)];
 }
 
-const LONG_KM = [9, 10, 11, 12, 13, 14];
 const longName = (km) => `Lang ${km} km`;
 const floorLong = (km) => LONG_KM.filter((k) => k <= km).pop() || 9;
 
@@ -183,6 +209,20 @@ export function adjust(date, data = {}) {
     hard = `beim Lauf am ${fmtDate(freshRun.date)} Schmerz ${freshRun.pain} war`;
   }
 
+  // Schmerz ≥ 5, Hinken oder Knochenpunkt als Nachricht (heute oder gestern) zählt wie ein roter Check
+  const badNote = [...notes].reverse().find((n) => diffDays(date, n.date) <= 1 && painNote(n.text));
+  const checkAfterNote = badNote && checks.some((c) => c.date > badNote.date && c.date <= date && checkColor(c) !== 'rot');
+  if (!hard && badNote && !checkAfterNote && !okAfter(badNote.date, badNote.created_at)) {
+    const k = painNote(badNote.text);
+    hard = k === 'bone' ? 'du geschrieben hast, dass ein Punkt am Knochen wehtut' : k === 'limp' ? 'du geschrieben hast, dass du hinkst' : 'du Schmerz 5 oder mehr gemeldet hast';
+    if (k === 'bone') ov.bone = true;
+  }
+  // Knochenpunkt: nicht laufen, bis ein Check ohne Knochenschmerz oder „kann laufen“ da ist (höchstens 7 Tage)
+  if (!hard && lastBone && diffDays(date, lastBone.date) < 7 && !checks.some((c) => c.date > lastBone.date && c.date <= date && !c.bone)
+    && !(data.athleteNotes || []).some((n) => n.date <= date && isOkNote(n.text) && (n.date > lastBone.date || (n.date === lastBone.date && (!lastBone.created_at || !n.created_at || n.created_at > lastBone.created_at))))) {
+    hard = `am ${fmtDate(lastBone.date)} ein Punkt am Knochen wehtat. Mach den Morgen-Check: Tut Drücken nicht mehr weh, geht es locker weiter`;
+  }
+
   // Nach einem Knochenpunkt: 7 Tage (und bis 5 Checks ohne Knochenschmerz) nur leicht – nicht absagen
   const okAfterBone = lastBone ? checks.filter((c) => c.date > lastBone.date && c.date <= date && !c.bone).length : 0;
   const boneRecent = lastBone && (diffDays(date, lastBone.date) < 7 || okAfterBone < 5) && diffDays(date, lastBone.date) <= 21;
@@ -234,14 +274,18 @@ export function adjust(date, data = {}) {
   }
   // krank
   const sick = [...past(checks, 3)].reverse().find((c) => c.sick);
-  if ((sick && diffDays(date, sick.date) <= 1 && !okAfter(sick.date, sick.created_at)) || sickToday) { ampel = 'rot'; why = 'du krank bist – erst wenn du 1 Tag ohne Beschwerden bist, wieder locker laufen'; }
+  const pauseRow = manToday.filter((m) => m.field === 'pause').pop();
+  // „Bin wieder fit“ nach dem Eintrag hebt die Krank-Pause an diesem Tag auf
+  const sickPause = pauseRow?.value === '1' && /krank/i.test(pauseRow.reason || '') && !okAfter(date, pauseRow.created_at || '9');
+  const sickNow = (sick && diffDays(date, sick.date) <= 1 && !okAfter(sick.date, sick.created_at)) || sickToday || sickPause;
+  if (sickNow) { ov.sick = true; ampel = 'rot'; why = 'du krank bist – erst wenn du 1 Tag ohne Beschwerden bist, wieder locker laufen'; }
   if (wantsPauseToday) { ampel = 'rot'; why = 'du heute Pause willst. Das ist okay'; }
 
   if (ampel === 'rot') {
     ov.pause = true;
     ov.noJumps = true;
     ov.level1 = true;
-    ov.runNote = 'Heute nicht laufen. Oberkörper und Bauch darfst du trainieren.';
+    ov.runNote = ov.sick ? 'Du bist krank. Heute kein Training: ausruhen, trinken, schlafen.' : 'Heute nicht laufen. Oberkörper und Bauch darfst du trainieren.';
     ov.reasons.push(`Heute angepasst, weil ${why}.`);
   } else if (ampel === 'gelb') {
     ov.noJumps = true;
@@ -266,51 +310,61 @@ export function adjust(date, data = {}) {
   }
   delete ov.lowSleep;
 
-  // Nach Rot: erster langer Lauf 2/3 (Knochen: die Hälfte)
-  if (ampel !== 'rot' && planned && plannedKind === 'long' && redDate && diffDays(date, redDate) <= 21) {
-    const longsAfter = runs.filter((r) => r.date > redDate && r.date < date && kindOf(r.workout) === 'long');
-    if (!longsAfter.length) {
-      const km = PLAN.workouts[planned].km;
-      const boneCase = lastBone && lastBone.date >= redDate;
-      const target = floorLong(boneCase ? km / 2 : (km * 2) / 3);
-      ov.workout = longName(target);
-      ov.reasons.push(`Erster langer Lauf nach der Pause: nur ${boneCase ? 'die Hälfte' : '2/3'} so lang. Starte auf der Uhr „${longName(target)}“.`);
-    }
+  // ---------- 2a. Rückkehr nach Krankheit oder langer Lauf-Pause ----------
+  const known = withPlanned(date, data, runs).filter((r) => r.date < date);
+  const lastRun = known.reduce((m, r) => (r.date > m ? r.date : m), '');
+  const lastSick = [
+    ...checks.filter((c) => c.sick).map((c) => c.date),
+    ...(data.athleteNotes || []).filter((n) => isSickNote(n.text)).map((n) => n.date),
+    ...(data.manual || []).filter((m) => m.field === 'pause' && m.value === '1' && /krank/i.test(m.reason || '')).map((m) => m.date),
+  ].filter((d) => d < date && diffDays(date, d) <= 14).sort().pop();
+  const gap = lastRun ? diffDays(date, lastRun) : 0;
+  const afterSick = !!lastSick && lastRun <= lastSick;
+  if (ampel !== 'rot' && planned && plannedKind !== 'easy' && !ov.workout && (afterSick || gap >= 10)) {
+    ov.workout = 'Locker (frei)';
+    ov.runNote = `Erster Lauf nach ${afterSick ? 'der Krankheit' : 'der langen Pause'}: ganz locker, höchstens 5 km. Geht es dir dabei nicht gut, geh nach Hause.`;
+    ov.kmLimited = `Heute nur locker, weil es der erste Lauf nach ${afterSick ? 'deiner Krankheit' : `${gap} Tagen Pause`} ist.`;
+    ov.reasons.push(ov.kmLimited);
   }
 
-  // ---------- 2. Langer Lauf: Montag-Hocke + 10-%-Regel ----------
+  // ---------- 2b. Langer Lauf: die strengste Grenze gilt ----------
   if (planned && plannedKind === 'long' && !ov.workout && ampel !== 'rot') {
-    let km = PLAN.workouts[planned].km;
-    const mon = mondayOf(date);
-    const monCheck = checks.find((c) => c.date === mon);
+    const planKm = PLAN.workouts[planned].km;
+    let km = planKm; let reason = null;
+    const limit = (max, text) => { if (max < km) { km = max; reason = text; } };
+    const monCheck = checks.find((c) => c.date === mondayOf(date));
     const prevSun = addDays(date, -7);
     const prevPlanned = planWeek(prevSun) >= 1 ? plannedRun(prevSun, data.shifts) : null;
     const prevLongRun = runs.find((r) => r.date === prevSun && kindOf(r.workout) === 'long');
-    const prevKm = prevLongRun && PLAN.workouts[prevLongRun.workout] ? PLAN.workouts[prevLongRun.workout].km : prevPlanned && kindOf(prevPlanned) === 'long' ? PLAN.workouts[prevPlanned].km : null;
-    if (monCheck && monCheck.squat != null && monCheck.squat > 2 && prevKm && km > prevKm) {
-      km = prevKm;
-      ov.reasons.push(`Langer Lauf bleibt bei ${km} km, weil die Hocke am Montag nicht grün war.`);
+    const prevKm = prevLongRun ? PLAN.workouts[prevLongRun.workout].km : prevPlanned && kindOf(prevPlanned) === 'long' ? PLAN.workouts[prevPlanned].km : null;
+    if (monCheck && monCheck.squat > 2 && prevKm) limit(prevKm, `Langer Lauf bleibt bei ${prevKm} km, weil die Hocke am Montag nicht grün war.`);
+    const longest = (days) => { const a = known.filter((r) => r.distance_m && diffDays(date, r.date) <= days).map((r) => r.distance_m / 1000); return a.length ? Math.max(...a) : null; };
+    const deKm = (x) => x.toFixed(1).replace('.', ',');
+    const l30 = longest(30); const l20 = longest(20);
+    if (l30) limit(l30 * 1.1, `Dein längster Lauf in 30 Tagen war ${deKm(l30)} km. Du darfst nur 10 % länger laufen.`);
+    if (l20) limit(l20 * 1.2, `Dein längster Lauf in den letzten 3 Wochen war ${deKm(l20)} km. Darum steigerst du in kleinen Schritten.`);
+    else if (l30) limit(l30 * 0.7, 'Du bist länger nicht gelaufen. Darum startest du kürzer.');
+    if (redDate && diffDays(date, redDate) <= 21 && !known.some((r) => r.date > redDate && kindOf(r.workout) === 'long')) {
+      const boneCase = lastBone && lastBone.date >= redDate;
+      limit(boneCase ? planKm / 2 : (planKm * 2) / 3, `Erster langer Lauf nach der Pause: nur ${boneCase ? 'die Hälfte' : '2/3'} so lang.`);
+    } else if (ampel === 'gelb') limit((planKm * 2) / 3, 'Heute ein Drittel kürzer als geplant.');
+    if (km < planKm) {
+      if (km >= LONG_KM[0] - 0.5) { km = floorLong(Math.max(km, LONG_KM[0])); ov.workout = longName(km); } else { km = Math.max(3, Math.round(km)); // runden, sonst kommt man nie zurück auf 9 km
+        ov.workout = 'Locker (frei)'; ov.runNote = `Lauf heute locker ${km} km, nicht mehr.${ampel === 'gelb' ? ' Lauf flach. Halte den Puls unter 158.' : ''}`; }
+      ov.limitKm = km;
+      ov.kmLimited = `${reason} Darum heute ${km} km.`;
+      ov.reasons.push(ov.kmLimited);
     }
-    const l30 = longest30(runs, date);
-    let shortRun = null;
-    if (l30 && km > l30 * 1.1) {
-      const maxKm = l30 * 1.1;
-      if (maxKm >= 9) {
-        const allowed = floorLong(maxKm);
-        if (allowed < km) { km = allowed; ov.reasons.push(`Dein längster Lauf in 30 Tagen war ${l30.toFixed(1)} km. Du darfst nur 10 % länger laufen. Darum heute höchstens „${longName(km)}“.`); }
-      } else {
-        shortRun = Math.floor(maxKm);
-        ov.workout = 'Locker (frei)';
-        ov.runNote = `Lauf heute locker ${shortRun} km, nicht mehr. Starte auf der Uhr „Locker (frei)“.`;
-        ov.reasons.push(`10-%-Regel: dein längster Lauf in 30 Tagen war ${l30.toFixed(1)} km. Mehr als ${shortRun} km wären zu viel auf einmal.`);
-      }
-    }
-    if (!shortRun && longName(km) !== planned) ov.workout = longName(km);
   }
 
   // ---------- 3. Puls zu hoch bei locker/lang ----------
   const easyRuns = runs.filter((r) => r.date < date && ['easy', 'long'].includes(kindOf(r.workout)) && r.hr_avg);
-  const lastTwo = easyRuns.slice(-2);
+  const lastEasy = runs.filter((r) => r.date < date && ['easy', 'long'].includes(kindOf(r.workout)) && (r.distance_m || 0) > 3000).pop();
+  // Ohne Puls gibt es nur das Tempo als Hinweis. Ein alter Puls-Wert gilt dann nicht mehr als „letzter Lauf“.
+  const noPulse = !!lastEasy && !lastEasy.hr_avg;
+  const lastPace = noPulse && lastEasy.duration_s ? lastEasy.duration_s / (lastEasy.distance_m / 1000) : null;
+  if (lastPace && lastPace < 345 && diffDays(date, lastEasy.date) <= 7) messages.push({ type: 'info', text: `Dein letzter lockerer Lauf war schnell (${fmtPace(lastPace)} min pro km), der Puls fehlt. Locker heißt: Du kannst ganze Sätze reden.` });
+  const lastTwo = noPulse ? [] : easyRuns.slice(-2);
   if (lastTwo.length && lastTwo[lastTwo.length - 1].hr_avg > 164 && diffDays(date, lastTwo[lastTwo.length - 1].date) <= 7) {
     if (lastTwo.length === 2 && lastTwo.every((r) => r.hr_avg > 164)) {
       messages.push({ type: 'warn', text: `Zweimal hintereinander zu schnell (Puls im Schnitt ${lastTwo.map((r) => r.hr_avg).join(' und ')}). Locker heißt: Du kannst noch reden. Geh bergauf und starte langsamer. Nur so wird deine Ausdauer besser.` });
@@ -344,7 +398,7 @@ export function adjust(date, data = {}) {
       messages.push(cur < prev
         ? { type: 'good', text: `Deine Ausdauer wird besser (${fmtPace(prev)} → ${fmtPace(cur)} bei gleichem Puls).` }
         : { type: 'info', text: `Puls-Pace-Check: ${fmtPace(prev)} → ${fmtPace(cur)}. Gleich oder langsamer ist okay – Müdigkeit, Wind oder Kälte machen viel aus.` });
-    } else if (cur) messages.push({ type: 'info', text: `Puls-Pace-Check gespeichert: ${fmtPace(cur)} min/km bei Puls 158–162. In Woche 8 vergleichen wir.` });
+    } else if (cur) messages.push({ type: 'info', text: `Puls-Pace-Check gespeichert: ${fmtPace(cur)} min/km bei Puls 158–162. ${planWeek(date) < 8 ? 'In Woche 8 vergleichen wir.' : 'Das ist dein Startwert.'}` });
   }
   const thr = tests.filter((r) => PLAN.workouts[r.workout].test === 'threshold').pop();
   if (thr && diffDays(date, thr.date) <= 7) {
@@ -389,7 +443,7 @@ export function adjust(date, data = {}) {
     ov.extras = extras.slice(0, 4);
     {
       ov.extraReasons = ov.extraReasons || [];
-      ov.extraReasons.push(focus.map((f) => `${['wade', 'ferse', 'huefte', 'schulter', 'grosszehe'].includes(f.area) ? (f.side ? `Deine ${f.side === 'rechte' ? 'rechte' : 'linke'} ` : 'Deine ') : f.side ? `Dein${f.side === 'rechte' ? ' rechtes' : ' linkes'} ` : 'Dein '}${AREAS[f.area].label} hat am ${fmtDate(f.last)} gezwickt${f.count > 1 ? ` (${f.count}× in 3 Wochen)` : ''}`).join('. ')
+      ov.extraReasons.push(focus.map((f) => `${spotNom(f.area, f.side).replace(/^d/, 'D')} hat am ${fmtDate(f.last)} gezwickt${f.count > 1 ? ` (${f.count}× in 3 Wochen)` : ''}`).join('. ')
         + '. Darum gibt es heute 1 Satz mehr bei der passenden Übung und höchstens 2 Extra-Übungen – alles ist unten schon eingeplant.');
     }
   }
@@ -443,11 +497,15 @@ export function adjust(date, data = {}) {
   if (Object.keys(exShift).length) ov.exShift = exShift;
 
   // ---------- Manuelle Overrides (Verschieben, Claude) ----------
-  for (const m of (data.manual || []).filter((x) => x.date === date)) {
-    if (m.field === 'workout') ov.workout = m.value;
+  // Je Feld gilt nur der neueste Eintrag
+  for (const m of manToday.filter((x, i) => !manToday.slice(i + 1).some((y) => y.field === x.field))) {
+    if (m.field === 'workout') {
+      ov.workout = m.value;
+      if (ov.kmLimited) { ov.reasons = ov.reasons.filter((r) => r !== ov.kmLimited); if (kindOf(m.value) !== 'easy') delete ov.runNote; }
+    }
     // „0“ hebt eine Absage nur auf, wenn kein echter Grund da ist (krank, Schmerz ≥ 5, Hinken, Knochen, Pause gewünscht)
     if (m.field === 'pause') {
-      if (m.value === '1') ov.pause = true;
+      if (m.value === '1') { if (sickPause || !/krank/i.test(m.reason || '')) ov.pause = true; else continue; }
       else if (!(hard || sickToday || wantsPauseToday || ampel === 'rot')) ov.pause = false;
     }
     if (m.field === 'moved') ov.moved = true;
@@ -456,9 +514,10 @@ export function adjust(date, data = {}) {
     if (m.field === 'runNote') ov.runNote = m.value;
     if (m.field === 'swapTo') ov.swapTo = m.value;
     if (m.field === 'skip') ov.skip = true;
-    if (m.reason) ov.reasons.push(m.reason);
+    if (m.reason && !ov.reasons.includes(m.reason)) ov.reasons.push(m.reason);
   }
 
+  delete ov.kmLimited;
   // Verschobener Lauf + Anpassung (z. B. gelb: Tempo → Locker) → angepassten Lauf einsetzen
   if (ov.addRun && addedRun && planned === addedRun && ov.workout && PLAN.workouts[ov.workout]) ov.addRun = ov.workout;
   return { ampel, overrides: ov, messages };
