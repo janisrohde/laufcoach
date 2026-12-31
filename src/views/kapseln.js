@@ -68,6 +68,7 @@ function openProduct(id) {
     el.querySelector('#pf').onsubmit = async (e) => {
       e.preventDefault();
       const f = e.target.elements; const b = { product: id, on: f.on.checked, stock: f.stock.value.trim() };
+      if (!/^\d*$/.test(b.stock)) return toast('Bitte eine ganze Zahl eintragen, zum Beispiel 60.');
       if (f.ok) b.ok = f.ok.checked;
       if (f.label) b.label = f.label.value;
       if (f.unitMg) b.unitMg = f.unitMg.value.trim();

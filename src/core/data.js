@@ -3,17 +3,57 @@ import { api, AuthError } from '../api.js';
 import { PLAN, getDay, addDays, mondayOf } from '../../shared/plan.js';
 import { state, today } from './state.js';
 
-/** Tag laden (/day). Offline: Plan aus shared/plan.js. AuthError geht weiter an den Aufrufer. */
+// ---------- Haken speichern: der Reihe nach, damit nichts sich überholt ----------
+let queue = Promise.resolve();
+const newest = {}; // je Punkt: Nummer der letzten Eingabe
+/**
+ * Haken setzen (sofort sichtbar) und in der richtigen Reihenfolge speichern.
+ * Antwort: true = gespeichert (oder von einer neueren Eingabe abgelöst), false = nicht gespeichert und zurückgesetzt.
+ */
+export function saveDone(data, date, id, value) {
+  data.saved ||= { ...data.done };
+  data.done[id] = value;
+  const key = `${date}|${id}`;
+  const my = newest[key] = (newest[key] || 0) + 1;
+  const job = queue.then(async () => {
+    if (newest[key] !== my) return true;
+    try { await api('/done', { method: 'POST', body: { date, item_id: id, value } }); data.saved[id] = value; return true; } catch (e) {
+      if (e instanceof AuthError) throw e;
+      if (newest[key] !== my) return true;
+      data.done[id] = data.saved[id]; // nicht so tun, als wäre es gespeichert
+      return false;
+    }
+  });
+  queue = job.catch(() => {});
+  return job;
+}
+
+// ---------- Letzter bekannter Stand je Tag (für „kein Netz“): mit Anpassungen, Krank-Pause und Haken ----------
+const DAY_CACHE = 'laufcoach_days';
+const readDays = () => { try { return JSON.parse(localStorage.getItem(DAY_CACHE) || '{}'); } catch { return {}; } };
+function keepDay(date, mini, data) {
+  try {
+    const { chat, notes, myNotes, ...small } = data; // Chat bleibt auf dem Server
+    const all = readDays(); all[`${date}|${mini ? 1 : 0}`] = small;
+    const keep = Object.keys(all).sort().slice(-8);
+    localStorage.setItem(DAY_CACHE, JSON.stringify(Object.fromEntries(keep.map((k) => [k, all[k]]))));
+  } catch { /* Speicher voll: egal */ }
+}
+
+/** Tag laden (/day). Offline: letzter bekannter Stand, sonst Plan aus shared/plan.js. AuthError geht weiter an den Aufrufer. */
 export async function loadDay(date = state.date, mini = state.mini) {
+  await Promise.race([queue, new Promise((ok) => { setTimeout(ok, 2500); })]); // erst offene Haken fertig speichern
   try {
     const data = await api(`/day?date=${date}${mini ? '&mini=1' : ''}`);
     data.mini = mini;
-    state.data = data;
+    if (date === state.date) state.data = data;
+    keepDay(date, mini, data);
     return data;
   } catch (e) {
     if (e instanceof AuthError) throw e;
-    const data = { day: getDay(date, { mini }), done: {}, runs: [], notes: [], messages: [], feedback: {}, ampel: null, offline: true, settings: {}, mini };
-    state.data = data;
+    const old = readDays()[`${date}|${mini ? 1 : 0}`];
+    const data = old?.day ? { notes: [], ...old, offline: true, known: true } : { day: getDay(date, { mini }), done: {}, runs: [], notes: [], messages: [], feedback: {}, ampel: null, offline: true, settings: {}, mini };
+    if (date === state.date) state.data = data;
     return data;
   }
 }

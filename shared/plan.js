@@ -120,15 +120,26 @@ function pickNewDose(ex, week, shift, level1) {
   return real[Math.max(0, Math.min(real.length - 1, i + Math.sign(shift)))];
 }
 
+/** Gelb/Rot: leichtere Stufe, aber nie mehr Sätze als an einem normalen Tag. */
+function capSets(dose, normal) {
+  const n = normal?.sets;
+  if (!n || !dose.sets || dose.sets <= n) return dose;
+  const text = dose.text.replace(/^\d+(?=\s?×)/, n).replace(/^\d+ Runden/, n === 1 ? '1 Runde' : `${n} Runden`);
+  return text === dose.text ? dose : { ...dose, sets: n, text };
+}
+
 function buildExercise(ex, week, ctx, prefix) {
   if (ex.fromWeek && week < ex.fromWeek) return null;
   if (ex.untilWeek && week > ex.untilWeek) return null;
   if (ex.jumps && (week < 5 || weekInfo(week).easy || ctx.noJumps)) return null;
-  const shift = (ctx.exShift && ctx.exShift[ex.id]) || 0;
+  // Höchstens eine Stufe; an Gelb-/Rot-Tagen nie schwerer
+  let shift = Math.max(-1, Math.min(1, Math.trunc(Number(ctx.exShift?.[ex.id]) || 0)));
+  if (ctx.level1 && shift > 0) shift = 0;
   const wk0 = Math.min(week, 12); // alte Übungen bleiben nach Woche 12 auf der höchsten Stufe
   const wkEx = shift ? Math.max(0, Math.min(12, wk0 + shift * 4)) : wk0;
-  const dose = ex.replaces ? pickNewDose(ex, week, shift, ctx.level1) : pickDose(ex, wkEx, { fpFree: ctx.fpFree, level1: ctx.level1 && shift <= 0 });
+  let dose = ex.replaces ? pickNewDose(ex, week, shift, ctx.level1) : pickDose(ex, wkEx, { fpFree: ctx.fpFree, level1: ctx.level1 && shift <= 0 });
   if (!dose) return null;
+  if (ctx.level1) dose = capSets(dose, ex.replaces ? pickNewDose(ex, week, 0, false) : pickDose(ex, wk0, { fpFree: ctx.fpFree }));
   const v = dose.variant || {};
   const item = {
     id: `${prefix}:${ex.id}`,
@@ -229,10 +240,12 @@ export function strengthSession(key, week, ctx = {}) {
   if (!ctx.mini && !ctx.probe) {
     // 1) Erst die Hauptübung des Bereichs um 1 Satz verlängern (höchstens 2× pro Einheit, 1× pro Übung)
     const main = (rules.mainExercise || {})[key] || {};
+    // Gelb/Rot: kein Satz extra, schon gar nicht für die Stelle, die gerade wehtut
+    const maxExtra = ctx.level1 ? 0 : rules.maxExtraSets ?? 2;
     let extraSets = 0;
-    const setAreas = new Set();
+    const setAreas = new Set(ctx.level1 ? ['wade', 'ferse'] : []);
     for (const ext of ordered) {
-      if (extraSets >= (rules.maxExtraSets ?? 2)) break;
+      if (extraSets >= maxExtra) break;
       const id = main[ext.area];
       const i = items.findIndex((it) => it.exId === id && !it.extraSet);
       if (i < 0) continue;
@@ -267,7 +280,7 @@ export function strengthSession(key, week, ctx = {}) {
         sets: x.dose.sets, hold: x.dose.hold || null, reps: x.dose.reps || null, weight: x.dose.weight, perSide: !!x.dose.perSide, fp: false,
       };
       // Betroffene Seite zuerst; 1 Satz mehr nur, solange die Grenze (2 pro Einheit) nicht erreicht ist
-      if (item.side && item.perSide && extraSets < (rules.maxExtraSets ?? 2)) item.extraSide = item.side;
+      if (item.side && item.perSide && extraSets < maxExtra) item.extraSide = item.side;
       if (sessionMinutes([...items, item]) > (rules.extrasUntilMin ?? 50)) continue;
       if (item.extraSide) extraSets++;
       // Direkt hinter die Grundübung mit dem gleichen Gerät/Bereich, sonst ans Ende

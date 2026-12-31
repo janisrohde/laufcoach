@@ -42,6 +42,6 @@ if (all) {
 }
 
 console.log('\n==============================================');
-console.log(`  DEIN ZUGANGSCODE:  ${code}`);
+console.log(`  DEIN ZUGANGSCODE:  ${code.slice(0, 5)}-${code.slice(5)}`);
 console.log('==============================================');
 console.log('Jetzt in deiner Passwort-App speichern. Er wird nirgends sonst gespeichert.\n');

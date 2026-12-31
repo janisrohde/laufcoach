@@ -32,6 +32,10 @@ VIDEOS = {
                        "Hoch auf die Zehen, Knie bleiben krumm. 1 Sek. halten, in 3 Sek. runter.",
                        "Die Beine dürfen sich beim Hochgehen nicht strecken.",
                        "Knie die ganze Zeit gebeugt. Du spürst es tief unten in der Wade."]),
+  'b2e': ('B2:einbeinig', 'B2-einbeinig', ["Po an die Wand, auf einem Bein, Knie leicht gebeugt wie beim Skifahren. Der andere Fuß hängt frei.",
+                       "Hoch auf die Zehen, Knie bleibt krumm. 1 Sek. halten, in 3 Sek. runter.",
+                       "Das Bein darf sich beim Hochgehen nicht strecken.",
+                       "Knie die ganze Zeit gebeugt. Alle Wdh., dann Bein wechseln."]),
   'a1': ('A1', 'A1', ["Gerade hinstellen, Füße hüftbreit, Knie fast gerade.",
                        "Klein und schnell hüpfen, ca. 3 cm, nur aus den Füßen. Leise auf dem Vorfuß landen.",
                        "Nicht hoch springen und nicht tief in die Knie gehen.",
@@ -76,7 +80,6 @@ json.dump(idx, open(idx_path, 'w', encoding='utf-8'), ensure_ascii=False, indent
 
 # Gleiche Bewegung in späteren Wochen -> gleiches Video (Text in der App nennt die Zusätze wie Hantel oder 3 s halten)
 ALIAS = {
-    'A4:Brücke langsam': 'A4',
     'A4:Brücke auf einem Bein (3 s halten)': 'A4:Brücke auf einem Bein',
     'A3:Ausfallschritt mit Hanteln': 'A3:Ausfallschritt',
     'A2:Wadenheben auf einem Bein mit Hantel': 'A2:Wadenheben auf einem Bein',

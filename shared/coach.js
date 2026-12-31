@@ -44,6 +44,14 @@ export function painNote(text = '') {
   if (hurts && /(?<![\d,.])([5-9]|10)\s*(von|\/|aus)\s*10\b/i.test(t)) return 'pain';
   return null;
 }
+const NO_PAIN = /(nicht|nichts|kein\S*)\s+(mehr\s+)?(weh|schmerz|zwick)|(schmerz|zwick)\S*\s+(\S+\s+)?nicht\b|(?<!nicht )wieder (gut|weg|okay)/i;
+/** Text ohne die Teile, in denen steht, dass etwas NICHT (mehr) wehtut. */
+export const painText = (text = '') => String(text).split(/[.!?;,\n]|\baber\b/i).filter((c) => !NO_PAIN.test(c)).join(' , ');
+/** Starker Schmerz ohne Zahl: „schmerzt stark“, „tut richtig weh“. Dann wenigstens leichter trainieren, bis der Coach antwortet. */
+export function strongPain(text = '') {
+  const s = '(stark|richtig|sehr|heftig|extrem|krass|mega|voll|schlimm)\\S*';
+  return new RegExp(`${s}\\s+(\\S+\\s+)?(weh|schmerz)|schmerz\\S*\\s+(\\S+\\s+){0,2}${s}|\\bweh\\S*\\s+${s}`, 'i').test(painText(text)) && !/nicht\s+(so\s+)?(stark|sehr|richtig|schlimm|heftig)/i.test(text);
+}
 /** „Ich kann laufen“, „alles normal“, „bin wieder fit“, „keine Pause“ … */
 export function isOkNote(text = '') {
   const t = String(text);
@@ -57,6 +65,10 @@ export function wantsPause(text = '') {
   if (/kein(e)?\s+pause/i.test(t)) return false;
   if (!/\bheute\b/i.test(t) && /\b(über)?morgen\b|\b(mon|diens|donners|frei|sams|sonn)tags?\b|\bmittwochs?\b|nächste\s+woche/i.test(t)) return false;
   return /(will|möchte|brauch\S*|mach\S*|lieber|nehm\S*)\s+(\S+\s+){0,3}(pause|ruhetag)\b|(will|möchte|kann)\s+(heute\s+)?nicht\s+laufen|\bkein\s+training\b/i.test(t);
+}
+/** „Bin wieder fit“ nach einem Krank-Eintrag hebt ihn auf, auch für die Tage danach (nicht für Tage davor). */
+export function fitAfter(notes, row) {
+  return (notes || []).some((n) => isOkNote(n.text) && n.date <= row.date && !!n.created_at && !!row.created_at && n.created_at > row.created_at);
 }
 /** Krank laut Nachricht. */
 export function isSickNote(text = '') {
@@ -253,6 +265,8 @@ export function adjust(date, data = {}) {
     ov.bone = true;
     messages.push({ type: 'warn', text: `Punkt am Knochen: Drück ${effType === 'run' ? 'vor dem Lauf ' : ''}mit dem Finger auf die Stelle. Tut ein Punkt richtig weh, ${effType === 'run' ? 'lauf heute nicht' : 'lass Laufen und Sprünge weg'} und sag es deinen Eltern – das sollte sich ein Arzt anschauen.` });
   }
+  const strong = [...notes].reverse().find((n) => diffDays(date, n.date) <= 1 && strongPain(n.text) && !okAfter(n.date, n.created_at));
+  if (ampel === 'gruen' && strong) { ampel = 'gelb'; why = 'du starken Schmerz gemeldet hast. Tut es beim Training mehr als 3 von 10 weh, hör auf'; }
   if (ampel === 'gruen') {
     const c = freshCheck;
     const col = checkColor(c);
@@ -285,7 +299,7 @@ export function adjust(date, data = {}) {
   const sick = [...past(checks, 3)].reverse().find((c) => c.sick);
   const pauseRow = manToday.filter((m) => m.field === 'pause').pop();
   // „Bin wieder fit“ nach dem Eintrag hebt die Krank-Pause an diesem Tag auf
-  const sickPause = pauseRow?.value === '1' && /krank/i.test(pauseRow.reason || '') && !okAfter(date, pauseRow.created_at || '9');
+  const sickPause = pauseRow?.value === '1' && /krank/i.test(pauseRow.reason || '') && !okAfter(date, pauseRow.created_at || '9') && !fitAfter((data.athleteNotes || []), pauseRow);
   const sickNow = (sick && diffDays(date, sick.date) <= 1 && !okAfter(sick.date, sick.created_at)) || sickToday || sickPause;
   if (sickNow) { ov.sick = true; ampel = 'rot'; why = 'du krank bist – erst wenn du 1 Tag ohne Beschwerden bist, wieder locker laufen'; }
   if (wantsPauseToday) { ampel = 'rot'; why = 'du heute Pause willst. Das ist okay'; }
@@ -300,7 +314,7 @@ export function adjust(date, data = {}) {
     ov.noJumps = true;
     ov.level1 = true;
     if (planned) {
-      if (plannedKind === 'tempo') ov.workout = 'Locker (frei)';
+      if (plannedKind === 'tempo' || /Check/.test(planned)) ov.workout = 'Locker (frei)';
       ov.runNote = plannedKind === 'long' && redDate && diffDays(date, redDate) <= 21
         ? 'Lauf flach und locker. Halte den Puls unter 158.'
         : 'Lauf heute ein Drittel kürzer als sonst. Lauf flach. Halte den Puls unter 158.';
@@ -313,6 +327,10 @@ export function adjust(date, data = {}) {
       : todayType === 'strength' ? `Heute leichter und ohne Sprünge, weil ${whyToday}.`
         : `Achtung, weil ${whyToday}.`);
   }
+
+  // Hinweis vom Coach darf den Sicherheits-Hinweis nie ersetzen: Rot bleibt, bei Gelb kommt er dazu
+  const safeNote = ampel === 'gelb' && planned ? ov.runNote : null;
+  const setNote = (t) => { if (ampel !== 'rot') ov.runNote = safeNote ? `${t} Wichtig bleibt: ${safeNote}` : t; };
 
   if (ampel === 'gruen' && ov.lowSleep && planned && plannedKind === 'tempo') {
     ov.workout = 'Locker (frei)';
@@ -388,7 +406,7 @@ export function adjust(date, data = {}) {
   // ---------- 4./5. Tempo-Läufe ----------
   const tempoRuns = runs.filter((r) => r.date < date && kindOf(r.workout) === 'tempo');
   const lastTempo = tempoRuns[tempoRuns.length - 1];
-  if (planned && plannedKind === 'tempo' && !ov.workout && lastTempo && diffDays(date, lastTempo.date) <= 21 && ((lastTempo.rpe ?? 0) >= 9 || ((lastTempo.pain ?? 0) >= 3 && lastTempo.pain_gone !== 'schnell'))) {
+  if (ampel !== 'rot' && planned && plannedKind === 'tempo' && !ov.workout && lastTempo && diffDays(date, lastTempo.date) <= 21 && ((lastTempo.rpe ?? 0) >= 9 || ((lastTempo.pain ?? 0) >= 3 && lastTempo.pain_gone !== 'schnell'))) {
     const reps = PLAN.workouts[planned].reps;
     if (reps > 1) {
       ov.watch = { ...ov.watch, dropRep: 1 };
@@ -493,7 +511,7 @@ export function adjust(date, data = {}) {
     if (c.date !== date) continue;
     if (c.kind === 'run') {
       if (d.workout && PLAN.workouts[d.workout] && !tooHard(d.workout)) ov.workout = d.workout;
-      if (d.runNote) ov.runNote = d.runNote;
+      if (d.runNote) setNote(d.runNote);
       // Coach darf nur bei echtem Grund absagen, sonst wird es ein leichter Lauf
       if (d.pause && (hard || ov.pause)) ov.pause = true;
       else if (d.pause && planned && !okAfter(date)) {
@@ -540,7 +558,7 @@ export function adjust(date, data = {}) {
     if (m.field === 'moved') ov.moved = true;
     if (m.field === 'addSession') { try { ov.addSession = JSON.parse(m.value); } catch { /* alt */ } }
     if (m.field === 'addRun' && PLAN.workouts[m.value]) ov.addRun = m.value;
-    if (m.field === 'runNote') ov.runNote = m.value;
+    if (m.field === 'runNote') setNote(m.value);
     if (m.field === 'swapTo') ov.swapTo = m.value;
     if (m.field === 'skip') ov.skip = true;
     if (m.reason && !ov.reasons.includes(m.reason)) ov.reasons.push(m.reason);
@@ -583,8 +601,8 @@ function painIn(date, g, data) {
   if ((data.checks || []).some((c) => near(c.date) && ((g.areas.includes('knie') && (c.squat ?? 0) > g.maxPain) || (g.areas.includes('schienbein') && ((c.shin ?? 0) > g.maxPain || c.bone))))) return true;
   if ((data.spotChecks || []).some((c) => near(c.date) && c.answer === 'schlimmer' && g.areas.includes(c.area))) return true;
   return (data.athleteNotes || []).some((n) => {
-    const t = String(n.text || '');
-    if (!near(n.date) || !hit([...parseNote(t).areas, ...thigh(t)]) || !/zwick|schmerz|weh|zieh|stech|stich/i.test(t) || /(nicht|nichts|kein\S*)\s+(mehr\s+)?(weh|schmerz|zwick)|wieder (gut|weg|okay)/i.test(t)) return false;
+    const t = painText(n.text);
+    if (!near(n.date) || !hit([...parseNote(t).areas, ...thigh(t)]) || !/zwick|schmerz|weh|zieh|stech|stich/i.test(t)) return false;
     const m = /(?<![\d,.])(\d|10)\s*(von|\/|aus)\s*10\b/i.exec(t);
     return !m || Number(m[1]) > g.maxPain;
   });
@@ -603,16 +621,18 @@ export function weakSpots(date, runs = [], checks = [], notes = [], spotChecks =
   };
   for (const r of runs) {
     if (r.date > date || diffDays(date, r.date) > 21) continue;
-    const fromNote = parseNote(r.note || '');
+    const rText = painText(r.note);
+    const fromNote = parseNote(rText);
     const side = sideWord(r.pain_side) || fromNote.side;
     const known = r.pain_where ? String(r.pain_where).split(',').map((w) => w.trim()).filter((w) => AREAS[w]) : [];
     if ((r.pain ?? 0) >= 2 && known.length) for (const w of known) add(w, side, r.date);
-    else if (fromNote.areas.length && ((r.pain ?? 0) >= 2 || /zwick|schmerz|weh|zieh|stech|drück|komisch/i.test(r.note || ''))) for (const a of fromNote.areas) add(a, side, r.date);
+    else if (fromNote.areas.length && ((r.pain ?? 0) >= 2 || /zwick|schmerz|weh|zieh|stech|drück|komisch/i.test(rText))) for (const a of fromNote.areas) add(a, side, r.date);
   }
   for (const n of notes) {
     if (n.date > date || diffDays(date, n.date) > 21) continue;
-    const pn = parseNote(n.text || '');
-    if (pn.areas.length && /zwick|schmerz|weh|zieh|stech|drück|komisch|instabil|knick|fest|hart/i.test(n.text || '')) for (const a of pn.areas) add(a, pn.side, n.date);
+    const nText = painText(n.text);
+    const pn = parseNote(nText);
+    if (pn.areas.length && /zwick|schmerz|weh|zieh|stech|drück|komisch|instabil|knick|fest|hart|verspann/i.test(nText)) for (const a of pn.areas) add(a, pn.side, n.date);
   }
   for (const c of checks) {
     if (c.date > date || diffDays(date, c.date) > 21) continue;
@@ -628,19 +648,15 @@ export function weakSpots(date, runs = [], checks = [], notes = [], spotChecks =
   return Object.values(hits).sort((a, b) => b.count - a.count);
 }
 
-/** Wochenbericht (Sonntag). */
-export function weekReport(date, data, doneByDate = {}) {
+/** Wochenbericht (Sonntag). doneDays: Menge der erledigten Tage, gerechnet wie im Kalender. */
+export function weekReport(date, data, doneDays = new Set()) {
   const mon = mondayOf(date);
   const days = Array.from({ length: 7 }, (_, i) => addDays(mon, i));
   let planned = 0; let done = 0;
   for (const d of days) {
     const day = getDay(d, { overrides: adjust(d, data).overrides, shifts: data.shifts });
-    if (day.type === 'run' || day.type === 'strength') {
-      planned++;
-      const ids = doneByDate[d] || [];
-      const ran = (data.runs || []).some((r) => r.date === d);
-      if (ran || ids.length >= Math.max(1, Math.ceil(day.items.length / 2))) done++;
-    }
+    if (day.type === 'run' || day.type === 'strength' || doneDays.has(d)) planned++;
+    if (doneDays.has(d)) done++;
   }
   const wr = (data.runs || []).filter((r) => r.date >= mon && r.date <= days[6]);
   const km = wr.reduce((s, r) => s + (r.distance_m || 0), 0) / 1000;

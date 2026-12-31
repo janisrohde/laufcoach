@@ -1,7 +1,7 @@
 // Monatsansicht, Streak (Flamme), Soll/Ist und automatische Coach-Kurzfassung.
 // Reine Funktionen ohne Datenbank: der Worker liefert Plan-Tage, Haken und Läufe, hier wird gerechnet.
 import { PLAN, addDays, diffDays, weekday, berlinDate } from './plan.js';
-import { isSickNote, isOkNote } from './coach.js';
+import { isSickNote, isOkNote, fitAfter } from './coach.js';
 
 const WD = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 export const isMonth = (m) => typeof m === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(m);
@@ -38,7 +38,7 @@ export function sickDays(rows, notes, from, to) {
   const pauses = {}; // nur die letzte Pause-Zeile je Tag gilt („0“ nimmt sie zurück)
   for (const m of rows || []) if (m.field === 'pause') pauses[m.date] = m;
   for (const m of Object.values(pauses)) {
-    if (m.value === '1' && /krank/i.test(m.reason || '') && m.date >= from && m.date <= to) out.add(m.date);
+    if (m.value === '1' && /krank/i.test(m.reason || '') && m.date >= from && m.date <= to && !fitAfter(notes, m)) out.add(m.date);
   }
   const byDate = {};
   for (const n of notes || []) if (n.date >= from && n.date <= to) (byDate[n.date] ||= []).push(n);
@@ -99,18 +99,18 @@ const shortOf = (day) => {
  * Ein Tag der Monatsansicht.
  * plan = geplanter Tag (mit Verschiebungen), eff = Tag mit Anpassungen (Titel, Übungen), beide von getDay.
  */
-export function monthDay({ date, today, plan, eff, doneMap, runs, sick, paused }) {
+export function monthDay({ date, today, plan, eff, doneMap, runs, sick, paused, done }) {
   const day = eff && eff.type === plan.type ? eff : plan;
   const type = plan.type === 'before' ? 'before' : plan.type;
   const facts = type === 'run' ? runFacts(day.workout || plan.workout) : { hr: null, km: null, kmText: null };
   const exercises = type === 'strength' ? day.items.filter((it) => it.kind === 'exercise').length : type === 'fp' ? day.items.filter((it) => it.kind === 'lesson').length : 0;
-  const doneDay = !sick && type !== 'before' && type !== 'rest' ? dayDone(eff && eff.type === plan.type ? eff : plan, doneMap, runs) : false;
+  const doneDay = type === 'before' || type === 'rest' ? false : done !== undefined ? !!done : dayDone(eff && eff.type === plan.type ? eff : plan, doneMap, runs);
   return {
     date, weekday: weekday(date), wd: WD[weekday(date)], type, letter: letterOf(type),
     title: type === 'before' ? '' : day.title || plan.title || '', short: shortOf(plan),
     hr: facts.hr, km: facts.km, kmText: facts.kmText,
     minutes: type === 'run' || type === 'strength' || type === 'fp' ? day.minutes || plan.minutes || 0 : 0,
-    exercises, done: doneDay, sick: !!sick, paused: !!paused && !doneDay && !sick, today: date === today, past: date < today,
+    exercises, done: doneDay, sick: !!sick && !doneDay, paused: !!paused && !doneDay && !sick, today: date === today, past: date < today,
   };
 }
 
@@ -129,14 +129,14 @@ export function computeStreak(days, today) {
   let count = 0;
   for (let i = list.length - 1; i >= 0; i--) {
     const d = list[i];
-    if (!isTraining(d.type) || d.sick || (d.paused && !d.done)) continue;
+    if (!isTraining(d.type) || ((d.sick || d.paused) && !d.done)) continue;
     if (d.date === today && !d.done) continue; // heute zählt erst, wenn erledigt
     if (d.done) count++;
     else break;
   }
   let best = 0; let run = 0;
   for (const d of list) {
-    if (!isTraining(d.type) || d.sick || (d.paused && !d.done)) continue;
+    if (!isTraining(d.type) || ((d.sick || d.paused) && !d.done)) continue;
     if (d.done) { run++; best = Math.max(best, run); } else if (d.date !== today) run = 0;
   }
   return { count, best: Math.max(best, count) };

@@ -1462,7 +1462,7 @@
   "zonesNote": "Dein Puls geht höchstens bis etwa 200. Ab etwa 181 wird es sehr hart. Dein Ruhepuls ist 54. Tempo heißt: Minuten pro km. Bergauf zählt nur der Puls. Gehen ist dann richtig. Bei schnellen Stücken ist der Puls oft höher als in der Tabelle. Das ist normal.",
   "runCards": {
     "tempo": [
-      "Starte auf der Uhr: Laufen → Up halten → Training → Trainingskalender → heutiges Training → Training ausführen.",
+      "Starte auf der Uhr: Laufen → Up halten → Training → Trainings → heutiges Training → Training ausführen.",
       "Lauf erst locker ein. Die Uhr sagt dir, wann es losgeht.",
       "Lauf die schnellen Stücke flach, z. B. auf dem Nidda-Radweg.",
       "Nimm im Dunkeln eine Stirnlampe. Oder lauf auf einer hellen Strecke.",
@@ -1470,14 +1470,14 @@
       "Trag den Polar-Sensor, wenn du ihn dabei hast."
     ],
     "easy": [
-      "Starte auf der Uhr: Laufen → Up halten → Training → Trainingskalender → heutiges Training → Training ausführen.",
+      "Starte auf der Uhr: Laufen → Up halten → Training → Trainings → heutiges Training → Training ausführen.",
       "Lauf, so weit du magst. Meist sind es 6–8 km.",
       "Die Uhr piept über 164? Lauf langsamer oder geh.",
       "Ab Woche 3: Achte auf 170–172 Schritte pro Minute. Mach kurze, leise Schritte.",
       "Laufen mit Freunden oder Fußball zählt auch."
     ],
     "long": [
-      "Starte auf der Uhr: Laufen → Up halten → Training → Trainingskalender → heutiges Training → Training ausführen.",
+      "Starte auf der Uhr: Laufen → Up halten → Training → Trainings → heutiges Training → Training ausführen.",
       "Lauf flach, z. B. auf dem Nidda-Radweg. Puls 145–162.",
       "Lauf langsamer als sonst. Das ist richtig so.",
       "Mach bergab kurze Schritte."
@@ -4090,7 +4090,7 @@
       "8": {
         "fpWeek": 8,
         "monday": "Heute nur 8 min Lockern. Leichte Woche.",
-        "shopping": "Einkaufsliste: Türanker für Bänder (ca. 5–10 €). Brauchst du ab Woche 9.",
+        "shopping": "Türanker für Bänder (ca. 5–10 €). Brauchst du ab Woche 9.",
         "stations": [
           "wade",
           "fusssohle",
@@ -4113,7 +4113,7 @@
             "time": "je Arm 2× 10",
             "how": [
               "Band mit Türanker auf Brusthöhe befestigen.",
-              "Mit einer Hand das Band zur Rippe ziehen, Schulterblatt nach hinten.",
+              "Mit einer Hand das Band zur Hüfte ziehen, Schulterblatt nach hinten.",
               "Langsam zurück."
             ],
             "why": "Kräftigt den Rücken für eine gute Laufhaltung.",

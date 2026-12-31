@@ -2,7 +2,7 @@
 import { api, AuthError } from '../api.js';
 import { addDays, formatLong, runMinutes, weekLabel } from '../../shared/plan.js';
 import { replyPromise } from '../../shared/config.js';
-import { app, state, esc, today, dayLabel, setMini, timeOf } from '../core/state.js';
+import { app, state, esc, today, dayLabel, setMini, timeOf, viewKey } from '../core/state.js';
 import { icon, nav, toast, slider, confetti, spinner, openSheet, closeSheet } from '../core/ui.js';
 import { loadDay, loadStreak, loadBrief, isItemDone, trainingItems, dayStats } from '../core/data.js';
 import { runSummary, analysisHtml } from './shared-cards.js';
@@ -34,7 +34,7 @@ const TYPE_LABEL = { run: 'Lauf', strength: 'Kraft', fp: 'Lockern', rest: 'Ruhet
 /** Große Zahlen der Heute-Karte */
 export function statsHtml(stats) {
   if (!stats.length) return '';
-  return `<div class="stats">${stats.map((s) => `<div class="stat"><span class="stat-l">${esc(s.label)}</span><span class="stat-v">${s.pre ? `<small>${esc(s.pre)}</small>` : ''}${esc(s.value)}${s.unit ? `<small>${esc(s.unit)}</small>` : ''}</span></div>`).join('')}</div>`;
+  return `<div class="stats">${stats.map((s) => `<div class="stat"><span class="stat-l">${esc(s.label)}</span><span class="stat-v">${s.pre ? `<small class="pre">${esc(s.pre)}</small>` : ''}${esc(s.value)}${s.unit ? `<small>${esc(s.unit)}</small>` : ''}</span></div>`).join('')}</div>`;
 }
 
 function checkCard(check, day, data, open) {
@@ -104,7 +104,10 @@ function hintsHtml(data, day) {
   if (data.ampel === 'rot') out.push(now ? 'Heute Pause für die Beine.' : 'Pause für die Beine.');
   else if (data.ampel === 'gelb') out.push(now ? 'Heute etwas vorsichtiger.' : 'Etwas vorsichtiger.');
   const reasons = day.reasons || [];
-  if (reasons.length) out.push(`${now ? 'Heute angepasst' : 'Angepasst'}: ${reasons[0]}`);
+  if (reasons.length) {
+    const r = reasons[0].replace(/^Heute angepasst, /, '');
+    out.push(r !== reasons[0] ? `${now ? 'Heute angepasst' : 'Angepasst'}, ${r}` : `${now ? 'Heute angepasst' : 'Angepasst'}: ${now ? r : r.replace(/^Heute /, '')}`);
+  }
   if (!out.length) return '';
   const more = [...reasons.slice(1), ...(data.messages || []).filter((m) => m !== warn).map((m) => m.text)];
   return `<div class="hint">${icon('info')}<div><p>${out.map(esc).join('</p><p>')}</p>${more.length ? `<details class="how"><summary>Mehr dazu (${more.length})</summary><div class="how-body">${more.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>` : ''}</div></div>`;
@@ -134,15 +137,15 @@ function todayCard(day, data, counted, doneCount) {
   const items = trainingItems(day);
   const doneTr = items.filter((it) => isItemDone(it, data.done)).length;
   const isTrain = day.type === 'strength' || day.type === 'fp' || (items.length && day.type !== 'run');
-  const tools = day.type === 'strength' ? [...new Set(items.flatMap((i) => String(i.tool || '').split(/,\s*|\s+oder\s+/)).map((t) => t.replace(/\(.*$|^ab Stufe 2 /, '').trim()).filter((t) => t && !/^nichts$/i.test(t)))] : [];
+  const tools = day.type === 'strength' ? [...new Set(items.flatMap((i) => String(i.tool || '').split(/,\s*|\s+oder\s+/)).map((t) => t.replace(/\(.*$|^ab Stufe 2 /, '').trim()).map((t) => t.charAt(0).toUpperCase() + t.slice(1)).filter((t) => t && !/^nichts$/i.test(t)))] : [];
   const runDone = (data.runs || []).some((r) => r.rpe);
   let btn = '';
   if (isTrain && items.length) btn = `<a class="btn primary block go" href="#training/${state.date}">${doneTr === 0 ? 'Training starten' : doneTr >= items.length ? 'Training ansehen' : 'Weitermachen'}</a>`;
   else if (day.type === 'run') btn = runDone ? `<a class="btn block" href="#lauf/${state.date}">Lauf ansehen</a>` : state.date < today() ? `<a class="btn primary block" href="#lauf/${state.date}">Lauf eintragen</a>` : `<button class="btn primary block go" id="run-start">${state.date === today() ? 'Training starten' : 'So läuft es ab'}</button>`;
   const seg = isTrain && items.length > 1 ? `<div class="segbar small" aria-label="${doneTr} von ${items.length} erledigt">${items.map((it) => `<i class="${isItemDone(it, data.done) ? 'done' : ''}"></i>`).join('')}</div><div class="sub">${doneTr} von ${items.length} ${day.type === 'fp' ? 'Stationen' : 'Übungen'} erledigt</div>` : '';
-  const done = counted.length > 0 && doneCount === counted.length;
+  const done = data.complete || (counted.length > 0 && doneCount === counted.length);
   return `<section class="card today-card ${day.type} ${done ? 'complete' : ''}">
-    <div class="today-top"><span class="type-ic">${icon(day.type)}</span><span class="type-l">${TYPE_LABEL[day.type] || ''}${day.adjusted ? ' · angepasst' : ''}</span>${done ? `<span class="pill green">${icon('check')}Erledigt</span>` : ''}</div>
+    <div class="today-top"><span class="type-ic">${icon(day.type)}</span><span class="type-l">${TYPE_LABEL[day.type] || ''}${day.adjusted ? ' · angepasst' : ''}</span>${done ? `<span class="pill green">${icon('check')}${doneCount === counted.length ? 'Erledigt' : 'Zählt für die Serie'}</span>` : ''}</div>
     <h2 class="today-title">${esc(day.title)}</h2>
     ${day.plannedWorkout ? `<p class="sub">statt „${esc(day.plannedWorkout)}“</p>` : ''}
     ${statsHtml(stats)}
@@ -210,9 +213,12 @@ export async function renderToday({ openCheck = false } = {}) {
   const isToday = state.date === today();
   const streakP = loadStreak();
   const briefP = isToday ? loadBrief(state.date) : Promise.resolve(null);
+  const at = viewKey();
   try { data = await loadDay(); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); throw e; }
+  if (viewKey() !== at) return; // inzwischen auf einer anderen Seite oder einem anderen Tag
   if (data.settings && data.settings.onboarded === false && !sessionStorage.getItem('onbSkip')) { sessionStorage.setItem('onbSkip', '1'); return renderOnboarding(0); }
   const [streak, brief] = await Promise.all([streakP, briefP]);
+  if (viewKey() !== at) return;
   const { day, done, runs = [], check } = data;
   const weekTxt = weekLabel(day.week);
 
@@ -227,7 +233,7 @@ export async function renderToday({ openCheck = false } = {}) {
   const newMsg = isToday && lastCoach > lastMine && lastCoach.slice(0, 10) >= addDays(today(), -1);
 
   let html = headHtml(day, streak, isToday, weekTxt);
-  if (data.offline) html += '<div class="hint soft">' + icon('info') + '<p>Offline. Du siehst den Plan, Haken werden gerade nicht gespeichert.</p></div>';
+  if (data.offline) html += '<div class="hint soft">' + icon('info') + '<p>Kein Netz. ' + (data.known ? 'Das ist der letzte gespeicherte Stand.' : 'Du siehst den normalen Plan, Anpassungen fehlen.') + ' Haken gehen erst wieder mit Netz.</p></div>';
 
   if (isToday) html += pushCard(data);
   // Fragen zuerst (nur wenn nötig)
@@ -248,7 +254,7 @@ export async function renderToday({ openCheck = false } = {}) {
 
   // Lauf: eingetragen / Auswertung
   if (day.type === 'run' || runs.length) {
-    for (const r of runs) html += (r.rpe ? `<section class="card done-run"><div class="row-head">${icon('run')}<div class="grow"><h3>Lauf eingetragen</h3><div class="sub">${esc(runSummary(r))} · Gefühl ${r.rpe}/10</div></div><a class="btn small" href="#lauf/${state.date}">Ändern</a></div></section>` : '') + analysisHtml(r);
+    for (const r of runs) html += (r.rpe ? `<section class="card done-run"><div class="row-head">${icon('run')}<div class="grow"><h3>Lauf eingetragen</h3><div class="sub">${esc(runSummary(r))} · Gefühl ${r.rpe}/10</div></div><a class="btn small" href="#lauf/${state.date}/${r.id}">Ändern</a></div></section>` : '') + analysisHtml(r);
   }
   if (day.shopping) html += `<div class="hint">${icon('info')}<p><b>Einkaufen:</b> ${esc(day.shopping)}</p></div>`;
   if (day.dailyReminder) html += `<p class="aside">${esc(day.dailyReminder)}</p>`;

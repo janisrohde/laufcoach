@@ -31,7 +31,8 @@ export function effectiveStructure(workout, lim = {}) {
     }
     if (!s.hr) return { ...s };
     // Locker darf nie „zu langsam“ piepen: Untergrenze 120 (sonst treibt die Uhr ihn an)
-    const lo = s.hr[0] <= 145 ? LOW : s.hr[0];
+    // Muss der Puls heute niedriger bleiben als der Bereich, gilt nur die Obergrenze
+    const lo = s.hr[0] <= 145 || (lim.hrMax && lim.hrMax < s.hr[0] + 5) ? LOW : s.hr[0];
     return { ...s, hr: [lo, lim.hrMax ? Math.min(s.hr[1], Math.max(lo + 5, lim.hrMax)) : s.hr[1]] };
   });
   return walk(structuredClone(w.structure));

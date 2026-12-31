@@ -2,18 +2,20 @@
 import { api, AuthError } from '../api.js';
 import { PLAN, getDay, formatLong } from '../../shared/plan.js';
 import { parseTime } from '../../shared/coach.js';
-import { app, state, esc, fmtSec, today } from '../core/state.js';
+import { app, state, esc, fmtSec, today, viewKey } from '../core/state.js';
 import { nav, toast, slider, icon } from '../core/ui.js';
 import { renderLogin } from './login.js';
 
 const SPOTS = [['knie', 'Knie'], ['schienbein', 'Schienbein'], ['aussenknoechel', 'Knöchel außen'], ['innenknoechel', 'Knöchel innen'], ['ferse', 'Ferse'], ['wade', 'Wade'], ['grosszehe', 'Großzehe'], ['huefte', 'Hüfte'], ['schulter', 'Schulter'], ['sonstiges', 'Sonstiges']];
 
-export async function renderRunForm() {
+export async function renderRunForm(runId = null) {
   nav('heute');
-  let data = null;
+  let data = null; const at = viewKey();
   try { data = await api(`/day?date=${state.date}`); state.data = data; } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); }
+  if (viewKey() !== at) return;
   const day = data?.day || getDay(state.date);
-  const r = (data?.runs || [])[0] || {};
+  const runs = data?.runs || [];
+  const r = runs.find((x) => x.id === runId) || runs[0] || {};
   const wname = day.workout || r.workout || 'Locker (frei)';
   const w = PLAN.workouts[wname] || {};
   const sel = { rpe: r.rpe ?? null, where: new Set((r.pain_where || '').split(',').filter(Boolean)), side: r.pain_side || null, when: r.pain_when || null, gone: r.pain_gone || null };
@@ -48,7 +50,7 @@ export async function renderRunForm() {
       <label class="f" for="note">Notiz</label><textarea class="in" id="note" name="note" autocomplete="off" placeholder="Wetter, Strecke, Gefühl …">${esc(r.source === 'strava' && !r.rpe ? '' : r.note ?? '')}</textarea>
     </section>
     <button class="btn primary block" id="save">Lauf speichern</button>
-    <a class="btn block" href="${back}">Abbrechen</a>
+    <a class="btn block" id="cancel" href="${back}">Abbrechen</a>
     <div id="reply" aria-live="polite"></div>
   </main>`;
   app.querySelectorAll('[data-rpe]').forEach((b) => b.onclick = () => { sel.rpe = +b.dataset.rpe; app.querySelectorAll('[data-rpe]').forEach((x) => x.classList.toggle('on', x === b)); });
@@ -85,7 +87,7 @@ export async function renderRunForm() {
         ${(res.messages || []).map((m) => `<p>${esc(m.text)}</p>`).join('')}
         ${up.length ? `<details class="how"><summary>Was sich ändert (${up.length})</summary><div class="how-body">${up.map((u) => `<p><b>${esc(u.label)}:</b> ${esc(u.reasons.join(' '))}</p>`).join('')}</div></details>` : res.coach ? '' : '<p>Alles gut. Der Plan bleibt, wie er ist.</p>'}
         <a class="btn primary block" href="${back}">Fertig</a></section>`;
-      sv.hidden = true;
+      sv.hidden = true; app.querySelector('#cancel').hidden = true;
       app.querySelector('#reply').scrollIntoView({ behavior: 'smooth' });
     } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); toast(e.message); sv.disabled = false; sv.textContent = 'Lauf speichern'; }
   };

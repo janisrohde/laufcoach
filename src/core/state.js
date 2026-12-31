@@ -8,6 +8,9 @@ export const today = () => berlinDate();
 /** date: angezeigter Tag · data: Antwort von /day · mini: kurze Version · exIdx: Übung im Training */
 export const state = { date: today(), data: null, mini: false, chat: null, lastToday: today(), exIdx: null };
 
+/** Gehört eine langsame Antwort noch zur Seite, die gerade offen ist? Vor dem Laden merken, danach vergleichen. */
+export const viewKey = () => `${location.hash}|${state.date}`;
+
 export const isDate = (x) => /^\d{4}-\d{2}-\d{2}$/.test(x || '');
 export const fmtSec = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 export const timeOf = (iso) => { try { return new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }).format(new Date(iso)); } catch { return ''; } };

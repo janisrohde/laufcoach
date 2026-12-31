@@ -46,7 +46,7 @@ function barChart(points) {
         <text x="${cx}" y="${H - B - h - 6}" font-size="11" font-weight="700" fill="var(--text)" text-anchor="middle">${p.v}</text>
         <text x="${cx}" y="${H - B + 14}" font-size="10" fill="var(--muted)" text-anchor="middle">${p.l}</text>`;
     }).join('')}
-    <text x="${W / 2}" y="${H - 2}" font-size="10" fill="var(--muted)" text-anchor="middle">Woche ab Montag (hell = diese Woche, läuft noch)</text>
+    <text x="${W / 2}" y="${H - 2}" font-size="10" fill="var(--muted)" text-anchor="middle">Woche ab Montag (blass = diese Woche, läuft noch)</text>
   </svg>`;
 }
 

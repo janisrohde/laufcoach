@@ -13,7 +13,7 @@ L_THIGH, L_SHIN = 0.412, 0.432
 BACK_PIVOT = Vector((0, 0.115, 1.36))   # Punkt am oberen Ruecken (Koerper-Ruhekoordinaten), liegt am Boden
 PIVOT_WORLD = Vector((0, 0.42, 0.0))
 HIP_BODY = Vector((0, 0, 0.93))
-ALPHA_MAX = 31.0                         # Neigung Rumpf bei voller Bruecke (Grad)
+ALPHA_MAX = 27.0                         # Neigung Rumpf bei voller Bruecke (Grad)
 
 # Zeitplan: (sekunde, hoehe 0..1, hohlkreuz 0..1)
 PLAN = [

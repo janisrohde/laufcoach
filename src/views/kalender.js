@@ -1,6 +1,6 @@
 // Kalender: Monat mit R / K / –, Monats-Balken (Ist + Soll), Tages-Sheet
 import { AuthError } from '../api.js';
-import { app, esc, today, dayLabel, wdShort } from '../core/state.js';
+import { app, esc, today, dayLabel, wdShort, viewKey } from '../core/state.js';
 import { icon, nav, spinner, openSheet, closeSheet } from '../core/ui.js';
 import { loadMonth } from '../core/data.js';
 import { statsHtml } from './heute.js';
@@ -14,7 +14,7 @@ function cellState(d, known = true) {
   if (d.sick) return 'sick';
   if (d.paused) return 'rest';
   if (d.done) return 'done';
-  if (d.today) return 'today';
+  if (d.today && (isTrain(d) || d.type === 'fp')) return 'today';
   if (isTrain(d) && d.past) return known ? 'missed' : 'open';
   if (!isTrain(d)) return 'rest';
   return 'open';
@@ -31,15 +31,15 @@ function statsOf(d) {
 function barHtml(p, doneKnown) {
   const total = Math.max(p.total || 0, 1);
   const pct = (x) => Math.max(0, Math.min(100, (x / total) * 100));
-  const lab = (x) => Math.max(14, Math.min(86, pct(x)));
+  const lab = (x) => { const v = pct(x); return v < 32 ? 'left:0;transform:none' : v > 68 ? 'left:auto;right:0;transform:none' : `left:${v}%`; };
   const diff = p.expected - p.done;
   const say = !doneKnown ? 'Offline: Erledigtes wird gerade nicht angezeigt.' : diff <= 0 ? 'Du bist im Plan.' : diff === 1 ? 'Dir fehlt 1 Training zum Soll.' : `Dir fehlen ${diff} Trainings zum Soll.`;
   return `<section class="card mbar" aria-label="Monats-Fortschritt">
     <div class="mbar-top"><span class="mbar-num"><b>${p.done}</b> / ${p.total}</span><span class="sub">Trainings diesen Monat</span></div>
     <div class="mbar-area">
-      ${doneKnown ? `<span class="mbar-ist" style="left:${lab(p.done)}%">Da bist du</span>` : ''}
+      ${doneKnown ? `<span class="mbar-ist" style="${lab(p.done)}">Da bist du</span>` : ''}
       <div class="mbar-track"><i style="transform:scaleX(${pct(p.done) / 100})"></i><span class="soll" style="left:${pct(p.expected)}%"></span>${doneKnown ? `<span class="ist" style="left:${pct(p.done)}%"></span>` : ''}</div>
-      <span class="mbar-soll" style="left:${lab(p.expected)}%">Hier solltest du sein</span>
+      <span class="mbar-soll" style="${lab(p.expected)}">Hier solltest du sein</span>
     </div>
     <p class="sub">${esc(say)}${p.sickDays ? ` Krankheitstage zählen nicht (${p.sickDays}).` : ''}</p>
   </section>`;
@@ -49,8 +49,9 @@ export async function renderKalender(m) {
   nav('kalender');
   const month = /^\d{4}-\d{2}$/.test(m || '') ? m : today().slice(0, 7);
   app.innerHTML = spinner();
-  let r;
+  let r; const at = viewKey();
   try { r = await loadMonth(month); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); throw e; }
+  if (viewKey() !== at) return;
   const days = r.days;
   const lead = ((days[0]?.weekday ?? new Date(`${month}-01T12:00:00Z`).getUTCDay()) + 6) % 7;
   const doneKnown = !r.fallback || r.doneKnown;

@@ -208,7 +208,7 @@ describe('Schwachstellen und Feedback', () => {
   });
   it('23 Wochenbericht', () => {
     const data = { runs: [run('2026-11-17', 'Di Steigerungen', { distance_m: 8000, rpe: 6 }), run('2026-11-19', 'Locker (frei)', { distance_m: 7000, hr_avg: 158, rpe: 4 }), run('2026-11-22', 'Lang 10 km', { distance_m: 10000, rpe: 6 })], checks: [] };
-    const r = weekReport('2026-11-22', data, { '2026-11-18': ['a', 'b', 'c', 'd'], '2026-11-20': ['a', 'b', 'c', 'd'] });
+    const r = weekReport('2026-11-22', data, new Set(['2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20', '2026-11-22']));
     expect(r).toMatchObject({ planned: 5, done: 5, km: 25, longest: 10, easyHr: 158 });
     expect(r.coach).toContain('Woche geschafft');
   });

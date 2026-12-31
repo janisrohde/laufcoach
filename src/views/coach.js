@@ -1,7 +1,7 @@
 // Coach: Chat nach Tagen gruppiert, Eingabe unten, „Antwort kommt gegen HH:MM“
 import { api, AuthError } from '../api.js';
 import { replyPromise, nextCoachRound } from '../../shared/config.js';
-import { app, state, esc, today, timeOf, berlinDay, dayLabel } from '../core/state.js';
+import { app, state, esc, today, timeOf, berlinDay, dayLabel, viewKey } from '../core/state.js';
 import { icon, nav, toast, spinner } from '../core/ui.js';
 import { loadBrief } from '../core/data.js';
 import { renderLogin } from './login.js';
@@ -20,10 +20,11 @@ const promiseLine = () => { const n = nextCoachRound(); return `Antwort kommt ${
 export async function renderCoach() {
   nav('coach');
   app.innerHTML = spinner();
-  let chat = null; let offline = false;
+  let chat = null; let offline = false; const at = viewKey();
   const briefP = loadBrief(today());
   try { chat = await api('/chat'); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); offline = true; chat = { messages: [], more: false }; }
   const brief = await briefP;
+  if (viewKey() !== at) return;
   state.chat = { messages: [...(chat.messages || [])], more: !!chat.more };
   const rows = brief ? [['Gestern', brief.gestern], ['Geändert', brief.geaendert], ['Heute', brief.heute], ['Achten', brief.achten]].filter(([, t]) => t) : [];
   app.innerHTML = `<main class="page chat-page" id="main">
@@ -78,7 +79,8 @@ function bind() {
       document.getElementById('typing').outerHTML = `<div class="bubble sys"><p>${esc(r.coach || r.promise || replyPromise())}</p></div>`;
       window.scrollTo(0, document.body.scrollHeight);
     } catch (e) {
-      document.getElementById('typing')?.remove();
+      const t = document.getElementById('typing');
+      if (t) { t.previousElementSibling?.remove(); if (!hasToday) t.previousElementSibling?.remove(); t.remove(); } // nicht gesendet: Blase wieder weg, Text steht im Feld
       if (e instanceof AuthError) return renderLogin(e.message);
       toast(e.message); ta.value = text; grow();
     }

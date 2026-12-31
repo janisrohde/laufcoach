@@ -129,32 +129,6 @@
    }
   ]
  },
- "A4:Brücke langsam": {
-  "src": "videos/A4.mp4",
-  "poster": "videos/A4.jpg",
-  "chapters": [
-   {
-    "t": 0,
-    "label": "Aufbau",
-    "text": "Rücken liegt, Füße flach. Fersen eine Hand breit vor dem Po."
-   },
-   {
-    "t": 2.7,
-    "label": "Richtig",
-    "text": "Po anspannen, Becken hoch bis Knie, Hüfte und Schulter eine Linie sind. 2 Sek. halten."
-   },
-   {
-    "t": 12.7,
-    "label": "Fehler",
-    "text": "Kein Hohlkreuz: Nicht mit dem Rücken hochdrücken, der Po macht die Arbeit."
-   },
-   {
-    "t": 16.6,
-    "label": "Nochmal",
-    "text": "Po drückt hoch, Rücken bleibt flach. Langsam ablegen."
-   }
-  ]
- },
  "A4:Brücke auf einem Bein (3 s halten)": {
   "src": "videos/A4-einbeinig.mp4",
   "poster": "videos/A4-einbeinig.jpg",

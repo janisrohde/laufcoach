@@ -168,3 +168,114 @@ it('alle App-Seiten antworten ohne Serverfehler', async () => {
   for (const p of ['/day', '/day?date=2027-01-10', '/week', '/month', '/month?m=2027-03', '/streak', '/kapseln', '/settings', '/history', '/report', '/chat']) expect((await call(p, { token: t })).status, p).toBe(200);
   for (const p of ['/coach/summary', '/coach/brief']) expect((await call(p, { token: 'coach' })).status, p).toBe(200);
 });
+
+describe('Serie, Kalender und Bericht zählen gleich (Prüfung 31.12.)', () => {
+  const ex = (sql, ...a) => DB.db.prepare(sql).run(...a);
+  const addRun = (d) => ex("INSERT INTO runs (date, workout, duration_s, distance_m, source, created_at) VALUES (?, 'Locker (frei)', 2400, 7000, 'app', ?)", d, `${d}T17:00:00Z`);
+  const doAll = async (t, d, share = 1) => {
+    const day = (await (await call(`/day?date=${d}`, { token: t })).json()).day;
+    if (day.type === 'run') return addRun(d);
+    if (day.type !== 'strength') return null;
+    const items = day.items.filter((i) => i.kind === 'exercise');
+    for (const i of items.slice(0, Math.ceil(items.length * share))) ex('INSERT OR REPLACE INTO done (date, item_id, value, done_at) VALUES (?, ?, ?, ?)', d, i.id, Math.max(1, (i.setList || []).length), `${d}T17:00:00Z`);
+    return null;
+  };
+  const get = async (p, t) => (await call(p, { token: t })).json();
+  const range = (a, b) => { const o = []; for (let x = Date.parse(a); x <= Date.parse(b); x += 864e5) o.push(new Date(x).toISOString().slice(0, 10)); return o; };
+  const cal = async (t, d) => (await get(`/month?m=${d.slice(0, 7)}`, t)).days.find((x) => x.date === d);
+
+  it('Pausentag wird 60 Tage alt: Serie bleibt; nach 120 Tagen zählt sie weiter', async () => {
+    const t = await login();
+    ex("INSERT INTO overrides (date, field, value, reason, created_at) VALUES ('2027-01-05', 'pause', '1', 'Pause gewünscht', '2027-01-05T05:00:00Z')");
+    for (const d of range('2026-12-20', '2027-05-01')) if (d !== '2027-01-05') { at(`${d}T20:00:00Z`); await doAll(t, d); }
+    let last = 0;
+    for (const d of ['2027-02-28', '2027-03-01', '2027-03-04', '2027-03-20', '2027-04-20', '2027-05-01']) { at(`${d}T21:00:00Z`); const s = await get('/streak', t); expect(s.count).toBeGreaterThanOrEqual(last); expect(s.best).toBeGreaterThanOrEqual(s.count); last = s.count; }
+    expect(last).toBeGreaterThan(90);
+  }, 60000);
+  it('Training gemacht, abends Schmerz oder krank: zählt überall weiter', async () => {
+    const t = await login(); at('2027-01-06T18:00:00Z'); await doAll(t, '2027-01-06');
+    const vorher = (await get('/streak', t)).count; expect(vorher).toBeGreaterThan(0);
+    for (const body of [{ date: '2027-01-06', squat: 7, shin: 0 }, { date: '2027-01-06', squat: 0, shin: 0, sick: true }]) {
+      expect((await call('/check', { method: 'POST', token: t, body })).status).toBe(200);
+      expect((await get('/streak', t)).count).toBe(vorher);
+      expect(await cal(t, '2027-01-06')).toMatchObject({ done: true, sick: false });
+      expect((await get('/week?date=2027-01-06', t)).days.find((x) => x.date === '2027-01-06')).toMatchObject({ complete: true, type: 'strength' });
+      expect((await get('/day?date=2027-01-06', t)).complete).toBe(true);
+    }
+  });
+  it('„Wieder fit“ hebt Krank-Einträge ab diesem Tag auf, nicht die Tage davor', async () => {
+    const t = await login();
+    for (const d of ['05', '06', '07']) ex("INSERT INTO overrides (date, field, value, reason, created_at) VALUES (?, 'pause', '1', 'Krank', '2027-01-05T06:00:00Z')", `2027-01-${d}`);
+    ex("INSERT INTO athlete_notes (date, text, created_at) VALUES ('2027-01-06', 'Ich bin wieder fit', '2027-01-06T08:00:00Z')");
+    at('2027-01-07T09:00:00Z');
+    expect((await cal(t, '2027-01-05')).sick).toBe(true); expect((await cal(t, '2027-01-06')).sick).toBe(false); expect((await cal(t, '2027-01-07')).sick).toBe(false);
+    expect((await get('/day?date=2027-01-07', t)).day.type).toBe('run');
+  });
+  it('Wochenbericht: ein Satz je Übung oder ein Lauf am Kraft-Tag reicht nicht', async () => {
+    const t = await login(); at('2027-01-10T20:00:00Z');
+    for (const d of ['2027-01-05', '2027-01-07', '2027-01-10']) addRun(d);
+    await doAll(t, '2027-01-06'); addRun('2027-01-08');
+    for (const i of (await get('/day?date=2027-01-08', t)).day.items.filter((x) => x.kind === 'exercise')) ex("INSERT INTO done (date, item_id, value, done_at) VALUES ('2027-01-08', ?, 1, '2027-01-08T17:00:00Z')", i.id);
+    const w = (await get('/week?date=2027-01-10', t)).days.filter((x) => x.complete && ['run', 'strength'].includes(x.type)).length;
+    const r = await get('/report?date=2027-01-10', t); expect(r).toMatchObject({ planned: 5, done: w }); expect(w).toBe(4);
+  });
+  it('fertiges Training lässt sich nicht verschieben, ein vergangenes auch nicht', async () => {
+    const t = await login(); at('2027-01-06T18:00:00Z'); await doAll(t, '2027-01-06');
+    expect((await call('/move', { method: 'POST', token: t, body: { date: '2027-01-06' } })).status).toBe(400);
+    expect((await call('/move', { method: 'POST', token: t, body: { date: '2027-01-05' } })).status).toBe(400);
+    expect(rows('SELECT * FROM overrides')).toHaveLength(0);
+  });
+});
+
+describe('Anmeldung ist einfach und bleibt', () => {
+  it('Striche, Leerzeichen und kleine Buchstaben sind egal', async () => {
+    for (const code of ['test-2222', ' TEST 2222 ', 'Test–22 22']) expect((await call('/auth', { method: 'POST', body: { code } })).status).toBe(200);
+    expect((await call('/auth', { method: 'POST', body: { code: '---' } })).status).toBe(401);
+    expect(rows('SELECT * FROM login_attempts')).toHaveLength(1);
+  });
+  it('wer die App benutzt, wird nie abgemeldet; alt und unbenutzt läuft ab', async () => {
+    const t = await login();
+    expect((await call('/streak', { token: t })).headers.get('X-Token')).toBeNull();
+    at('2027-03-01T08:00:00Z'); const r = await call('/streak', { token: t }); const neu = r.headers.get('X-Token'); expect(neu).toBeTruthy();
+    at('2028-02-01T08:00:00Z'); expect((await call('/streak', { token: neu })).status).toBe(200); expect((await call('/streak', { token: t })).status).toBe(401);
+  });
+  it('Coach- und Uhr-Schlüssel bekommen keinen App-Schlüssel', async () => {
+    for (const [p, token] of [['/coach/summary', 'coach'], ['/watch/plan', 'watch'], ['/day', 'coach'], ['/day', 'falsch']]) expect((await call(p, { token })).headers.get('X-Token')).toBeNull();
+  });
+});
+
+describe('Coach-Anfragen: strenger und sauber zurücknehmbar', () => {
+  const post = (p, body) => call(p, { method: 'POST', token: 'coach', body });
+  it('ungültige Tage, zu lange Daten und falsche Werte werden abgelehnt', async () => {
+    for (const date of ['2027-13-45', '2027-02-31', '9999-12-31', '2027-01-04']) expect((await post('/coach/plan', { date, kind: 'run', data: { runNote: 'x' } })).status).toBe(400);
+    expect((await post('/coach/plan', { date: '2027-01-07', kind: 'strength', data: { reason: 'x'.repeat(5000) } })).status).toBe(400);
+    expect((await post('/coach/plan', { date: '2027-01-07', kind: 'run', data: { pause: 'ja' } })).status).toBe(400);
+    for (const days of [null, 5, [null]]) expect((await post('/coach/wellness', { days })).status).toBeLessThan(500);
+    const r = await (await post('/coach/runs', { runs: [{ date: '2027-01-05', ext_id: 'leer' }] })).json(); expect(r.added).toBe(0);
+  });
+  it('Lauf ändern und zurücknehmen: wieder der Lauf aus dem Plan', async () => {
+    const t = await login(); const w = async () => (await (await call('/day?date=2027-01-12', { token: t })).json()).day.workout;
+    const plan = await w();
+    expect((await (await post('/coach/plan', { date: '2027-01-12', kind: 'run', data: { workout: 'Locker (frei)', runNote: 'Ruhig.', reason: 'müde' } })).json()).ok).toBe(true); expect(await w()).toBe('Locker (frei)');
+    expect((await (await post('/coach/plan-change', { action: 'undo', date: '2027-01-12' })).json()).ok).toBe(true); expect(await w()).toBe(plan);
+    expect(rows("SELECT * FROM coach_plan WHERE kind = 'run'")).toHaveLength(0);
+  });
+  it('Plan verschieben nimmt die Hinweise des Coachs mit', async () => {
+    await post('/coach/plan', { date: '2027-01-12', kind: 'run', data: { runNote: 'Ruhig.' } }); await post('/coach/plan', { date: '2027-01-17', kind: 'run', data: { runNote: 'Lang.' } });
+    expect((await (await post('/coach/plan-change', { action: 'shift', from: '2027-01-07', days: 5, reason: 'krank gewesen' })).json()).ok).toBe(true);
+    expect(rows("SELECT date FROM coach_plan WHERE kind = 'run' ORDER BY date").map((r) => r.date)).toEqual(['2027-01-17', '2027-01-22']);
+  });
+  it('Kurzfassung gilt nicht mehr, wenn Janis danach krank meldet', async () => {
+    const t = await login(); await post('/coach/brief', { gestern: 'Gut gelaufen.', geaendert: 'Nichts geändert.', heute: 'Heute: Tempo-Lauf.', achten: 'Trinken.' });
+    const b = async () => (await call('/coach/brief', { token: t })).json(); expect((await b()).source).toBe('coach');
+    await call('/check', { method: 'POST', token: t, body: { date: '2027-01-05', squat: 0, shin: 0, sick: true } });
+    const x = await b(); expect(x).toMatchObject({ source: 'auto', gestern: 'Gut gelaufen.' }); expect(x.heute).not.toMatch(/Tempo/); expect(x.geaendert).toMatch(/krank/);
+  });
+});
+
+it('App: ein Datum, das es nicht gibt, wird abgelehnt statt auf heute zu landen', async () => {
+  const t = await login();
+  expect((await call('/done', { method: 'POST', token: t, body: { date: '2027-02-31', item_id: 'x', value: 1 } })).status).toBe(400);
+  expect((await call('/day?date=9999-12-31', { token: t })).status).toBe(400);
+  expect(rows('SELECT * FROM done')).toHaveLength(0);
+});

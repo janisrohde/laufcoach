@@ -2,15 +2,16 @@
 import { api, AuthError } from '../api.js';
 import { PLAN } from '../../shared/plan.js';
 import { replyPromise } from '../../shared/config.js';
-import { app, state, esc, today, dayLabel, berlinDay } from '../core/state.js';
+import { app, state, esc, today, dayLabel, berlinDay, viewKey } from '../core/state.js';
 import { icon, nav, toast, spinner, openSheet, closeSheet, vibrate } from '../core/ui.js';
-import { startTimer, startTimerSeq } from '../core/timer.js';
-import { loadDay, trainingItems, isItemDone, loadVideos, videoUrl } from '../core/data.js';
+import { startTimer, startTimerSeq, stopTimer } from '../core/timer.js';
+import { loadDay, trainingItems, isItemDone, loadVideos, videoUrl, saveDone } from '../core/data.js';
 import { renderLogin } from './login.js';
 
 const AREA_NAMES = { knie: 'Knie', schienbein: 'Schienbein', innenknoechel: 'Innenknöchel', aussenknoechel: 'Außenknöchel', grosszehe: 'Großzehe', wade: 'Wade', huefte: 'Hüfte', schulter: 'Schulter', ferse: 'Ferse' };
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+let tapLock = 0;
 let ctx = null; // { date, day, data, items, i }
 
 /** „3× 15 je Seite, ohne Wand“ → groß „3 × 15“, klein „je Seite“, Zusatz „ohne Wand“ */
@@ -35,15 +36,21 @@ export async function renderTraining(date, idx, mode = 'training') {
   state.date = date;
   if (!state.data || state.data.day.date !== date || state.data.mini !== state.mini) {
     app.innerHTML = spinner();
-    try { await loadDay(date); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); throw e; }
+    const at = viewKey();
+    let d;
+    try { d = await loadDay(date); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); throw e; }
+    if (viewKey() !== at) return; // inzwischen woanders
+    state.data = d;
   }
   const data = state.data;
   const items = mode === 'dehnen' ? data.day.stretch?.items || [] : trainingItems(data.day);
   data.done ||= {};
   ctx = { mode, date, day: data.day, data, items, i: 0 };
   if (!items.length) {
-    app.innerHTML = `<main class="page"><header class="t-head"><a class="round" href="#heute" aria-label="Zurück zu Heute">${icon('left')}</a><span class="t-title">${mode === 'dehnen' ? 'Dehnen' : 'Training'}</span></header>
-      <section class="card"><h2>${mode === 'dehnen' ? 'Heute ist kein Dehnen dran.' : 'Heute gibt es keine Übungen.'}</h2><p class="sub">${esc(data.day.title)}</p><a class="btn primary block" href="#heute">Zurück zu Heute</a></section></main>`;
+    const back = date === today() ? '#heute' : `#heute/${date}`;
+    const when = date === today() ? 'Heute' : 'An diesem Tag';
+    app.innerHTML = `<main class="page"><header class="t-head"><a class="round" href="${back}" aria-label="Zurück">${icon('left')}</a><span class="t-title">${mode === 'dehnen' ? 'Dehnen' : 'Training'}</span></header>
+      <section class="card"><h2>${mode === 'dehnen' ? `${when} ist kein Dehnen dran.` : `${when} gibt es keine Übungen.`}</h2><p class="sub">${esc(data.day.title)}</p><a class="btn primary block" href="${back}">Zurück</a></section></main>`;
     return;
   }
   ctx.i = Number.isInteger(idx) && idx >= 0 && idx < items.length ? idx : firstOpen();
@@ -216,14 +223,27 @@ function refreshParts(it) {
   bindParts(it);
 }
 
+/** Offline geöffnet: erst den echten Stand holen, sonst überschreibt der erste Haken gespeicherte Sätze. */
+async function reconnect() {
+  const { date, mode, i } = ctx; const at = viewKey();
+  let d;
+  try { d = await loadDay(date); } catch (e) { renderLogin(e.message); return false; }
+  if (viewKey() !== at) return false;
+  if (d.offline) { toast('Kein Netz: Haken geht gerade nicht. Versuch es gleich nochmal.', 4000); return false; }
+  state.data = d; await renderTraining(date, i, mode);
+  toast('Wieder online. Tipp nochmal.', 4000);
+  return false;
+}
 async function save(id, value) {
-  const c = ctx; const before = c.data.done[id];
-  c.data.done[id] = value;
-  try { await api('/done', { method: 'POST', body: { date: c.date, item_id: id, value } }); } catch (e) {
-    if (e instanceof AuthError) { renderLogin(e.message); return false; }
-    c.data.done[id] = before; // nicht so tun, als wäre es gespeichert
-    toast('Kein Netz: Haken nicht gespeichert. Tipp nochmal.', 4000);
-    return false;
+  const c = ctx;
+  if (c.data.offline) return reconnect();
+  const lower = value < (c.data.done[id] || 0);
+  let ok;
+  try { ok = await saveDone(c.data, c.date, id, value); } catch (e) { renderLogin(e.message); return false; }
+  if (!ok) { toast('Kein Netz: Haken nicht gespeichert. Tipp nochmal.', 4000); return false; }
+  // Ganze Einheit: wird etwas aus der kurzen Version zurückgenommen, gilt die nicht mehr als geschafft
+  if (lower && !c.data.mini && c.data.done['day:mini'] && c.mode === 'training') {
+    try { const m = await api(`/day?date=${c.date}&mini=1`); if ((m.day.items || []).some((x) => x.id === id)) await saveDone(c.data, c.date, 'day:mini', 0); } catch { /* beim nächsten Mal */ }
   }
   // Kurze Version: ganzen Tag als geschafft melden, sobald alles abgehakt ist
   if (id !== 'day:mini' && c.data.mini && c.mode === 'training') {
@@ -280,20 +300,22 @@ function bindParts(it) {
     const st = steps[k];
     const n = Math.min(k + 1, full);
     vibrate(30);
+    const offline = ctx.data.offline;
     const p = save(it.id, n);
-    if (ctx.items[ctx.i] !== it) { await p; return; } // Übung wurde während des Timers gewechselt
+    if (offline || ctx.items[ctx.i] !== it) { await p; return; } // Übung wurde während des Timers gewechselt
     refreshParts(it);
+    const nx = steps[n];
+    if (n < full && st && st.pause) startPause(st, nx); // Pause läuft sofort, auch bei langsamem Netz
     const ok = await p;
     if (!here() || ctx.items[ctx.i] !== it) return;
-    if (!ok) return refreshParts(it);
-    if (n >= full) return afterExerciseDone(it);
-    const nx = steps[n];
-    if (st && st.pause) startTimer(st.pause, it.stretch ? 'Seite wechseln' : 'Pause', null, { kind: 'pause', next: `Gleich: ${nx.label}` });
-    else toast(`Jetzt: ${nx.label}`);
+    if (!ok) { stopTimer(); return refreshParts(it); }
+    if (n >= full) { if (isDone(it)) afterExerciseDone(it); return; }
+    if (!(st && st.pause)) toast(`Jetzt: ${nx.label}`);
   };
-  const doSet = (btn) => {
-    if (btn.disabled) return;
-    btn.disabled = true; setTimeout(() => { btn.disabled = false; }, 1200);
+  const startPause = (st, nx) => startTimer(st.pause, it.stretch ? 'Seite wechseln' : 'Pause', null, { kind: 'pause', next: `Gleich: ${nx.label}` });
+  const doSet = () => {
+    if (Date.now() < tapLock) return; // Doppel-Tipp zählt nur einmal
+    tapLock = Date.now() + 700;
     const k = doneVal(it);
     const st = steps[k];
     if (!st) return;
@@ -305,11 +327,11 @@ function bindParts(it) {
   app.querySelectorAll('.setb').forEach((b) => b.onclick = () => {
     const j = +b.dataset.set;
     const k = doneVal(it);
-    if (j === k) doSet(b);
+    if (j === k) doSet();
     else if (j > k) toast(`Erst: ${steps[k].label}`);
   });
   const act = (a) => app.querySelector(`[data-act="${a}"]`);
-  if (act('set')) act('set').onclick = (e) => doSet(e.currentTarget);
+  if (act('set')) act('set').onclick = doSet;
   if (act('tick')) act('tick').onclick = async () => { if (!(await save(it.id, 1))) return refreshParts(it); vibrate(15); afterExerciseDone(it); };
   if (act('untick')) act('untick').onclick = async () => { await save(it.id, 0); refreshParts(it); };
   if (act('next')) act('next').onclick = () => { const n = ctx.items.findIndex((x, j) => j !== ctx.i && !isDone(x)); go(n >= 0 ? n : ctx.i + 1); };
@@ -356,10 +378,37 @@ export function pickVideo(idx, it) {
       const k = `${it.exId}:${it.name}`;
       return { key: it.exId, v: idx[k] || null };
     }
+    const one = /einbeinig/i.test(it.doseText || '') && idx[`${it.exId}:einbeinig`]; // Stufe auf einem Bein, eigener Film
+    if (one) return { key: it.exId, v: one };
     return { key: it.exId, v: idx[it.exId] || null };
   }
   const k = it.station || it.lessonId;
   return { key: k, v: k ? idx[k] || null : null };
+}
+
+/** Wo sich die Übung heute vom Video unterscheidet: [Übung, Test auf Dosis + Gewicht + Name, Hinweis] */
+const VIDEO_HINTS = [
+  ['A2', /einbeinig.*Hantel/i, 'Im Video ohne Hantel. Du nimmst heute eine Hantel in die Hand auf der Seite vom Standbein.'],
+  ['A3', /Ausfallschritt mit Hanteln/i, 'Im Video ohne Hanteln. Bei dir hängen heute zwei Hanteln locker an den Armen.'],
+  ['A3', /Buch.*später|später.*Buch/i, 'Fang ohne Hanteln an, so wie im Video.'],
+  ['B1', /Augen zu/i, 'Heute schwerer als im Video: Augen zu oder auf einem Kissen. Stell dich neben eine Wand.'],
+  ['B4', /auf einem Bein/i, 'Heute stehst du dabei auf einem Bein.'],
+  ['B5', /auf dem Boden/i, 'Heute mit den Händen auf dem Boden, nicht erhöht.'],
+  ['N1', /halb tief/i, 'Heute nur halb so tief wie im Video.'],
+  ['N1', /Hantel/i, 'Heute mit einer Hantel in der Hand.'],
+  ['N2', /halben Strecke/i, 'Heute nur halb so weit wie im Video.'],
+  ['N2', /gekreuzt/i, 'Heute mit gekreuzten Armen vor der Brust.'],
+  ['N4', /halb tief/i, 'Heute nur halb so tief wie im Video.'],
+  ['N4', /Hantel/i, 'Heute mit einer Hantel vor der Brust.'],
+  ['N6', /halb strecken/i, 'Streck das Bein heute nur halb so weit wie im Video.'],
+  ['N6', /1 kg/i, 'Heute mit einer 1-kg-Hantel in jeder Hand.'],
+  ['N7', /Hände auf der Stufe/i, 'Heute mit den Händen auf der Stufe und nur halb tief.'],
+  ['N7', /Füße auf/i, 'Heute mit den Füßen auf der untersten Stufe.'],
+  ['N8', /Hand an der Wand/i, 'Halt dich heute mit einer Hand an der Wand fest.'],
+];
+function videoHint(it) {
+  const s = `${it.name} ${it.doseText || ''} ${it.weight || ''}`;
+  return VIDEO_HINTS.find(([id, re]) => id === it.exId && re.test(s))?.[2] || null;
 }
 
 /** Video aus public/videos/index.json – sonst Schritte als Liste */
@@ -373,7 +422,8 @@ async function mountMedia(it) {
   box.innerHTML = `<div class="video">
       <video playsinline muted loop preload="metadata" ${reduced() ? '' : 'autoplay'} ${v.poster ? `poster="${esc(videoUrl(v.poster))}"` : ''} src="${esc(videoUrl(v.src, `${key}.mp4`))}" aria-label="Video: ${esc(it.name)}"></video>
     </div>
-    <div class="v-row${chapters.length > 4 ? ' many' : ''}"><div class="v-ctrls"><button class="round" data-v="back" aria-label="5 Sekunden zurück">${icon('back5')}</button><button class="round" data-v="play" aria-label="Pause">${icon('pause')}</button></div>
+    ${videoHint(it) ? `<p class="v-hint"><b>Heute anders:</b> ${esc(videoHint(it).replace(/^Heute /, '').replace(/^./, (c) => c.toUpperCase()))}</p>` : ''}
+    <div class="v-row${chapters.length > 3 ? ' many' : ''}"><div class="v-ctrls"><button class="round" data-v="back" aria-label="5 Sekunden zurück">${icon('back5')}</button><button class="round" data-v="play" aria-label="Pause">${icon('pause')}</button></div>
     ${chapters.length ? `<div class="chapters" role="group" aria-label="Schritte im Video">${chapters.map((c, k) => `<button data-ch="${k}" class="${/fehler/i.test(c.label) ? 'wrong' : ''}"><i></i><span>${esc(c.label)}</span></button>`).join('')}</div>` : ''}</div>
     ${chapters.length ? `
     <p class="ch-text" aria-live="polite"></p>` : ''}`;
@@ -409,17 +459,18 @@ function askCoach(it) {
   openSheet(`<div class="sheet-body">
     <div class="sheet-kicker">${icon('coach')}Frage an den Coach</div>
     <label class="f" for="ask-text">Deine Frage zu „${esc(it.name)}“</label>
-    <textarea class="in" id="ask-text" name="frage" rows="4" autocomplete="off">Übung ${n} (${esc(it.name)}): </textarea>
+    <textarea class="in" id="ask-text" name="frage" rows="4" autocomplete="off" placeholder="Schreib hier deine Frage …"></textarea>
     <button class="btn primary block" id="ask-send">Frage senden</button>
     <p class="small muted" id="ask-reply" aria-live="polite">${esc(replyPromise())}</p>
   </div>`, {
     label: 'Frage an den Coach',
     onBind: (el) => {
       const ta = el.querySelector('#ask-text');
-      setTimeout(() => { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }, 60);
+      setTimeout(() => { ta.focus(); }, 60);
       el.querySelector('#ask-send').onclick = async (ev) => {
-        const text = ta.value.trim();
-        if (text.length < 12) return toast('Schreib noch kurz deine Frage dazu.');
+        const q = ta.value.trim();
+        if (q.length < 3) { ta.focus(); return toast('Schreib noch kurz deine Frage dazu.'); }
+        const text = `Übung ${n} (${it.name}): ${q}`;
         ev.target.disabled = true; ev.target.textContent = 'Sende …';
         try {
           const r = await api('/note', { method: 'POST', body: { date: today(), text } });

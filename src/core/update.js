@@ -31,7 +31,14 @@ export function softRefresh({ vordergrund = false } = {}) {
   else if (vordergrund && (h === 'coach' || h.startsWith('kalender'))) route(); // Coach/Kalender nur beim Zurückkehren in die App neu laden
 }
 
+/** Netz ist zurück: Offline-Ansicht durch den echten Stand ersetzen. */
+function backOnline() {
+  if (!state.data?.offline || timerRunning() || document.querySelector('.sheet-wrap') || document.getElementById('cn-text')?.value) return;
+  if (/^(heute|tag|training|dehnen|check)/.test(page())) { state.data = null; route(); }
+}
+
 export function startAutoUpdate() {
+  window.addEventListener('online', () => setTimeout(backOnline, 800));
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState !== 'visible') return;
     // Nach Mitternacht oder Rückkehr: auf heute springen

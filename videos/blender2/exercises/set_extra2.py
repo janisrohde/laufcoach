@@ -86,12 +86,12 @@ std('xh3', ('Brücke', 'mit Marschieren'), ['Auf den Rücken legen, Füße aufst
     [(0, (2.2, -1.3, 1.3), (0, .05, .28), 36), (3, (2.6, -.45, 1.0), (0, .05, .30), 36), (18.5, (2.6, -.45, 1.0), (0, .05, .30), 36)], 11.3, 14.9, 18.5, zoom=1.12, look=[.5, 2.6, 4.4, 7, 13.5], setup=lambda c: mat_(.05, 2.0, .8), err=[(12.3, 14.5, ['spine', 'hips'])],
     line=[(8.6, 10.8, ['neck', 'P', 'kneeL'], 'g', None, 0, 0)], arrow=[(3.2, 4.8, 'kneeR', 'g', -90, 0, 0, -130, 0)], ring=[(12.6, 14.4, 'kreuz', 'r', None, 0, 0, 65)], x=[(13.1, 14.5, 'chest', 100, -210)])
 
-bl = S(u, wL=(.07, .16, .255), wR=(-.07, .13, .255), eLR=(1, .4, -.2), hL=(-1, -.1, 0), hR=(1, -.1, 0), pLR=(0, 0, -1), hLR=None) if False else S(u, wL=(.15, .17, .27), wR=(-.15, .17, .27), eLR=(1, .3, -.15), hL=(-1, -.35, -.12), hR=(1, -.35, -.12), pLR=(0, 0, -1))
+bl = S(u, wL=(.15, .17, .208), wR=(-.15, .17, .208), eLR=(1, .3, -.15), hL=(-1, -.35, -.02), hR=(1, -.35, -.02), pLR=(0, 0, -1))
 
 
 def atem(s, st):
     x = (s - 3.2) % 7.0 if s > 3.2 else 6.9; e = ease(x / 3) if x < 3 else 1 - ease((x - 3) / 3.8)
-    return S(st, BELLY=e, wL=(.15, .17, .27 + .030 * e), wR=(-.15, .17, .27 + .030 * e))
+    return S(st, BELLY=e, wL=(.15, .17, .208 + .030 * e), wR=(-.15, .17, .208 + .030 * e))
 
 
 EX['fp44'] = dict(zoom=1.15, sec=17.2, belly=True, title=('Bauchatmung', '2 Minuten'), look=[1.5, 6.2, 9.8, 13.2], setup=lambda c: mat_(.05, 2.0, .8), mod=atem, keys=[(0, bl), (17.2, bl)],

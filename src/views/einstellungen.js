@@ -1,5 +1,5 @@
 // Einstellungen: Benachrichtigungen, Schlaf-Link, FP-Woche, Läufe, Abmelden
-import { api, AuthError, setToken } from '../api.js';
+import { api, AuthError, clearLocal } from '../api.js';
 import { planWeek, expectedFpWeek } from '../../shared/plan.js';
 import { app, state, esc, today, dm, timeOf, berlinDay } from '../core/state.js';
 import { nav, toast, spinner } from '../core/ui.js';
@@ -20,7 +20,7 @@ export async function renderSettings() {
   app.innerHTML = `<main class="page" id="main">${subHead('Einstellungen')}
     <section class="card"><h2>Nachrichten</h2>
       <p><b>${pushText}</b>${ps.lastOk ? `. Zuletzt zugestellt: ${when(ps.lastOk.at)}` : ''}</p>
-      ${s.push && ps.errorText ? `<div class="hint"><p>${esc(ps.errorText)} (${when(ps.lastError.at)})</p></div>` : ''}
+      ${s.push && ps.errorText && pst !== 'install' ? `<div class="hint"><p>${esc(ps.errorText)} (${when(ps.lastError.at)})</p></div>` : ''}
       ${pst === 'denied' ? '<p class="small">iPhone-Einstellungen, dann Mitteilungen, dann Laufcoach, dann „Mitteilungen erlauben“.</p>' : ''}
       ${!isStandalone() ? '<ol class="steps small"><li>In Safari unten auf <b>Teilen</b> (Quadrat mit Pfeil).</li><li><b>Zum Home-Bildschirm</b> → Hinzufügen.</li><li>Die App <b>vom Home-Bildschirm</b> öffnen.</li><li>Hier auf „Nachrichten einschalten“ tippen.</li></ol>' : ''}
       <div class="row"><button class="btn ${pushText === 'An' ? '' : 'primary'}" id="allow">${pushText === 'An' ? 'Neu anmelden' : 'Nachrichten einschalten'}</button><button class="btn" id="test">Test senden</button></div>
@@ -56,8 +56,9 @@ export async function renderSettings() {
   };
   app.querySelector('#test').onclick = async () => { try { const r = await api('/push/test', { method: 'POST' }); toast(r.sent ? 'Gesendet. Sie kommt gleich an.' : r.error, 5000); if (!r.sent) renderSettings(); } catch (e) { toast(e.message); } };
   app.querySelector('#push').onchange = (e) => saveS({ push: e.target.checked });
-  app.querySelector('#mw').onchange = (e) => saveS({ morningWeek: e.target.value });
-  app.querySelector('#me').onchange = (e) => saveS({ morningWeekend: e.target.value });
+  for (const [id, key] of [['#mw', 'morningWeek'], ['#me', 'morningWeekend']]) {
+    app.querySelector(id).onchange = (e) => { if (e.target.value) { s[key] = e.target.value; saveS({ [key]: e.target.value }); } else { e.target.value = s[key]; toast('Bitte eine Uhrzeit wählen.'); } };
+  }
   app.querySelector('#fp').onchange = (e) => { state.data = null; saveS({ fpFree: +e.target.value }); };
   app.querySelector('#lsave').onclick = () => {
     const id = app.querySelector('#lid').value.trim(); const u = app.querySelector('#lurl').value.trim();
@@ -65,5 +66,5 @@ export async function renderSettings() {
     saveS({ fpLinks: { ...(s.fpLinks || {}), [id]: u } });
   };
   app.querySelector('#onb').onclick = () => renderOnboarding(0);
-  app.querySelector('#logout').onclick = () => { if (confirm('Wirklich abmelden? Du brauchst dann wieder den Zugangscode.')) { setToken(null); renderLogin(); } };
+  app.querySelector('#logout').onclick = () => { if (confirm('Wirklich abmelden? Du brauchst dann wieder den Zugangscode.')) { clearLocal(); renderLogin(); } };
 }

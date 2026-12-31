@@ -18,9 +18,9 @@ export async function renderReport() {
   app.innerHTML = `<main class="page" id="main">${subHead(`Wochenbericht${r.week >= 1 && r.week <= 24 ? ` · Woche ${r.week > 12 ? r.week - 12 : r.week}` : ''}`)}
     <section class="tiles">
       ${tile('Erledigt', `${r.done}<small>von ${r.planned}</small>`)}
-      ${tile('Kilometer', r.km)}
+      ${tile('Kilometer', String(r.km ?? 0).replace('.', ','))}
       ${tile('Ø-Puls locker', r.easyHr ?? '–')}
-      ${tile('Längster Lauf', `${r.longest || '–'}<small>km</small>`)}
+      ${tile('Längster Lauf', `${String(r.longest || '–').replace('.', ',')}<small>km</small>`)}
     </section>
     <section class="card"><div class="label">Morgen-Check Mo–So</div>
       <div class="amp">${(r.ampel || []).map((a, i) => { const [c, l] = AMP[a] || AMP['–']; return `<div><i class="dot big ${c}" aria-hidden="true"></i><small>${WD[i] || ''}</small><span class="sr">${l}</span></div>`; }).join('')}</div></section>

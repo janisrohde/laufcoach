@@ -109,13 +109,13 @@ teil('huefte', ('Hüfte vorne', 'mit dem Tennisball'), [(0, 'Aufbau', 'Auf den B
 def bhi(str_): k = .085 + .40 * str_; return S(sitz, up=(0, -.08, 1), hup=(0, 0, 1), P=(0, .02, .572), aR=(-.10, -.42 - .36 * str_, .10 + .42 * str_), kR=(0, -.4, 1), nR=(0, str_, 1 - .7 * str_), fR=(0, -1, .9 * str_), cLR=(.06, .08, -.50))
 
 
-def bhf(s, st, J, c): p = J['hipR'].lerp(J['kneeR'], .62); c['b'].location = (p.x, p.y, .483)
+def bhf(s, st, J, c): p = J['hipR'].lerp(J['kneeR'], .46); c['b'].location = (p.x, p.y, .483)
 
 
 teil('beinhinten', ('Oberschenkel hinten', 'mit dem Ball'), [(0, 'Aufbau', 'Auf einen Stuhl setzen, Ball unter den hinteren Oberschenkel.'), (3.2, 'Strecken', 'Das Bein langsam strecken und beugen.'), (9.8, 'Weiter', 'Den Ball etwas verschieben und wiederholen. Je Bein 1 min.')],
     [(.6, 2.8, 'Ball unter den *Oberschenkel*', 'c'), (3.2, 6.3, 'Bein langsam *strecken*', 'g'), (6.3, 9.5, 'Und wieder *beugen*', 'g'), (9.9, 15.5, 'Ball *verschieben* · wiederholen', 'c')],
     [(0, bhi(0)), (3.2, bhi(0)), (5.6, bhi(1)), (6.4, bhi(1)), (8.8, bhi(0)), (9.9, bhi(0)), (12, bhi(1)), (12.8, bhi(1)), (15.2, bhi(0)), (15.5, bhi(0))], [(0, (-2.3, -1.6, 1.25), (0, -.15, .62), 38), (3, (-2.2, -.9, .95), (0, -.2, .55), 40), (15.5, (-2.2, -.9, .95), (0, -.2, .55), 40)], 15.5,
-    look=[1.5, 6, 9, 12.4], setup=lambda c: (chair(0, .06), c.update(b=ball())), frame=bhf, ring=[(3.4, 6, 'bp', 'g', None, 0, 0, 50)], anchors={'bp': lambda J: J['hipR'].lerp(J['kneeR'], .62) + V((0, 0, -.07))})
+    look=[1.5, 6, 9, 12.4], setup=lambda c: (chair(0, .06), c.update(b=ball())), frame=bhf, ring=[(3.4, 6, 'bp', 'g', None, 0, 0, 50)], anchors={'bp': lambda J: J['hipR'].lerp(J['kneeR'], .46) + V((0, 0, -.07))})
 
 # ---------- Wade dehnen ----------
 WY = -.70
@@ -157,16 +157,16 @@ EX['fp47'] = dict(sec=17.5, title=('Schulterblätter', 'an der Wand'), ph=(10.8,
 
 # ---------- Beinrückseite dehnen ----------
 hh = dict(cLR=(.09, .12, -.34), oLR=(.9, -.6, -.2))
-e0 = S(P=(0, .06, .915), aL=(.10, .07, .085), aR=(-.10, -.25, .085), bR=-20, **hh)
+e0 = S(P=(0, .06, .872), aL=(.10, .10, .085), aR=(-.10, -.34, .10), bR=-24, **hh)  # vorderes Bein bleibt gestreckt, hinten leicht gebeugt
 def vor(a, rund=0):
     r = math.radians(a); u = (0, -math.sin(r), math.cos(r)); f = (0, -math.cos(r), -math.sin(r)); r2 = math.radians(a + 45 * rund)
-    return S(e0, P=(0, .06 + .0024 * a, .915 - .0022 * a), up=u, fr=f, cup=(0, -math.sin(r2), math.cos(r2)), cfr=(0, -math.cos(r2), -math.sin(r2)), hup=(0, -math.sin(r2 + rund * .5), math.cos(r2 + rund * .5)), hfr=(0, -math.cos(r2 + rund * .5), -math.sin(r2 + rund * .5)))
+    return S(e0, P=(0, .06 + .0024 * a, .872 - .0016 * a), up=u, fr=f, cup=(0, -math.sin(r2), math.cos(r2)), cfr=(0, -math.cos(r2), -math.sin(r2)), hup=(0, -math.sin(r2 + rund * .5), math.cos(r2 + rund * .5)), hfr=(0, -math.cos(r2 + rund * .5), -math.sin(r2 + rund * .5)))
 
 
 e1, ef = vor(48), vor(30, 1)
 EC = (-2.8, -.3, 1.1), (0, -.08, .78), 40
 EX['fp49'] = dict(sec=17.5, title=('Beinrückseite', 'dehnen'), ph=(10.8, 14.4), look=[1.5, 6, 13, 16.5], setup=lambda c: None, keys=[(0, e0), (3, e0), (5, e1), (11, e1), (12.1, ef), (13.8, ef), (14.6, e0), (16.4, e1), (17.5, e1)],
     cams=[(0, (-2.3, -1.7, 1.25), (0, -.08, .82), 38), (2.8, *EC), (17.5, *EC)], err=[(11.7, 14, ['spine', 'chest', 'neck'])],
-    cap=[(.6, 2.8, 'Ein Bein *gestreckt* auf die Ferse', 'c'), (3, 5.4, 'Aus der *Hüfte* nach vorn', 'g'), (5.4, 8, 'Rücken bleibt *gerade*', 'g'), (8, 10.5, 'Je Bein *1 Minute* · atmen', 'c'), (10.8, 14.1, 'Rücken *rund* · wippen', 'r'), (14.4, 17.5, 'Nur *angenehm* ziehen', 'g')],
+    cap=[(.6, 2.8, 'Ein Bein *gestreckt* auf die Ferse', 'c'), (3, 5.4, 'Aus der *Hüfte* nach vorn', 'g'), (5.4, 8, 'Rücken bleibt *gerade*', 'g'), (8, 10.5, 'Ruhig *atmen* · dann das andere Bein', 'c'), (10.8, 14.1, 'Rücken *rund* · wippen', 'r'), (14.4, 17.5, 'Nur *angenehm* ziehen', 'g')],
     line=[(5.2, 8, ['neck', 'P'], 'g', None, 0, 0)], ring=[(8.2, 10.4, 'hamR', 'g', 'HIER ZIEHT ES', -40, 210, 60)], x=[(12.6, 14, 'chest', 60, -230)],
     kap=['Ein Bein gestreckt vor dich auf die Ferse stellen.', 'Mit geradem Rücken aus der Hüfte nach vorn beugen. Ruhig atmen, je Bein 1 min.', 'Nicht wippen und den Rücken nicht rund machen.', 'Nur angenehm ziehen lassen. Dann das andere Bein.'])

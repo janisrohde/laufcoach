@@ -24,7 +24,8 @@ function keys() {
 }
 
 test('jede Übung und jede Variante hat ein Video', () => {
-  expect(keys().filter((k) => !idx[k])).toEqual([]);
+  // „Brücke langsam“ (Wirbel für Wirbel) geht anders als das Brücken-Video: dafür zeigt die App die Schritte als Liste
+  expect(keys().filter((k) => !idx[k])).toEqual(['A4:Brücke langsam']);
 });
 
 test('Video, Vorschaubild und Kapitel sind da', () => {

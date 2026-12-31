@@ -48,7 +48,7 @@ export function daySchedule({ date, settings, day, caps = {}, stretch = false })
   const morning = weekend ? settings.morningWeekend : settings.morningWeek;
   const time = (k) => n.times[k] || KINDS[k].time;
   const list = [];
-  const add = (k, at) => { if (!n.off.includes(k)) list.push({ kind: k, at: minutes(at) }); };
+  const add = (k, at) => { if (!n.off.includes(k)) list.push({ kind: k, at: Math.min(minutes(at), 23 * 60 + 40) }); }; // später käme sie erst nach Mitternacht
   add('morning', morning);
   // Samstags nicht früher wecken: Kapseln kommen dann mit der Morgen-Nachricht
   if (caps.am && wd !== 0) add('capsAM', weekend && time('capsAM') < morning ? morning : time('capsAM'));

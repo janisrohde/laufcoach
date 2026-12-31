@@ -30,7 +30,7 @@ export function route() {
   if (base === 'tag' || base === 'heute') {
     if (a !== undefined) { state.date = isDate(a) ? a : today(); state.mini = isMini(state.date); return renderToday(); }
   }
-  if (base === 'lauf') { if (isDate(a)) state.date = a; state.data = null; return renderRunForm(); }
+  if (base === 'lauf') { if (isDate(a)) state.date = a; state.data = null; return renderRunForm(/^\d+$/.test(b || '') ? +b : null); }
   if (base === 'training') state.mini = isMini(isDate(a) ? a : today());
   if (base === 'training') return renderTraining(isDate(a) ? a : today(), b !== undefined && /^\d+$/.test(b) ? +b : null);
   if (base === 'dehnen') { state.mini = isMini(isDate(a) ? a : today()); return renderTraining(isDate(a) ? a : today(), b !== undefined && /^\d+$/.test(b) ? +b : null, 'dehnen'); }

@@ -31,7 +31,7 @@ const IC = {
   help: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.01"/>',
   settings: '<path d="M4 7h10M18 7h2M4 17h3M11 17h9"/><circle cx="16" cy="7" r="2.2"/><circle cx="9" cy="17" r="2.2"/>',
   pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
-  undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/>',
+  undo: '<path d="M9 5L4 10l5 5"/><path d="M4 10h10a5 5 0 0 1 0 10h-3"/>',
   chevron: '<path d="M6 9l6 6 6-6"/>',
   kapseln: '<path d="M13.8 4.6a4 4 0 0 1 5.6 5.6l-9.2 9.2a4 4 0 0 1-5.6-5.6z"/><path d="M9.2 9.2l5.6 5.6"/>',
   bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>',
@@ -59,7 +59,7 @@ export function toast(msg, ms = 2600) {
   if (!live) { live = document.createElement('div'); live.id = 'toasts'; live.setAttribute('aria-live', 'polite'); document.body.appendChild(live); }
   const t = document.createElement('div');
   t.className = 'toast'; t.textContent = msg;
-  live.appendChild(t);
+  live.replaceChildren(t); // neue Meldung ersetzt die alte
   setTimeout(() => t.remove(), ms);
 }
 

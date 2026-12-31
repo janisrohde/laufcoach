@@ -12,6 +12,9 @@ export function setToken(t) {
   try { if (t) localStorage.setItem(TOKEN_KEY, t); else localStorage.removeItem(TOKEN_KEY); } catch { /* egal */ }
 }
 
+/** Beim Abmelden auch den gemerkten Tages-Stand löschen. */
+export function clearLocal() { setToken(null); try { localStorage.removeItem('laufcoach_days'); } catch { /* egal */ } }
+
 export class AuthError extends Error {}
 
 export async function api(path, { method = 'GET', body } = {}) {
@@ -23,6 +26,7 @@ export async function api(path, { method = 'GET', body } = {}) {
   let res;
   // Haken und Lesen dürfen einmal wiederholt werden (doppelt senden schadet nicht)
   try { res = await send().catch((e) => { if (method !== 'GET' && path !== '/done') throw e; return new Promise((ok) => { setTimeout(ok, 900); }).then(send); }); } catch { throw new Error('Kein Netz. Bitte gleich nochmal versuchen'); }
+  const fresh = res.headers.get('X-Token'); if (fresh && getToken()) setToken(fresh); // Anmeldung verlängert sich von allein
   const data = await res.json().catch(() => ({}));
   if (res.status === 401 && path.startsWith('/coach/')) throw new Error(data.error || 'Fehler 401'); // Coach-Pfade melden nie ab
   if (res.status === 401 && path !== '/auth') { setToken(null); throw new AuthError('Bitte neu anmelden.'); }
