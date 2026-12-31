@@ -24,3 +24,6 @@ Wenn Janis das schreibt, ohne Nachfrage komplett umsetzen:
 
 ## ⭐ NEUER AUFTRAG (18.12.2026): Remake
 Wenn Janis „Remake starten“ oder „weiter mit dem Remake“ schreibt: `AUFTRAG-REMAKE.md` lesen und komplett ausführen (Stand in `remake/FORTSCHRITT-REMAKE.md`). Skizzen in `remake/skizzen/`.
+
+## Neujahr 2027 (31.12.2026): Claudes Teil erledigt und online
+Offen sind nur Janis’ Schritte und danach Uhr, iPhone und eigenes Dehn-Video. Bei „weiter“: Liste „NUR JANIS“ am Ende von `remake/FORTSCHRITT-NEUJAHR.md` durchgehen. Auftrag: `AUFTRAG-NEUJAHR-2027.md`. Stand in `remake/FORTSCHRITT-NEUJAHR.md`. Ältere Aufträge oben sind erledigt.
