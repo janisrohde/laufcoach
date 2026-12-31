@@ -126,6 +126,8 @@ export function planChange(body, ctx) {
     const orig = getDay(d, { shifts, overrides: manualOverrides(manual.filter((m) => m.field !== 'workout'), d) }).workout;
     const o = PLAN.workouts[orig]; const w = PLAN.workouts[body.workout];
     if (o && w.kind !== 'easy' && (w.kind !== o.kind || (w.km || 0) > (o.km || 0))) return refuse(`„${body.workout}“ wäre mehr als geplant (geplant: ${orig}). Erlaubt ist nur gleich viel oder leichter.`);
+    // Leichte Woche bleibt leicht, ein Test nur dort, wo er geplant ist
+    if (o && w.kind === 'tempo' && body.workout !== orig && body.workout !== 'Di Steigerungen' && (day.easy || orig === 'Di Steigerungen' || w.test === '5k')) return refuse(`„${body.workout}“ wäre härter als geplant (geplant: ${orig}). ${day.easy ? 'Diese Woche ist leicht. ' : ''}Erlaubt ist nur gleich viel oder leichter.`);
     if (day.workout === body.workout) return refuse(`Am ${fmt(d)} ist „${body.workout}“ schon geplant.`);
     const c = { ...descr(day), workout: body.workout };
     const problems = checkSafety(baseAfter({ [d]: c }), [d]);
@@ -196,7 +198,7 @@ export function planChange(body, ctx) {
   const next = addDays(to, 1);
   if (next >= today && !isPaused(next)) {
     const dn = contentAt(next);
-    if (dn.type === 'run' && HARD.includes(PLAN.workouts[dn.workout]?.kind) && !manual.some((m) => m.date === next && m.field === 'workout')) {
+    if (dn.type === 'run' && HARD.includes(PLAN.workouts[dn.workout]?.kind)) {
       ops.push(op(next, 'workout', 'Locker (frei)', `Coach: Tag nach der Krankheit, nur locker statt ${dn.workout}.`));
       applied.push(`${fmt(next)}: ${dn.workout} → Locker (frei) (kein harter Lauf direkt nach Krankheit)`);
     }

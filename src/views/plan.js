@@ -13,8 +13,8 @@ export function renderPlan() {
   const b = PLAN.block2;
   const part = (title, sub, body, open) => `<details class="card" ${open ? 'open' : ''}><summary><b>${title}</b><br><span class="small muted">${sub}</span></summary>${body}</details>`;
   app.innerHTML = `<main class="page" id="main">${subHead('Dein Plan')}
+    <p class="aside">Mo Ruhetag, Lockern und Dehnen · Mi Kraft A · Fr Kraft B · Sa Ruhetag und Dehnen. Der lange Lauf kann kürzer sein als hier: Er wächst nur in kleinen Schritten mit dem, was du wirklich gelaufen bist.</p>
     ${part('Teil 1', '16. November bis 7. Februar', table(PLAN.weeks.filter((w) => w.n <= 12), 0), cur <= 12)}
     ${part('Teil 2', `8. Februar bis 2. Mai · ${esc(b.status)}`, `<p>${esc(b.goal)} Willst du etwas anders haben? Schreib es dem Coach.</p>${table(PLAN.weeks.filter((w) => w.n > 12), 12)}<ul>${b.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul>`, cur > 12)}
-    <p class="aside">Mo Ruhetag, Lockern und Dehnen · Mi Kraft A · Fr Kraft B · Sa Ruhetag und Dehnen. Der lange Lauf kann kürzer sein als hier: Er wächst nur in kleinen Schritten mit dem, was du wirklich gelaufen bist.</p>
   </main>`;
 }

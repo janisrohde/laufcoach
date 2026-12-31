@@ -38,10 +38,11 @@ export function dayStats(day) {
     const txt = [...(w.steps || []), w.summary || ''].join(' ');
     const hr = txt.match(/Puls (\d{3}–\d{3})/);
     const pace = txt.match(/Tempo (\d:\d{2}–\d:\d{2})/);
-    if (hr) out.push({ label: 'HF', value: hr[1] });
+    if (/Berg/.test(day.workout)) out.push({ label: 'Tempo', value: 'zügig' });
+    else if (hr) out.push({ label: 'Puls', value: hr[1] });
     if (pace) out.push({ label: 'Tempo', value: pace[1], unit: '/km' });
-    if (!hr && !pace) out.push({ label: 'HF', value: '145–162' });
-    const km = w.km ? String(w.km) : (w.summary || '').match(/(\d+(?:–\d+)?) km/)?.[1];
+    if (!hr && !pace && !/Berg/.test(day.workout)) out.push({ label: 'Puls', value: '145–162' });
+    const km = w.km ? String(w.km).replace('.', ',') : (w.summary || '').match(/(\d+(?:–\d+)?) km/)?.[1];
     if (km) out.push({ label: 'Strecke', value: km, unit: 'km', pre: w.km ? '' : 'ca.' });
     if (day.minutes) out.push({ label: 'Dauer', value: String(day.minutes), unit: 'min', pre: 'ca.' });
   } else if (day.type === 'strength') {
@@ -77,7 +78,7 @@ async function monthFallback(m) {
   for (let d = first; d.slice(0, 7) === m; d = addDays(d, 1)) {
     const day = getDay(d);
     const s = Object.fromEntries(dayStats(day).map((x) => [x.label, x.value]));
-    days.push({ date: d, weekday: day.weekday, type: day.type, letter: letterOf(day.type), title: day.title, hr: s.HF || null, km: s.Strecke || null, minutes: day.minutes || null, exercises: day.type === 'strength' ? +s['Übungen'] : null, done: false, sick: false, today: d === t, past: d < t });
+    days.push({ date: d, weekday: day.weekday, type: day.type, letter: letterOf(day.type), title: day.title, hr: s.Puls || null, km: s.Strecke || null, minutes: day.minutes || null, exercises: day.type === 'strength' ? +s['Übungen'] : null, done: false, sick: false, today: d === t, past: d < t });
   }
   // Erledigt-Status aus der bestehenden Wochen-Schnittstelle (wenn online)
   let known = false;

@@ -108,7 +108,15 @@ function pickNewDose(ex, week, shift, level1) {
   const now = pickDose(ex, week);
   if (!now || !shift) return now;
   if (light(now) && shift > 0) return now;
+  if (light(now)) return now; // leichte Woche ist schon die leichte Dosis
   const i = Math.max(0, real.filter((d) => d.from <= week).length - 1);
+  if (shift < 0) {
+    // so weit zurück, bis es wirklich leichter ist: weniger Gewicht oder höchstens gleich viele Wiederholungen
+    const kg = (d) => { const m = /(\d+) × (\d+) kg/.exec(d.weight || ''); return m ? m[1] * m[2] : 0; };
+    const vol = (d) => { const m = /(\d+)×(\d+)/.exec(d.text); return m ? m[1] * m[2] : 0; };
+    for (let k = i - 1; k >= 0; k--) if (kg(real[k]) < kg(now) || (kg(real[k]) === kg(now) && vol(real[k]) <= vol(now))) return real[k];
+    return real[0];
+  }
   return real[Math.max(0, Math.min(real.length - 1, i + Math.sign(shift)))];
 }
 
@@ -139,6 +147,8 @@ function buildExercise(ex, week, ctx, prefix) {
     hold: dose.holds ? dose.holds[0] : dose.hold || null,
     holds: dose.holds || null,
     weight: dose.weight || 'ohne Gewicht',
+    tip: dose.tip || null,
+    sides: ex.sides || null,
     reps: dose.reps || null,
     easier: v.easier || ex.easier || null,
     careful: v.careful || ex.careful || null,
@@ -192,6 +202,8 @@ export function strengthSession(key, week, ctx = {}) {
     const it = buildExercise(ex, week, c, prefix);
     if (!it) return null;
     if (sets && it.sets > sets) { it.sets = sets; it.doseText = setCountText(it.doseText, sets); }
+    // Leichte Wochen ab Woche 12: höchstens 2 Sätze, auch bei Wade und Schienbein
+    if (week >= 12 && weekInfo(week).easy && it.sets > 2) { it.sets = 2; it.doseText = setCountText(it.doseText, 2); }
     if (insteadOf) it.swapNote = `Diese Übung machst du statt „${NEW_EX[insteadOf].name}“.`;
     if (fresh) it.fresh = PLAN.rotation.newLabel;
     return it;
@@ -490,10 +502,7 @@ function getDayBase(date, ctx = {}) {
     return { ...base, type: 'rest', title: 'Krank: heute Pause', minutes: 0, plannedWorkout: workout, note: 'Heute kein Training. Ausruhen, trinken, schlafen. Bei Fieber sag deinen Eltern Bescheid.', items: [], adjusted: true };
   }
   if (type === 'strength' && ov.pause) {
-    // Rot: nur Oberkörper und Rumpf
-    const s = strengthSession('B', Math.max(week, 0), { fpFree, level1: true, noJumps: true, exSwap: ov.exSwap });
-    const items = s.items.filter((it) => ['B0', 'B4', 'B5', 'B6', 'N6', 'N7'].includes(it.exId));
-    return { ...base, type: 'strength', strengthKey: 'B', title: 'Nur Oberkörper und Rumpf', minutes: 20, note: 'Deine Beine haben heute Pause. Oberkörper und Bauch darfst du trainieren.', items, general: s.general, adjusted: true, hasMini: false };
+    return { ...base, type: 'strength', strengthKey: 'B', ...upperBody(Math.max(week, 0), fpFree, ov), adjusted: true, hasMini: false };
   }
   if (type === 'run' && ov.pause) {
     return { ...base, type: 'rest', title: 'Heute kein Lauf – Pause', minutes: 0, plannedWorkout: workout, note: ov.runNote || 'Heute nicht laufen. Oberkörper und Bauch darfst du trainieren.', items: [], adjusted: true };
@@ -593,8 +602,14 @@ export function stretchFor(date, d, ov = {}) {
   const S = PLAN.stretch;
   const def = S?.sessions[String(weekday(date))];
   if (!def || date < S.from || d.week < 1 || ov.sick) return null;
+  // Gereizte Stellen nicht dehnen: Schienbein/Wade → keine Wade, Knie → keine Übung im Knien und nicht vorn am Oberschenkel
+  const sore = (ov.extras || []).map((e) => e.area);
+  const skip = [...(ov.bone || sore.some((a) => ['schienbein', 'wade', 'ferse'].includes(a)) ? ['D1', 'D2'] : []), ...(sore.includes('knie') ? ['D3', 'D5'] : [])];
+  const baseNote = d.type === 'fp' || d.type === 'rest' ? def.note : 'Dehn nach dem Training, nicht davor.';
+  const use = def.items.filter((x) => !skip.includes(x.id));
+  const left = use.length < def.items.length;
   let sec = S.warmupSec;
-  const items = def.items.map(({ id, hold, sets }) => {
+  const items = use.map(({ id, hold, sets }) => {
     const ex = S.exercises.find((e) => e.id === id);
     const list = [];
     for (let k = 1; k <= sets; k++) for (const side of ['rechts', 'links']) list.push({ side, set: k, label: `${side === 'rechts' ? 'Rechts' : 'Links'}${sets > 1 ? ` – Satz ${k}` : ''} – ${hold} s`, hold, pause: S.changeSec });
@@ -603,7 +618,14 @@ export function stretchFor(date, d, ov = {}) {
     sec += seconds;
     return { ...ex, id: `dehnen:${id}`, kind: 'exercise', exId: id, stretch: true, hold, sets, perSide: true, doseText: `${sets}× ${hold} s je Seite`, weight: 'ohne Gewicht', focus: [], setList: list, seconds };
   });
-  return { title: def.title, warmup: def.warmup, note: def.note, rules: S.rules, honest: S.honest, minutes: Math.ceil(sec / 60), items };
+  return { title: def.title, warmup: def.warmup, note: left ? `${baseNote} Eine Stelle hat zuletzt wehgetan, darum fehlen dort die Dehnungen.` : baseNote, rules: S.rules, honest: S.honest, minutes: Math.ceil(sec / 60), items };
+}
+
+/** Rot: nur Oberkörper und Rumpf */
+function upperBody(week, fpFree, ov) {
+  const s = strengthSession('B', week, { fpFree, level1: true, noJumps: true, exSwap: ov.exSwap });
+  const items = s.items.filter((it) => ['B0', 'B4', 'B5', 'B6', 'N6', 'N7'].includes(it.exId));
+  return { title: 'Nur Oberkörper und Rumpf', minutes: 20, note: 'Deine Beine haben heute Pause. Oberkörper und Bauch darfst du trainieren.', items, general: s.general };
 }
 
 function withSession(date, ctx = {}) {
@@ -611,6 +633,12 @@ function withSession(date, ctx = {}) {
   const ov = ctx.overrides || {};
   const add = ov.addSession;
   if (!add || ov.sick || d.type === 'before' || !PLAN.strength[add.key]) return d;
+  if (ov.pause) {
+    // Rot: auch bei verschobener Kraft haben die Beine Pause
+    if (d.type !== 'rest') return d;
+    const u = upperBody(Math.max(d.week, 0), d.fpFree, ov);
+    return { ...d, type: 'strength', strengthKey: 'B', ...u, adjusted: true, hasMini: false };
+  }
   const s = strengthSession(add.key, Math.max(d.week, 0), { fpFree: d.fpFree, probe: add.probe, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift, exSwap: ov.exSwap });
   const title = add.probe ? 'Kraft-A-Probe' : s.title;
   if (d.type === 'rest') {
@@ -635,7 +663,7 @@ export function getWeek(date, ctxFor = () => ({})) {
 /** Text für die Morgen-Benachrichtigung. */
 export function morningText(day) {
   if (day.type === 'run') return `Heute: ${day.workout} auf der Uhr starten 🏃`;
-  if (day.type === 'strength') return `Heute: ${day.title} – ${day.items.length} Übungen, ${day.minutes} min 💪`;
+  if (day.type === 'strength') return `Heute: ${day.title} – ${day.items.filter((i) => i.kind === 'exercise').length} Übungen, ${day.minutes} min 💪`;
   if (day.type === 'fp') return `Heute Ruhetag + ${day.fp?.minutes || 12} min Lockern`;
   if (day.type === 'before') return '';
   return 'Heute Ruhetag. Pause macht dich schneller.';

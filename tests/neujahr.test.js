@@ -1,11 +1,12 @@
 // Neujahr 2027: neue Übungen, Wechsel-System, Dehnen, Teil 2 des Plans
 import { describe, it, expect } from 'vitest';
 import { PLAN, getDay, strengthSession, addDays, weekday, weekLabel, workoutFor, runMinutes, LAST_WEEK } from '../shared/plan.js';
-import { adjust, exerciseSwaps } from '../shared/coach.js';
+import { adjust, exerciseSwaps, zonesFromVdot, vdot } from '../shared/coach.js';
 import { effectiveStructure } from '../shared/watch.js';
 import { watchName, workoutFit } from '../shared/fit.js';
 import { dayDone } from '../shared/month.js';
-import { exerciseIds, knownExId } from '../shared/extexts.js';
+import { exerciseIds, knownExId, applyExTexts } from '../shared/extexts.js';
+import { planChange } from '../shared/planchange.js';
 
 const ids = (k, w, c) => strengthSession(k, w, c).items.map((i) => i.exId);
 const fb = (id, list) => list.map(([date, value], i) => ({ id: i, date, ex_id: id, value }));
@@ -143,5 +144,51 @@ describe('Teil 2 des Plans', () => {
     expect(JSON.stringify(effectiveStructure(day.workout, o.watch))).toContain(o.watch.zones.schwelle.split('–')[0]);
     expect(workoutFor('Di Schwelle 3x8 min', { schwelle: '3:00–3:10' })).toBe(PLAN.workouts['Di Schwelle 3x8 min']);
     expect(workoutFor('Di Schwelle 3x6 min', o.watch.zones)).toBe(PLAN.workouts['Di Schwelle 3x6 min']);
+  });
+});
+
+describe('Fehler aus der Prüfung am 31.12.', () => {
+  const man = (date, value) => ({ date, field: 'workout', value, reason: 'Coach', created_at: '2027-02-01T10:00:00Z' });
+  it('gelb: Wunsch-Lauf vom Coach darf nicht härter machen, grün schon', () => {
+    const d = '2027-02-23'; const manual = [man(d, 'Di Schnell 5x2 min')];
+    const yellow = adjust(d, { manual, checks: [{ date: d, squat: 4, shin: 4, hop: 0 }], today: d });
+    expect(yellow.ampel).toBe('gelb'); expect(yellow.overrides.workout).toBe('Locker (frei)');
+    expect(adjust(d, { manual, checks: [{ date: d, squat: 0, shin: 0, hop: 0 }], today: d }).overrides.workout).toBe('Di Schnell 5x2 min');
+  });
+  it('rot + verschobene Kraft A: keine Beinübung', () => {
+    const day = getDay('2027-02-11', { overrides: { pause: true, moved: true, reasons: [], addSession: { key: 'A' } } });
+    expect(day.items.length).toBeGreaterThan(0);
+    expect(day.items.filter((i) => i.kind === 'exercise').every((i) => ['B0', 'B4', 'B5', 'B6', 'N6', 'N7'].includes(i.exId))).toBe(true);
+  });
+  it('Tempo-Werte nie mit 60 Sekunden', () => {
+    for (let t = 1080; t < 1800; t++) for (const v of Object.values(zonesFromVdot(vdot(t)))) expect(String(v)).not.toContain(':60');
+  });
+  it('„zu schwer“ ist nie schwerer, leichte Wochen bleiben leicht', () => {
+    const kg = (i) => { const m = /(\d+) × (\d+) kg/.exec(i.weight); return m ? m[1] * m[2] : 0; };
+    for (const e of PLAN.newExercises) for (let w = 9; w <= 24; w++) {
+      const f = (s) => strengthSession(e.session, w, { exShift: { [e.id]: s } }).items.find((i) => i.exId === e.id);
+      const a = f(0); if (!a) continue; const b = f(-1);
+      expect(kg(b), `${e.id} W${w}`).toBeLessThanOrEqual(kg(a));
+      if (PLAN.weeks[w - 1].easy) expect(b.doseText).toBe(a.doseText);
+    }
+  });
+  it('leichte Wochen ab 12: höchstens 2 Sätze', () => {
+    for (const w of [12, 16, 20, 24]) for (const k of ['A', 'B']) for (const i of strengthSession(k, w).items) expect(i.sets, `${k} ${w} ${i.exId}`).toBeLessThanOrEqual(2);
+  });
+  it('alter Coach-Text für zwei Beine erscheint nicht bei der Übung auf einem Bein', () => {
+    const tx = { B2: { start: 'BEIDE FÜSSE', updated: '2026-11-21T06:02:46.141Z' }, A6: { steps: ['Zieh hoch.', 'Nicht aufhören, bis es vorne am Schienbein brennt.'], name: 'Fußspitzen hoch an der Wand', updated: '2026-12-16T21:01:53Z' } };
+    expect(applyExTexts(getDay('2027-01-15'), tx).items.find((i) => i.exId === 'B2').start).not.toBe('BEIDE FÜSSE');
+    expect(applyExTexts(getDay('2026-11-27'), tx).items.find((i) => i.exId === 'B2').start).toBe('BEIDE FÜSSE');
+    const steps = applyExTexts(getDay('2027-01-13'), tx).items.find((i) => i.exId === 'A6').steps.join(' ');
+    expect(steps).not.toContain('Nicht aufhören'); expect(steps).toContain('sofort aufhören');
+  });
+  it('Dehnen lässt gereizte Stellen weg', () => {
+    const f = (o) => getDay('2027-01-09', { overrides: o }).stretch.items.map((i) => i.exId);
+    expect(f({ extras: [{ area: 'schienbein' }] })).toEqual(['D3', 'D4', 'D5', 'D6', 'D7']);
+    expect(f({ extras: [{ area: 'knie' }] })).toEqual(['D1', 'D2', 'D4', 'D6', 'D7']);
+  });
+  it('Coach darf eine leichte Woche nicht hart machen', () => {
+    const c = (workout) => planChange({ action: 'set_workout', date: '2027-03-02', workout }, { today: '2027-03-01', shifts: [], manual: [], notes: [] }).ok;
+    expect(c('Di Schwelle 2x12 min')).toBe(false); expect(c('Di Test 5 km')).toBe(false); expect(c('Locker (frei)')).toBe(true);
   });
 });

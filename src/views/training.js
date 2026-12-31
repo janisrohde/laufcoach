@@ -138,25 +138,26 @@ function renderShell() {
   const html = `<main class="page training" id="main">
     <header class="t-head">
       <a class="round" href="${backHref()}" aria-label="Zurück zu ${esc(dayLabel(ctx.date))}">${icon('left')}</a>
-      <span class="t-title">${esc(ctx.mode === 'dehnen' ? day.stretch.title : day.title)}</span>
+      <span class="t-title">${esc(ctx.mode === 'dehnen' ? day.stretch.title : day.title.replace(/^(Kraft [AB]) – .*/, '$1'))}</span>
       <span class="t-count"><b>${i + 1}</b>/${items.length}</span>
     </header>
     <div id="seg">${segHtml()}</div>
     ${ctx.data.offline ? `<div class="hint soft">${icon('info')}<p>Offline. Haken werden gerade nicht gespeichert.</p></div>` : ''}
     ${pend ? `<div class="card fbq"><p>Wie war <b>${esc(pend.name)}</b>?</p><div class="chips">${[['leicht', 'zu leicht'], ['ok', 'passt'], ['schwer', 'zu schwer']].map(([v, l]) => `<button class="chip" data-pfb="${v}">${l}</button>`).join('')}</div>${pend.isNew ? `<div class="chips">${THUMBS.map(([v, l]) => `<button class="chip" data-pthumb="${v}">${l}</button>`).join('')}</div>` : ''}</div>` : ''}
+    ${it.stretch && i === 0 && doneVal(it) === 0 ? `<div class="hint soft">${icon('info')}<p><b>Vorher:</b> ${esc(day.stretch.warmup)}</p></div>` : ''}
     <section class="ex-top">
       ${it.fresh ? `<span class="pill fresh">${esc(it.fresh)}</span>` : ''}
       ${it.extra ? `<span class="pill yellow">Extra · ${esc(AREA_NAMES[it.area] || '')}${it.level > 1 ? ` · Stufe ${it.level}` : ''}</span>` : ''}
       ${dose.big ? `<div class="dose"><span class="dose-big">${esc(dose.big)}</span>${dose.small ? `<span class="dose-small">${esc(dose.small)}</span>` : ''}</div>` : dose.small ? `<div class="dose"><span class="dose-mid">${esc(dose.small)}</span></div>` : ''}
       <h1 class="ex-name">${esc(it.name)}</h1>
-      ${dose.extra ? `<p class="sub">${esc(dose.extra)}</p>` : ''}
+      ${dose.extra ? `<p class="sub">${esc(dose.extra)}</p>` : ''}${it.tip ? `<p class="sub">${esc(it.tip)}</p>` : ''}
       <div class="chips-inline">${kg ? `<span class="pill">${esc(it.weight)}</span>` : ''}${it.kind === 'lesson' && it.tool ? `<span class="pill">${esc(it.tool)}</span>` : ''}${isDone(it) ? `<span class="pill green">${icon('check')}Erledigt</span>` : ''}</div>
     </section>
     <div id="media"></div>
     ${it.careful ? `<div class="hint">${icon('info')}<p>${esc(it.careful)}</p></div>` : ''}
     ${it.swapNote ? `<p class="aside">${esc(it.swapNote)}</p>` : ''}
-    ${it.stretch && i === 0 && doneVal(it) === 0 ? `<div class="hint soft">${icon('info')}<p><b>Vorher:</b> ${esc(day.stretch.warmup)}</p></div>` : ''}
     ${it.cue ? `<p class="cue">„${esc(it.cue)}“</p>` : ''}
+    ${it.sides ? `<p class="aside">${esc(it.sides)}</p>` : ''}
     <div id="sets">${setsHtml(it)}</div>
     <div id="howwrap">${howHtml(it, false)}</div>
     ${it.coachFixed ? `<p class="small muted">Erklärung vom Coach verbessert${typeof it.coachFixed === 'string' ? ` am ${+berlinDay(it.coachFixed).slice(8)}.${+berlinDay(it.coachFixed).slice(5, 7)}.` : ''}</p>` : ''}

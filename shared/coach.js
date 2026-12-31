@@ -126,8 +126,7 @@ function paceFor(vd, frac) {
   const vo2 = vd * frac;
   const a = 0.000104, b = 0.182258, c = -(vo2 + 4.6);
   const v = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a); // m/min
-  const secPerKm = 60000 / v;
-  return `${Math.floor(secPerKm / 60)}:${String(Math.round(secPerKm % 60)).padStart(2, '0')}`;
+  return fmtPace(60000 / v);
 }
 export function zonesFromVdot(vd) {
   return {
@@ -144,7 +143,8 @@ export const parseTime = (s) => {
   if (p.some(Number.isNaN)) return null;
   return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0];
 };
-const fmtPace = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+/** Erst runden, dann teilen: sonst wird aus 239,8 s „3:60“. */
+function fmtPace(sec) { const s = Math.round(sec); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; }
 
 /** Tempo-Werte aus dem letzten 5-km-Test: { schwelle, schnell } oder null. */
 function zonesFromTest(runs) {
@@ -466,6 +466,10 @@ export function adjust(date, data = {}) {
     }
   }
 
+  // Gelb, nach Krankheit oder langer Pause: Ein Wunsch-Lauf darf nur noch leichter machen, nie wieder härter
+  const mustEasy = !!ov.workout && kindOf(ov.workout) === 'easy' && ov.limitKm == null;
+  const tooHard = (w) => kindOf(w) !== 'easy' && (mustEasy || (ampel === 'gelb' && ov.limitKm != null && (PLAN.workouts[w]?.km || 99) > ov.limitKm));
+
   // ---------- Plan von Claude (Coach-Routine) ----------
   const isStrengthDay = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type === 'strength';
   for (const c of data.coachPlan || []) {
@@ -485,7 +489,7 @@ export function adjust(date, data = {}) {
     }
     if (c.date !== date) continue;
     if (c.kind === 'run') {
-      if (d.workout && PLAN.workouts[d.workout]) ov.workout = d.workout;
+      if (d.workout && PLAN.workouts[d.workout] && !tooHard(d.workout)) ov.workout = d.workout;
       if (d.runNote) ov.runNote = d.runNote;
       // Coach darf nur bei echtem Grund absagen, sonst wird es ein leichter Lauf
       if (d.pause && (hard || ov.pause)) ov.pause = true;
@@ -521,6 +525,7 @@ export function adjust(date, data = {}) {
   // Je Feld gilt nur der neueste Eintrag
   for (const m of manToday.filter((x, i) => !manToday.slice(i + 1).some((y) => y.field === x.field))) {
     if (m.field === 'workout') {
+      if (tooHard(m.value)) continue;
       ov.workout = m.value;
       if (ov.kmLimited) { ov.reasons = ov.reasons.filter((r) => r !== ov.kmLimited); if (kindOf(m.value) !== 'easy') { delete ov.runNote; if (ov.watch) delete ov.watch.maxKm; } }
     }
@@ -569,13 +574,14 @@ export function exerciseSwaps(date, data = {}) {
 /** Tat eine der Stellen in den letzten g.days Tagen mehr als g.maxPain weh? Ohne Angabe: keine Beschwerden annehmen. */
 function painIn(date, g, data) {
   const near = (d) => d <= date && diffDays(date, d) <= g.days;
+  const thigh = (t) => (/oberschenkel/i.test(t) ? ['oberschenkel'] : []);
   const hit = (areas) => areas.some((a) => g.areas.includes(a));
-  if ((data.runs || []).some((r) => near(r.date) && (r.pain ?? 0) > g.maxPain && hit([...String(r.pain_where || '').split(',').map((w) => w.trim()), ...parseNote(r.note || '').areas]))) return true;
+  if ((data.runs || []).some((r) => near(r.date) && (r.pain ?? 0) > g.maxPain && hit([...String(r.pain_where || '').split(',').map((w) => w.trim()), ...parseNote(r.note || '').areas, ...thigh(r.note || '')]))) return true;
   if ((data.checks || []).some((c) => near(c.date) && ((g.areas.includes('knie') && (c.squat ?? 0) > g.maxPain) || (g.areas.includes('schienbein') && ((c.shin ?? 0) > g.maxPain || c.bone))))) return true;
   if ((data.spotChecks || []).some((c) => near(c.date) && c.answer === 'schlimmer' && g.areas.includes(c.area))) return true;
   return (data.athleteNotes || []).some((n) => {
     const t = String(n.text || '');
-    if (!near(n.date) || !hit(parseNote(t).areas) || !/zwick|schmerz|weh|zieh|stech|stich/i.test(t) || /(nicht|nichts|kein\S*)\s+(mehr\s+)?(weh|schmerz|zwick)|wieder (gut|weg|okay)/i.test(t)) return false;
+    if (!near(n.date) || !hit([...parseNote(t).areas, ...thigh(t)]) || !/zwick|schmerz|weh|zieh|stech|stich/i.test(t) || /(nicht|nichts|kein\S*)\s+(mehr\s+)?(weh|schmerz|zwick)|wieder (gut|weg|okay)/i.test(t)) return false;
     const m = /(?<![\d,.])(\d|10)\s*(von|\/|aus)\s*10\b/i.exec(t);
     return !m || Number(m[1]) > g.maxPain;
   });

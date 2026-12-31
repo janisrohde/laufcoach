@@ -136,7 +136,7 @@
       "n": 17,
       "level": 3,
       "easy": false,
-      "tue": "Di Berg 6x40 s",
+      "tue": "Di Schnell 6x2 min",
       "thu": "Locker (frei)",
       "sun": "Lang 12 km"
     },
@@ -152,7 +152,7 @@
       "n": 19,
       "level": 3,
       "easy": false,
-      "tue": "Di Schnell 6x2 min",
+      "tue": "Di Berg 6x40 s",
       "thu": "Do Entdecker-Lauf",
       "sun": "Lang 12 km"
     },
@@ -1568,8 +1568,9 @@
             {
               "from": 9,
               "sets": 3,
-              "text": "3×15 beidbeinig, dann 1×7 kleine einbeinige Hüpfer je Bein (zusammen höchstens 60)",
-              "weight": "ohne Gewicht"
+              "text": "3×15 beidbeinig",
+              "weight": "ohne Gewicht",
+              "tip": "Nach dem letzten Satz: 7 kleine Hüpfer auf jedem Bein. Nur, wenn nichts wehtut."
             }
           ],
           "cue": "Klein, schnell, leise – wie ein Flummi.",
@@ -1749,7 +1750,7 @@
             {
               "from": 9,
               "sets": 3,
-              "text": "3×10 je Seite. Geht es sauber und leicht: je eine 2-kg-Hantel in jeder Hand.",
+              "text": "3×10 je Seite",
               "weight": "ohne Gewicht, später 2 × 2 kg",
               "perSide": true,
               "variant": {
@@ -1765,7 +1766,8 @@
                 "tool": "Dickes Buch oder Stufe",
                 "watch": "Das Knie vom Standbein zeigt zum zweiten Zeh. Der Po geht leicht nach hinten, wie beim Hinsetzen.",
                 "easier": "Zu schwer: dünneres Buch nehmen."
-              }
+              },
+              "tip": "Geht es sauber und leicht? Dann nimm in jede Hand eine 2-kg-Hantel."
             }
           ],
           "cue": "Knie zeigt zum zweiten Zeh.",
@@ -2139,7 +2141,7 @@
         {
           "id": "B2",
           "name": "Wadenheben mit krummen Knien",
-          "why": "Stärkt den tiefen Wadenmuskel. Das schützt das Schienbein.",
+          "why": "Macht den tiefen Wadenmuskel stark.",
           "start": "Lehn dich mit Po und Rücken an die Wand. Stell die Füße hüftbreit, eine Fußlänge vor die Wand. Beug die Knie leicht, wie beim Skifahren.",
           "steps": [
             "Drück dich hoch auf die Zehen.",
@@ -2147,7 +2149,7 @@
             "Halt oben 1 s.",
             "Senk die Fersen in 3 s ab."
           ],
-          "watch": "Die Knie bleiben die ganze Zeit gebeugt, auch oben. Du spürst es tief unten in der Wade. Ab Woche 9 auf einem Bein.",
+          "watch": "Die Knie bleiben die ganze Zeit gebeugt, auch oben. Du spürst es tief unten in der Wade.",
           "mistake": "Die Beine strecken sich beim Hochgehen.",
           "tool": "Wand",
           "focus": [
@@ -2172,7 +2174,17 @@
               "sets": 3,
               "text": "3×15 einbeinig",
               "weight": "ohne Gewicht",
-              "perSide": true
+              "perSide": true,
+              "variant": {
+                "start": "Lehn dich mit Po und Rücken an die Wand. Die Füße stehen eine Fußlänge vor der Wand. Beug die Knie leicht, wie beim Skifahren. Heb jetzt einen Fuß vom Boden ab.",
+                "steps": [
+                  "Drück dich auf einem Bein hoch auf die Zehen.",
+                  "Lass das Knie dabei gebeugt.",
+                  "Halt oben 1 s.",
+                  "Senk die Ferse in 3 s ab."
+                ],
+                "easier": "Zu schwer: auf beiden Beinen. Wade tut weh: nur halb hoch und 10 statt 15."
+              }
             }
           ],
           "cue": "Knie bleiben krumm, Fersen hoch.",
@@ -2252,7 +2264,7 @@
         {
           "id": "B4",
           "name": "Rudern",
-          "why": "Gute Haltung und lockere Schultern. Das hilft gegen das Schulter-Zwicken.",
+          "why": "Trainiert den oberen Rücken. Das hilft dir, gerade zu laufen.",
           "watch": "Die Schultern bleiben unten, weg von den Ohren.",
           "focus": [
             "schulter"
@@ -2321,7 +2333,7 @@
             {
               "from": 9,
               "sets": 3,
-              "text": "Rudern mit einem Arm am Band, 3×12 je Seite",
+              "text": "3×12 je Seite",
               "weight": "ohne Gewicht",
               "perSide": true,
               "fp": 9,
@@ -2343,7 +2355,7 @@
             {
               "from": 10,
               "sets": 3,
-              "text": "Rudern mit einem Arm am Band, auf einem Bein, 3×12 je Seite",
+              "text": "3×12 je Seite, auf einem Bein",
               "weight": "ohne Gewicht",
               "perSide": true,
               "fp": 10,
@@ -2610,7 +2622,7 @@
             {
               "from": 9,
               "sets": 3,
-              "text": "3 Runden à 40 s als FP Plank-Varianten, Seitstütz gestreckt",
+              "text": "3×40 s je Position, Seitstütz mit gestreckten Beinen",
               "hold": 40,
               "weight": "ohne Gewicht",
               "fp": 5,
@@ -4397,7 +4409,7 @@
       "steps": [
         "Kipp den Oberkörper ein kleines Stück nach vorn. Der Rücken bleibt gerade.",
         "Beug das vordere Knie und senk dich in 3 s ab.",
-        "Stopp, wenn das vordere Knie halb gebeugt ist. Tiefer erst ab Stufe 2.",
+        "Stopp, wenn das vordere Knie halb gebeugt ist.",
         "Drück dich mit der ganzen vorderen Fußsohle wieder hoch.",
         "Mach alle Wiederholungen, dann wechsel das Bein."
       ],
@@ -4413,65 +4425,107 @@
         {
           "from": 13,
           "sets": 2,
-          "text": "2×6 je Seite, halb tief, eine Hand an der Wand",
+          "text": "2×6 je Seite, halb tief",
           "weight": "ohne Gewicht",
           "perSide": true
         },
         {
           "from": 15,
           "sets": 3,
-          "text": "3×8 je Seite, bis der vordere Oberschenkel fast waagerecht ist",
+          "text": "3×6 je Seite, halb tief",
           "weight": "ohne Gewicht",
           "perSide": true
         },
         {
           "from": 16,
           "sets": 2,
-          "text": "2×8 je Seite (leichte Woche)",
+          "text": "2×6 je Seite, halb tief (leichte Woche)",
           "weight": "ohne Gewicht",
           "perSide": true
         },
         {
           "from": 17,
           "sets": 3,
-          "text": "3×8 je Seite, in jeder Hand 2 kg",
-          "weight": "2 × 2 kg",
-          "perSide": true
+          "text": "3×8 je Seite, tiefer als bisher",
+          "weight": "ohne Gewicht",
+          "perSide": true,
+          "variant": {
+            "steps": [
+              "Kipp den Oberkörper ein kleines Stück nach vorn. Der Rücken bleibt gerade.",
+              "Beug das vordere Knie und senk dich in 3 s ab.",
+              "Stopp, wenn der vordere Oberschenkel fast waagerecht ist.",
+              "Drück dich mit der ganzen vorderen Fußsohle wieder hoch.",
+              "Mach alle Wiederholungen, dann wechsel das Bein."
+            ]
+          }
+        },
+        {
+          "from": 18,
+          "sets": 3,
+          "text": "3×8 je Seite, mit einer Hantel",
+          "weight": "1 × 3 kg",
+          "perSide": true,
+          "variant": {
+            "steps": [
+              "Kipp den Oberkörper ein kleines Stück nach vorn. Der Rücken bleibt gerade.",
+              "Beug das vordere Knie und senk dich in 3 s ab.",
+              "Stopp, wenn der vordere Oberschenkel fast waagerecht ist.",
+              "Drück dich mit der ganzen vorderen Fußsohle wieder hoch.",
+              "Mach alle Wiederholungen, dann wechsel das Bein."
+            ],
+            "start": "Stell dich mit dem Rücken zur untersten Treppenstufe, etwa 2 Fußlängen davor. Leg einen Fuß mit dem Fußrücken hinten auf die Stufe. Der andere Fuß steht flach vorn. Eine Hand hält das Geländer. Die andere Hand hält die Hantel."
+          }
         },
         {
           "from": 20,
           "sets": 2,
           "text": "2×8 je Seite (leichte Woche)",
           "weight": "ohne Gewicht",
-          "perSide": true
+          "perSide": true,
+          "variant": {
+            "steps": [
+              "Kipp den Oberkörper ein kleines Stück nach vorn. Der Rücken bleibt gerade.",
+              "Beug das vordere Knie und senk dich in 3 s ab.",
+              "Stopp, wenn der vordere Oberschenkel fast waagerecht ist.",
+              "Drück dich mit der ganzen vorderen Fußsohle wieder hoch.",
+              "Mach alle Wiederholungen, dann wechsel das Bein."
+            ]
+          }
         }
       ],
       "cue": "Vorderer Fuß drückt, Knie über Zeh.",
       "careful": "Nur machen, wenn Knie und Bein in den letzten 14 Tagen höchstens 2 von 10 wehgetan haben. Sonst bleib beim Runtertippen vom Buch.",
-      "easier": "Zu leicht: Hanteln nehmen oder unten 2 s halten. Zu schwer: beide Füße am Boden, normaler Ausfallschritt.",
+      "easier": "Zu leicht: unten 2 s halten. Zu schwer: beide Füße am Boden, normaler Ausfallschritt.",
       "session": "A",
       "replaces": "A3",
       "levels": [
         {
           "sets": 2,
-          "text": "2×6 je Seite, halb tief, eine Hand an der Wand",
+          "text": "2×6 je Seite, halb tief",
           "weight": "ohne Gewicht",
           "perSide": true
         },
         {
           "sets": 3,
-          "text": "3×8 je Seite, bis der vordere Oberschenkel fast waagerecht ist",
+          "text": "3×6 je Seite, halb tief",
           "weight": "ohne Gewicht",
           "perSide": true
         },
         {
           "sets": 3,
-          "text": "3×8 je Seite, in jeder Hand 2 kg",
-          "weight": "2 × 2 kg",
+          "text": "3×8 je Seite, tiefer als bisher",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite, mit einer Hantel",
+          "weight": "1 × 3 kg",
           "perSide": true
         }
       ],
-      "stop": "Hör auf, wenn das Knie mehr als 3 von 10 wehtut oder der Knochen direkt unter der Kniescheibe zieht. Tut es am nächsten Morgen noch weh: nächstes Mal wieder Runtertippen vom Buch."
+      "stop": "Hör auf, wenn das Knie mehr als 3 von 10 wehtut oder der Knochen direkt unter der Kniescheibe zieht. Tut es am nächsten Morgen noch weh: nächstes Mal wieder Runtertippen vom Buch.",
+      "sides": "Rechts heißt: Das rechte Bein steht vorn."
     },
     {
       "id": "N2",
@@ -4496,7 +4550,15 @@
           "from": 9,
           "sets": 2,
           "text": "2×8, nur bis zur halben Strecke",
-          "weight": "ohne Gewicht"
+          "weight": "ohne Gewicht",
+          "variant": {
+            "steps": [
+              "Drück das Becken hoch, bis Knie, Hüfte und Schultern eine Linie sind.",
+              "Lass beide Fersen langsam in 4 s wegrutschen, aber nur halb so weit, wie es geht.",
+              "Leg dort das Becken ab.",
+              "Zieh die Füße wieder ran und fang neu an."
+            ]
+          }
         },
         {
           "from": 11,
@@ -4523,10 +4585,25 @@
           "weight": "ohne Gewicht"
         },
         {
-          "from": 17,
+          "from": 21,
+          "sets": 2,
+          "text": "2×8, in 4 s bis fast ganz gestreckt",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 22,
+          "sets": 3,
+          "text": "3×8, in 4 s bis fast ganz gestreckt",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 23,
           "sets": 3,
           "text": "3×10, in 4 s, Arme vor der Brust gekreuzt",
-          "weight": "ohne Gewicht"
+          "weight": "ohne Gewicht",
+          "variant": {
+            "start": "Zieh Socken an und leg dich auf den Rücken auf glatten Boden (Laminat oder Fliesen). Unter Rücken und Kopf liegt die Matte, die Füße sind auf dem glatten Boden. Beug die Knie, stell beide Fersen auf und zieh die Zehen hoch. Kreuz die Arme vor der Brust."
+          }
         },
         {
           "from": 24,
@@ -4594,7 +4671,10 @@
           "from": 19,
           "sets": 3,
           "text": "3×12, in jeder Hand 3 kg auf den Knien abgestützt",
-          "weight": "2 × 3 kg"
+          "weight": "2 × 3 kg",
+          "variant": {
+            "start": "Lehn dich mit dem Rücken an die Wand. Die Füße stehen hüftbreit, etwa 2 Fußlängen vor der Wand. Rutsch runter wie auf einen hohen Barhocker. Stell in jeder Hand eine 3-kg-Hantel auf den Oberschenkeln ab."
+          }
         },
         {
           "from": 20,
@@ -4604,7 +4684,7 @@
         }
       ],
       "cue": "Höhe bleibt, nur die Fersen gehen hoch.",
-      "careful": "Tut das Schienbein beim Drücken auf den Knochen weh: heute weglassen.",
+      "careful": "Tut ein Punkt am Schienbeinknochen weh: keine Wadenübungen und nicht laufen. Sag es deinen Eltern.",
       "easier": "Zu leicht: Hanteln auf die Oberschenkel stellen. Zu schwer: weniger tief sitzen.",
       "session": "A",
       "replaces": "A5",
@@ -4702,7 +4782,8 @@
           "perSide": true
         }
       ],
-      "stop": "Hör auf bei einem Stich in der Leiste oder wenn das Knie mehr als 3 von 10 wehtut."
+      "stop": "Hör auf bei einem Stich in der Leiste oder wenn das Knie mehr als 3 von 10 wehtut.",
+      "sides": "Rechts heißt: Du machst den Schritt nach rechts."
     },
     {
       "id": "N5",
@@ -4805,7 +4886,8 @@
           "perSide": true
         }
       ],
-      "stop": "Hör auf, wenn es außen am Knie, außen an der Hüfte oder in der Leiste mehr als 3 von 10 wehtut."
+      "stop": "Hör auf, wenn es außen am Knie, außen an der Hüfte oder in der Leiste mehr als 3 von 10 wehtut.",
+      "sides": "Rechts heißt: Der rechte Fuß steht auf der Stufe."
     },
     {
       "id": "N6",
@@ -4903,7 +4985,16 @@
           "from": 17,
           "sets": 2,
           "text": "2×6, Hände auf der Stufe, halb tief",
-          "weight": "ohne Gewicht"
+          "weight": "ohne Gewicht",
+          "variant": {
+            "start": "Stell dich vor die unterste Treppenstufe. Leg beide Hände schulterbreit auf die Stufe. Lauf mit den Füßen näher ran, bis der Po der höchste Punkt ist, wie ein umgedrehtes V.",
+            "steps": [
+              "Schau zu deinen Füßen.",
+              "Beug die Ellbogen und senk den Kopf in 3 s Richtung Stufe.",
+              "Stopp auf halbem Weg.",
+              "Drück dich wieder hoch, bis die Arme gestreckt sind. Der Po bleibt oben."
+            ]
+          }
         },
         {
           "from": 18,
@@ -4921,7 +5012,10 @@
           "from": 21,
           "sets": 3,
           "text": "3×6, Füße auf der untersten Stufe",
-          "weight": "ohne Gewicht"
+          "weight": "ohne Gewicht",
+          "variant": {
+            "start": "Leg die Matte mit dem Kissen vor die Treppe. Geh in den Liegestütz, die Füße stehen auf der untersten Stufe. Lauf mit den Händen Richtung Stufe, bis der Po der höchste Punkt ist. Das Kissen liegt etwas vor den Händen."
+          }
         },
         {
           "from": 24,
@@ -4985,14 +5079,20 @@
           "sets": 3,
           "text": "3×8 je Seite, ohne Wand",
           "weight": "ohne Gewicht",
-          "perSide": true
+          "perSide": true,
+          "variant": {
+            "start": "Leg das kleine Band um beide Fußmitten, am besten mit Schuhen. Stell dich hüftbreit frei hin. Eine Wand ist in der Nähe, falls du wackelst. Steh gerade."
+          }
         },
         {
           "from": 23,
           "sets": 3,
           "text": "3×8 je Seite, Band fester (kürzer nehmen)",
           "weight": "ohne Gewicht",
-          "perSide": true
+          "perSide": true,
+          "variant": {
+            "start": "Leg das kleine Band um beide Fußmitten, am besten mit Schuhen. Stell dich hüftbreit frei hin. Eine Wand ist in der Nähe, falls du wackelst. Steh gerade."
+          }
         },
         {
           "from": 24,
@@ -5027,7 +5127,8 @@
           "perSide": true
         }
       ],
-      "stop": "Hör auf, wenn es vorn in der Leiste sticht oder der Rücken wehtut."
+      "stop": "Hör auf, wenn es vorn in der Leiste sticht oder der Rücken wehtut.",
+      "sides": "Rechts heißt: Das rechte Knie geht hoch."
     }
   ],
   "rotation": {
@@ -5597,6 +5698,7 @@
         "hold": 30,
         "sets": 1,
         "perSide": true,
+        "sides": "Rechts heißt: Das rechte Bein ist hinten.",
         "videoKey": "wadedehnen"
       },
       {
@@ -5616,6 +5718,7 @@
         "hold": 30,
         "sets": 1,
         "perSide": true,
+        "sides": "Rechts heißt: Das rechte Bein ist hinten.",
         "videoKey": "wadedehnen"
       },
       {
@@ -5635,7 +5738,8 @@
         "hold": 30,
         "sets": 2,
         "perSide": true,
-        "careful": "Tut das Knie auf dem Kissen weh: weglassen."
+        "careful": "Tut das Knie auf dem Kissen weh: weglassen.",
+        "sides": "Rechts heißt: Das rechte Knie ist am Boden."
       },
       {
         "id": "D4",
@@ -5654,6 +5758,7 @@
         "sets": 2,
         "perSide": true,
         "careful": "Kribbelt es im Fuß: weniger weit nach vorn.",
+        "sides": "Rechts heißt: Das rechte Bein ist vorn gestreckt.",
         "videoKey": "PCS"
       },
       {
@@ -5673,7 +5778,8 @@
         "hold": 40,
         "sets": 1,
         "perSide": true,
-        "careful": "Zieht es am Knochen unter der Kniescheibe: diese Dehnung weglassen. Das kommt beim Wachsen oft vor."
+        "careful": "Zieht es am Knochen unter der Kniescheibe: diese Dehnung weglassen. Das kommt beim Wachsen oft vor.",
+        "sides": "Rechts heißt: Du hältst den rechten Fuß."
       },
       {
         "id": "D6",

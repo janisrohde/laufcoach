@@ -157,7 +157,7 @@ export async function coachReply(env, date, trigger, opts = {}) {
     const rc = out.run_change;
     if (rc?.date && /^\d{4}-\d{2}-\d{2}$/.test(rc.date) && rc.date >= date && rc.date <= addDays(date, 7) && getDay(rc.date).type === 'run') {
       await env.DB.prepare('INSERT INTO coach_plan (date, kind, data, created_at) VALUES (?, ?, ?, ?) ON CONFLICT(date, kind) DO UPDATE SET data = excluded.data, created_at = excluded.created_at')
-        .bind(rc.date, 'run', JSON.stringify({ workout: rc.workout || undefined, runNote: rc.runNote || undefined, reason: rc.reason || '' }), created).run();
+        .bind(rc.date, 'run', JSON.stringify({ workout: PLAN.workouts[rc.workout]?.kind === 'easy' ? rc.workout : undefined, runNote: rc.runNote || undefined, reason: rc.reason || '' }), created).run();
     }
     const fx = out.exercise_fix;
     if (fx?.exId && knownExId(fx.exId) && (fx.start || fx.steps?.length)) {

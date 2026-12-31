@@ -121,7 +121,7 @@ describe('Kraft-Dosis laut 4.5/4.6', () => {
     expect(dose('B', 5, 'B6').name).not.toContain('FP');
     expect(strengthSession('B', 5, { fpFree: 3 }).items.find((i) => i.exId === 'B6').name).toBe('Stütz-Runde mit Bein heben');
     expect(dose('A', 8, 'A4').doseText).toContain('Brücke langsam');
-    expect(dose('B', 10, 'B4').doseText).toContain('Rudern mit einem Arm');
+    expect(dose('B', 10, 'B4').name).toContain('Rudern mit einem Arm');
     // kein Englisch mehr in den Dosis-Texten
     expect(dose('A', 8, 'A4').doseText).not.toMatch(/Supine|Bilateral/);
   });

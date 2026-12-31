@@ -22,7 +22,7 @@ function cellState(d, known = true) {
 const STATUS = { done: ['green', 'Geschafft'], today: ['cyan', 'Heute dran'], missed: ['', 'Nicht gemacht'], sick: ['sick', 'Krank'], rest: ['', 'Ruhetag'], open: ['', 'Kommt noch'] };
 
 function statsOf(d) {
-  if (d.type === 'run') return [d.hr && { label: 'HF', value: String(d.hr) }, d.km && { label: 'Strecke', value: String(d.km).replace(/^ca\.\s*/, ''), unit: 'km', pre: 'ca.' }, d.minutes && { label: 'Dauer', value: String(d.minutes), unit: 'min' }].filter(Boolean);
+  if (d.type === 'run') return [d.hr && { label: 'Puls', value: String(d.hr) }, d.km && { label: 'Strecke', value: String(d.km).replace(/^ca\.\s*/, ''), unit: 'km', pre: 'ca.' }, d.minutes && { label: 'Dauer', value: String(d.minutes), unit: 'min' }].filter(Boolean);
   if (d.type === 'strength') return [d.exercises && { label: 'Übungen', value: String(d.exercises) }, d.minutes && { label: 'Dauer', value: String(d.minutes), unit: 'min' }].filter(Boolean);
   if (d.type === 'fp') return [{ label: 'Dauer', value: String(d.minutes || 12), unit: 'min' }];
   return [];

@@ -3,7 +3,7 @@ import { PLAN, diffDays, addDays, mondayOf } from './plan.js';
 
 const kindOf = (w) => (PLAN.workouts[w] ? PLAN.workouts[w].kind : 'easy');
 export const paceOf = (r) => (r.distance_m && r.duration_s ? r.duration_s / (r.distance_m / 1000) : null);
-export const fmtPace = (s) => (s ? `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}` : '–');
+export const fmtPace = (s) => (s ? `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60).padStart(2, '0')}` : '–');
 const pct = (x) => `${x > 0 ? '+' : ''}${Math.round(x * 100)} %`;
 
 /** Effizienz: Meter pro Herzschlag (höher = fitter). */

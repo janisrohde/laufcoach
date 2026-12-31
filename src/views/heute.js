@@ -27,7 +27,7 @@ function watchLine(day, w) {
   return `<p class="watch-line">${icon('watch')}Noch nicht auf der Uhr</p>`;
 }
 
-const SPOTS = [['knie', 'Knie'], ['schienbein', 'Schienbein'], ['aussenknoechel', 'Knöchel außen'], ['innenknoechel', 'Knöchel innen'], ['ferse', 'Ferse'], ['wade', 'Wade'], ['grosszehe', 'Großzehe'], ['huefte', 'Hüfte'], ['schulter', 'Schulter'], ['sonstiges', 'Sonstiges']];
+const SPOTS = [['knie', 'Knie'], ['schienbein', 'Schienbein'], ['aussenknoechel', 'Knöchel außen'], ['innenknoechel', 'Knöchel innen'], ['ferse', 'Ferse'], ['wade', 'Wade'], ['grosszehe', 'Großzehe'], ['huefte', 'Hüfte'], ['oberschenkel', 'Oberschenkel'], ['schulter', 'Schulter'], ['sonstiges', 'Sonstiges']];
 const FEELS = [[2, 'locker'], [4, 'gut'], [6, 'mittel'], [8, 'hart'], [10, 'Limit']];
 const TYPE_LABEL = { run: 'Lauf', strength: 'Kraft', fp: 'Lockern', rest: 'Ruhetag', before: 'Vorbereitung' };
 

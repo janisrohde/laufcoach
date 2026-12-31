@@ -78,9 +78,10 @@ export function dayDone(day, doneMap = {}, runs = []) {
 export function runFacts(workout) {
   const w = PLAN.workouts[workout];
   if (!w) return { hr: null, km: null, kmText: null };
-  if (w.kind === 'long') return { hr: '145–162', km: w.km, kmText: String(w.km) };
+  if (w.kind === 'long') return { hr: '145–162', km: w.km, kmText: String(w.km).replace('.', ',') };
   if (w.kind === 'easy') return { hr: '145–162', km: 8, kmText: '6–8' };
   if (/Test/.test(workout)) return { hr: null, km: 5, kmText: '5' };
+  if (/Fahrtspiel|Pyramide|Berg/.test(workout)) return { hr: null, km: null, kmText: null }; // nach Gefühl und Tempo
   if (/Schwelle/.test(workout)) return { hr: '172–180', km: null, kmText: null };
   if (/Zügig/.test(workout)) return { hr: '163–171', km: null, kmText: null };
   if (/Schnell/.test(workout)) return { hr: 'ab 181', km: null, kmText: null };

@@ -70,6 +70,8 @@ function cors(env, req) {
   };
 }
 const json = (data, status = 200, headers = {}) => new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });
+/** JSON-Objekt aus der Anfrage; alles andere (auch null) wird zu {}. */
+const jsonBody = (req) => req.json().then((b) => (b && typeof b === 'object' ? b : {})).catch(() => ({}));
 const isDate = (s) => typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s);
 const int = (v) => (v === '' || v == null || Number.isNaN(Number(v)) ? null : Math.round(Number(v)));
 const str = (v, max = 2000) => (v == null || v === '' ? null : String(v).slice(0, max));
@@ -88,6 +90,10 @@ async function loadData(env, until) {
     env.DB.prepare('SELECT * FROM wellness WHERE date >= ? ORDER BY date').bind(from).all(),
     loadShifts(env),
   ]);
+  // Der letzte 5-km-Test bestimmt die Tempo-Werte, auch wenn er länger als 60 Tage her ist
+  const names = Object.keys(PLAN.workouts).filter((n) => PLAN.workouts[n].test === '5k');
+  const oldTest = await env.DB.prepare(`SELECT * FROM runs WHERE date < ? AND test_value IS NOT NULL AND workout IN (${names.map(() => '?').join(',')}) ORDER BY date DESC, id DESC LIMIT 1`).bind(from, ...names).first();
+  if (oldTest) runs.results.unshift(oldTest);
   return { checks: checks.results, runs: runs.results, feedback: feedback.results, manual: manual.results, coachPlan: coachPlan.results, athleteNotes: athleteNotes.results, spotChecks: spotChecks.results, wellness: wellness.results, shifts, today: berlinDate() };
 }
 /** Plan-Verschiebungen (Tabelle plan_shifts). Fehlt die Tabelle noch (Migration nicht gelaufen), gilt: keine Verschiebung. */
@@ -181,6 +187,7 @@ async function changePlan(env, b, date) {
 async function buildStreak(env, today) {
   const start = [PLAN.week0Start, addDays(today, -120)].sort().pop();
   const data = await loadData(env, addDays(today, 1));
+  const settings = await getSettings(env);
   const [shifts, man, notes, chk, dn, rn] = await Promise.all([
     loadShifts(env),
     env.DB.prepare('SELECT * FROM overrides WHERE date >= ? ORDER BY id').bind(start).all(),
@@ -197,7 +204,12 @@ async function buildStreak(env, today) {
   for (let d = start; d <= today; d = addDays(d, 1)) {
     const day = planDayOf(d, man.results, shifts);
     if (day.type !== 'run' && day.type !== 'strength') { days.push({ date: d, type: day.type, done: false, sick: sick.has(d) }); continue; }
-    const ok = dayDone(day, normDone(day, doneBy[d] || []), runsBy[d] || []);
+    let ok = dayDone(day, normDone(day, doneBy[d] || []), runsBy[d] || []);
+    if (!ok && doneBy[d] && day.type === 'strength' && d >= addDays(today, -55)) {
+      // getauschte oder angepasste Übungen zählen wie im Kalender
+      const eff = (await dayFor(env, d, data, settings)).day;
+      if (eff.type === day.type) ok = dayDone(eff, normDone(eff, doneBy[d]), []);
+    }
     // Pause auf Anweisung (Schmerz, Pausen-Wunsch) bricht den Streak nicht
     days.push({ date: d, type: day.type, done: ok, sick: sick.has(d), paused: !ok && !sick.has(d) && d >= addDays(today, -55) && !!adjust(d, data).overrides.pause });
   }
@@ -433,7 +445,7 @@ async function handle(req, env, ctx) {
     await env.DB.prepare('DELETE FROM login_attempts WHERE ts < ?').bind(Date.now() - 86400000).run();
     const { n } = await env.DB.prepare('SELECT COUNT(*) AS n FROM login_attempts WHERE ip = ? AND ts > ?').bind(ip, since).first();
     if (n >= 5) return reply({ error: 'Zu viele Versuche. Warte 15 Minuten.' }, 429);
-    const body = await req.json().catch(() => ({}));
+    const body = await jsonBody(req);
     const code = String(body.code || '').trim().toUpperCase();
     const [salt, hash] = String(env.ACCESS_CODE_HASH || ':').split(':');
     if (code && hash && safeEqual(await sha256Hex(salt + code), hash)) {
@@ -517,7 +529,7 @@ async function handle(req, env, ctx) {
         allowed: { focusAreas: Object.keys(PLAN.extraExercises), workouts: Object.keys(PLAN.workouts), exerciseIds: exerciseIds(), exSwap: Object.fromEntries(PLAN.newExercises.map((e) => [e.id, e.replaces])) }, checks: data.checks.filter((c) => c.date >= from), feedback: data.feedback.filter((f) => f.date >= from), overrides: data.manual.filter((m) => m.date >= from), done, notes });
     }
     if (path === '/coach/note' && req.method === 'POST') {
-      const b = await req.json().catch(() => ({}));
+      const b = await jsonBody(req);
       const text = str(b.text, 1500);
       if (!text) return reply({ error: 'text fehlt' }, 400);
       await env.DB.prepare("INSERT INTO coach_notes (date, text, author, created_at) VALUES (?, ?, 'claude', ?)").bind(isDate(b.date) ? b.date : date, text, now()).run();
@@ -526,7 +538,7 @@ async function handle(req, env, ctx) {
     }
     if (path === '/coach/runs' && req.method === 'POST') {
       // Läufe importieren (z. B. aus Garmin/Tredict durch die Claude-Routine)
-      const b = await req.json().catch(() => ({}));
+      const b = await jsonBody(req);
       if (!Array.isArray(b?.runs)) return reply({ error: 'runs muss eine Liste sein' }, 400);
       let added = 0; let lastDate = null; const updated = [];
       const num = (v, min, max) => { const n = int(v); return n != null && n >= min && n <= max ? n : null; };
@@ -565,7 +577,7 @@ async function handle(req, env, ctx) {
     }
     if (path === '/coach/wellness' && req.method === 'POST') {
       // Schlaf, HRV, Ruhepuls (Tredict-Vollzugang oder iPhone-Kurzbefehl)
-      const b = await req.json().catch(() => ({}));
+      const b = await jsonBody(req);
       let n = 0;
       for (const w of (b.days || []).slice(0, 60)) {
         if (!isDate(w.date)) continue;
@@ -576,7 +588,7 @@ async function handle(req, env, ctx) {
       return reply({ ok: true, saved: n });
     }
     if (path === '/coach/analysis' && req.method === 'POST') {
-      const b = await req.json().catch(() => ({}));
+      const b = await jsonBody(req);
       const text = str(b.text, 1500);
       if (!text || !b.run_id) return reply({ error: 'run_id und text nötig' }, 400);
       await env.DB.prepare('UPDATE runs SET analysis = ? WHERE id = ?').bind(text, int(b.run_id)).run();
@@ -584,21 +596,25 @@ async function handle(req, env, ctx) {
     }
     if (path === '/coach/plan' && req.method === 'POST') {
       // Personalisierte Anpassungen: kind = focus | run | strength
-      const b = await req.json().catch(() => ({}));
-      if (!isDate(b.date) || !['focus', 'run', 'strength'].includes(b.kind) || typeof b.data !== 'object') return reply({ error: 'date, kind (focus|run|strength), data nötig' }, 400);
+      const b = await jsonBody(req);
+      if (!isDate(b.date) || !['focus', 'run', 'strength'].includes(b.kind) || !b.data || typeof b.data !== 'object') return reply({ error: 'date, kind (focus|run|strength), data nötig' }, 400);
       if (b.kind === 'run' && b.data.workout && !PLAN.workouts[b.data.workout]) return reply({ error: 'unbekanntes Workout', allowed: Object.keys(PLAN.workouts) }, 400);
       if (b.date < date) return reply({ error: 'Nur ab heute, nicht in der Vergangenheit.' }, 400);
       if (b.kind === 'run' && b.data.workout) {
         // gleiche Sicherheitsregeln wie plan-change; der geänderte Lauf wird der neueste Eintrag im Plan
         const res = await changePlan(env, { action: 'set_workout', date: b.date, workout: b.data.workout, reason: str(b.data.reason, 200) || undefined }, date);
         if (!res.ok && !/schon geplant|Pause\/krank/.test(res.refused.join(' '))) return reply({ ok: false, refused: res.refused }, res.invalid ? 400 : 200);
+        if (!res.ok && /Pause\/krank/.test(res.refused.join(' '))) {
+          delete b.data.workout; // an einem Krank-/Pausentag keinen Lauf merken, er käme sonst nach dem Zurücknehmen
+          if (!b.data.runNote) return reply({ ok: false, refused: res.refused });
+        }
       }
       await env.DB.prepare('INSERT OR REPLACE INTO coach_plan (date, kind, data, created_at) VALUES (?, ?, ?, ?)').bind(b.date, b.kind, JSON.stringify(b.data).slice(0, 4000), now()).run();
       return reply({ ok: true });
     }
     if (path === '/coach/exercise' && req.method === 'POST') {
       // Bessere Erklärung für eine Übung dauerhaft in der App speichern (gilt ab sofort an allen Tagen)
-      const b = await req.json().catch(() => ({}));
+      const b = await jsonBody(req);
       const exId = str(b.exId, 30);
       if (!knownExId(exId)) return reply({ error: 'unbekannte exId – siehe allowed.exerciseIds in /coach/summary' }, 400);
       const settingsEx = await getSettings(env);
@@ -631,7 +647,7 @@ async function handle(req, env, ctx) {
       return reply({ ok: res.ok, applied: res.applied, refused: res.refused }, res.invalid ? 400 : 200);
     }
     if (path === '/coach/override' && req.method === 'POST') {
-      const b = await req.json().catch(() => ({}));
+      const b = await jsonBody(req);
       if (!isDate(b.date) || !['workout', 'runNote', 'pause'].includes(b.field)) return reply({ error: 'date/field ungültig' }, 400);
       if (b.field === 'workout' && !PLAN.workouts[b.value]) return reply({ error: 'unbekanntes Workout' }, 400);
       if (b.date < date) return reply({ error: 'Nur ab heute, nicht in der Vergangenheit.' }, 400);
@@ -650,7 +666,7 @@ async function handle(req, env, ctx) {
   const session = await verifyToken(env, token);
   if (!session || (session.s && session.s !== 'app')) return reply({ error: 'unauthorized' }, 401);
 
-  const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
+  const body = req.method === 'POST' ? await jsonBody(req) : {};
   const qDate = url.searchParams.get('date');
   const date = isDate(qDate) ? qDate : isDate(body.date) ? body.date : berlinDate();
   if (req.method === 'POST' && ['/move', '/check', '/spotcheck', '/run', '/run/feel', '/note'].includes(path)) {
@@ -669,7 +685,8 @@ async function appRoutes(req, env, ctx, { url, path, reply, body, date }) {
     const id = str(body.product, 12);
     const p = k.raw.find((x) => x.id === id);
     const had = k.takenRows.find((x) => x.date === date && x.product === id);
-    const stock = async (diff) => { if (p?.stock != null) await saveProducts(env, k.raw.map((x) => (x.id === id ? { ...x, stock: Math.max(0, x.stock + diff) } : x))); };
+    // Nur diese eine Zahl ändern (in einem Schritt), sonst überschreiben sich zwei schnelle Haken
+    const stock = async (diff) => { if (p?.stock != null) await env.DB.prepare("UPDATE settings SET value = (SELECT json_group_array(json(CASE WHEN json_extract(j.value, '$.id') = ?1 THEN json_set(j.value, '$.stock', max(0, json_extract(j.value, '$.stock') + ?2)) ELSE j.value END)) FROM json_each(settings.value) j) WHERE key = 'kapseln'").bind(id, diff).run(); };
     if (body.on === false) {
       if (date !== k.today) return reply({ error: 'Nur heute änderbar.' }, 400);
       if (had) { await env.DB.prepare('DELETE FROM caps_taken WHERE date = ? AND product = ?').bind(date, id).run(); await stock(had.amount); }
@@ -851,7 +868,7 @@ async function appRoutes(req, env, ctx, { url, path, reply, body, date }) {
   if (path === '/report' && req.method === 'GET') {
     const data = await loadData(env, addDays(date, 1));
     const mon = addDays(date, -((weekday(date) + 6) % 7));
-    const { results: done } = await env.DB.prepare('SELECT date, item_id FROM done WHERE date >= ? AND date <= ?').bind(mon, addDays(mon, 6)).all();
+    const { results: done } = await env.DB.prepare("SELECT date, item_id FROM done WHERE date >= ? AND date <= ? AND item_id NOT LIKE 'dehnen:%'").bind(mon, addDays(mon, 6)).all();
     const by = {};
     for (const d of done) (by[d.date] ||= []).push(d.item_id);
     return reply(weekReport(date, data, by));

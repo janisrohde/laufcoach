@@ -1,5 +1,5 @@
 // Vom Coach verbesserte Übungs-Erklärungen: speichern (mit alter Version) und passend einsetzen.
-import { PLAN } from './plan.js';
+import { PLAN, planWeek, berlinDate, strengthSession } from './plan.js';
 
 const ALL = () => [...PLAN.strength.A.exercises, ...PLAN.strength.B.exercises, ...Object.values(PLAN.extraExercises).flat(), ...(PLAN.newExercises || []), ...(PLAN.stretch?.exercises || [])];
 /** Alle Übungen für den Coach: „N1 Name“ */
@@ -23,16 +23,30 @@ export function buildExText(old, b, now) {
   return next;
 }
 
+/** Ausführung einer Übung: anderer Name, ein Bein statt zwei oder Timer = der alte Coach-Text passt nicht mehr. */
+const sig = (it) => `${it.name}|${!!it.perSide}|${!!it.holds}`;
+function sigWhenSaved(exId, updated) {
+  if (!updated || Number.isNaN(Date.parse(updated))) return null;
+  const w = Math.max(0, planWeek(berlinDate(new Date(updated))));
+  const it = ['A', 'B'].flatMap((k) => strengthSession(k, w).items).find((x) => x.exId === exId);
+  return it ? sig(it) : null;
+}
+/** Nie „bis es brennt weitermachen“, wenn vorn am Schienbein schon mal der Knochen wehtat. */
+const SAFE = 'Der Muskel darf müde werden. Sticht es am Knochen: sofort aufhören.';
+const safeStep = (s) => (/nicht aufhören|bis es .*(brennt|wehtut|schmerzt)/i.test(s) ? SAFE : s);
+
 /** Texte einsetzen – nur wenn der gespeicherte Text zur heutigen Variante passt. Stopp-Zeilen bleiben immer. */
 export function applyExTexts(day, exTexts = {}) {
   const fix = (it) => {
     const t = it && it.kind === 'exercise' && exTexts[it.exId];
     if (!t || (t.name && t.name !== it.name)) return it;
+    const was = !t.name && sigWhenSaved(it.exId, t.updated);
+    if (was && was !== sig(it)) return it;
     const out = { ...it, coachFixed: t.updated || true };
     for (const k of ['start', 'watch', 'mistake', 'easier']) if (t[k]) out[k] = t[k];
     if (Array.isArray(t.steps) && t.steps.length) {
       const stops = (it.steps || []).filter((s) => /^Stopp|Tut .* weh|aufhören/i.test(s) && !t.steps.includes(s));
-      out.steps = [...t.steps, ...stops];
+      out.steps = [...t.steps.map(safeStep), ...stops];
     }
     return out;
   };

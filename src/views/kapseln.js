@@ -17,12 +17,17 @@ async function send(path, body, msg) {
   }
 }
 
+/** Hinweis direkt beim Abhaken */
+const tell = (id) => {
+  const p = k.products.find((x) => x.id === id) || {};
+  return p.maxPerWeek ? '. Sag deinen Eltern, dass du das nimmst.' : p.limitMg && !p.unitMg ? '. Trag unten ein, wie viel mg drin sind.' : '';
+};
 function todayHtml() {
   if (k.sunday) return `<section class="card"><h2>Heute ist frei</h2><p class="sub">Sonntags nimmst du nichts. Füll dafür unten die Box für die neue Woche.</p></section>`;
   if (!k.items.length) return '<section class="card"><h2>Heute ist nichts dran</h2><p class="sub">Unten kannst du sehen, was eingeschaltet ist.</p></section>';
   return `<section class="card caps-today"><h2>Heute</h2>${Object.keys(SLOT).map((s) => {
     const list = k.items.filter((c) => c.slot === s);
-    return list.length ? `<h3 class="slot">${SLOT[s]}</h3>${list.map((c) => `<button class="take ${c.taken ? 'done' : ''}" data-take="${c.id}" aria-pressed="${c.taken}">${pill(c.id)}<span class="grow"><b>${esc(c.name)}</b><small>${qty(c)}${c.sport ? ', weil heute Training ist' : ''}</small></span><span class="tickbox">${c.taken ? icon('check') : ''}</span></button>`).join('')}` : '';
+    return list.length ? `<h3 class="slot">${SLOT[s]}</h3>${list.map((c) => `<button class="take ${c.taken ? 'done' : ''}" data-take="${c.id}" aria-pressed="${c.taken}">${pill(c.id)}<span class="grow"><b>${esc(c.name)}</b><small>${qty(c)}${c.sport ? ', weil heute Training ist' : ''}${tell(c.id)}</small></span><span class="tickbox">${c.taken ? icon('check') : ''}</span></button>`).join('')}` : '';
   }).join('')}</section>`;
 }
 
@@ -54,7 +59,7 @@ function openProduct(id) {
     ${p.why ? `<p>${esc(p.why)}</p>` : ''}${p.advice ? `<p class="muted">${esc(p.advice)}</p>` : ''}
     <form id="pf" class="how-body">
       ${p.blocked ? `<div class="hint">${icon('info')}<p>${esc(p.blocked)}</p></div>` : ''}${p.needsOk && !p.blocked ? `<label class="check"><input type="checkbox" name="ok" ${p.ok ? 'checked' : ''}> Mit Eltern oder Arzt geklärt</label>` : ''}
-      ${p.needsLabel ? `<label class="f" for="p-label">Dosis vom Etikett</label><input class="in" id="p-label" name="label" maxlength="80" autocomplete="off" value="${esc(p.label)}" placeholder="So, wie es auf der Dose steht …">` : ''}
+      ${p.needsLabel && !p.blocked ? `<label class="f" for="p-label">Dosis vom Etikett</label><input class="in" id="p-label" name="label" maxlength="80" autocomplete="off" value="${esc(p.label)}" placeholder="So, wie es auf der Dose steht …">` : ''}
       ${p.limitMg ? `<label class="f" for="p-mg">Milligramm pro ${esc(p.unit)} (vom Etikett)</label><input class="in" id="p-mg" name="unitMg" inputmode="decimal" autocomplete="off" value="${p.unitMg ?? ''}">` : ''}
       <label class="f" for="p-stock">Wie viele hast du noch? (auch die in der Box)</label><input class="in" id="p-stock" name="stock" inputmode="numeric" autocomplete="off" value="${p.stock ?? ''}">
       <label class="check" ${p.blocked ? 'hidden' : ''}><input type="checkbox" name="on" ${p.on ? 'checked' : ''}> In meinem Plan</label>
