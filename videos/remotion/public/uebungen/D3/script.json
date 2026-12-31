@@ -1,0 +1,168 @@
+{
+ "id": "D3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Hüfte vorn",
+    "dehnen im Knien"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12,
+   "to": 15.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.6,
+   "to": 19.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Ein Knie *aufs Kissen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.2,
+   "text": "Po fest · Becken *leicht kippen*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.2,
+   "to": 7.8,
+   "text": "Hüfte ein Stück *nach vorn*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.8,
+   "to": 11.7,
+   "text": "Halten · *ruhig atmen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12,
+   "to": 15.3,
+   "text": "*Hohlkreuz* · zu weit vorn",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.6,
+   "to": 19.5,
+   "text": "Oberkörper *gerade* · Po fest",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8,
+   "to": 11.5,
+   "anchor": "hv",
+   "r": 58,
+   "color": "green",
+   "label": "HIER ZIEHT ES",
+   "lx": -210,
+   "ly": -150
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5.1,
+   "anchor": "hv",
+   "fix": true,
+   "ox": -45,
+   "oy": 40,
+   "dx": -5,
+   "dy": -125,
+   "bend": -30,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 5.5,
+   "to": 7.6,
+   "anchor": "hv",
+   "fix": true,
+   "ox": -50,
+   "oy": 0,
+   "dx": -150,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 16.2,
+   "to": 19.3,
+   "anchors": [
+    "neck",
+    "spine"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.7,
+   "to": 15.1,
+   "anchor": "chest",
+   "ox": 250,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Knie dich mit einem Knie auf ein Kissen. Der andere Fuß steht vorn. Die Hände liegen auf dem vorderen Knie."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Spann den Po an und kipp das Becken leicht nach hinten. Schieb dann die Hüfte ein kleines Stück nach vorn, bis es vorn zieht. Halten und ruhig atmen."
+  },
+  {
+   "t": 11.5,
+   "label": "Fehler",
+   "text": "Fall nicht ins Hohlkreuz und schieb nicht zu weit nach vorn."
+  },
+  {
+   "t": 15.2,
+   "label": "Nochmal",
+   "text": "Der Oberkörper bleibt gerade, der Po fest. Dann das andere Bein."
+  }
+ ]
+}

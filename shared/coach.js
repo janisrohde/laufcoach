@@ -466,6 +466,9 @@ export function adjust(date, data = {}) {
     }
   }
 
+  // Oberschenkel hat keine Extra-Übungen, aber dort wird nicht gedehnt
+  if (painIn(date, { areas: ['oberschenkel'], days: 14, maxPain: 1 }, data)) ov.thighSore = true;
+
   // Gelb, nach Krankheit oder langer Pause: Ein Wunsch-Lauf darf nur noch leichter machen, nie wieder härter
   const mustEasy = !!ov.workout && kindOf(ov.workout) === 'easy' && ov.limitKm == null;
   const tooHard = (w) => kindOf(w) !== 'easy' && (mustEasy || (ampel === 'gelb' && ov.limitKm != null && (PLAN.workouts[w]?.km || 99) > ov.limitKm));

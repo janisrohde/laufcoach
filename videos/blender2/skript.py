@@ -17,9 +17,10 @@ def build(id, ex):
     for a, b, anc, c, label, lx, ly in ex.get('line', []):
         E.append({'type': 'line', 'from': a, 'to': b, 'anchors': anc, 'color': col[c], **({'label': label} if label else {}), 'lx': lx, 'ly': ly})
     for a, b, anc, ox, oy in ex.get('x', []): E.append({'type': 'x', 'from': a, 'to': b, 'anchor': anc, 'ox': ox, 'oy': oy})
-    if ph: kap = [dict(t=round(t, 1), label=l, text=x) for t, l, x in zip([0, 2.7, ph[0] - .5, ph[1] - .4], ['Aufbau', 'Richtig', 'Fehler', 'Nochmal'], ex['kap'])]
+    if 'kapitel' in ex: kap = [dict(t=round(t, 1), label=l, text=x) for t, l, x in ex['kapitel']]      # eigene Kapitel (Sek., Name, Text) statt der 4 festen
+    elif ph: kap = [dict(t=round(t, 1), label=l, text=x) for t, l, x in zip([0, 2.7, ph[0] - .5, ph[1] - .4], ['Aufbau', 'Richtig', 'Fehler', 'Nochmal'], ex['kap'])]
     else: kap = [dict(t=max(0, round(t - .2, 1)), label=l, text=x) for t, l, x in ex['teile']]
-    assert len(kap) == len(ex.get('kap') or ex['teile'])
+    assert len(kap) == len(ex.get('kapitel') or ex.get('kap') or ex['teile'])
     for e in E:
         if 'to' in e: assert e['to'] <= end + .01 and e['to'] > e['from'], (id, e)
     return dict(id=id, elements=E, kapitel=kap)

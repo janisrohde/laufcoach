@@ -1,0 +1,234 @@
+{
+ "id": "n7",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Schulter-",
+    "Liegestütz"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 12.25,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.75,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 12.2,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12.5,
+   "to": 15.7,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 16,
+   "to": 20.6,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Wie ein *umgedrehtes V*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 6.1,
+   "text": "Kopf in *3 Sek.* zum Kissen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.1,
+   "to": 7.9,
+   "text": "*Hochdrücken* · Po bleibt oben",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.9,
+   "to": 11.2,
+   "text": "Ellbogen *schräg nach hinten*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.2,
+   "to": 12.2,
+   "text": "*Hoch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 12.5,
+   "to": 15.7,
+   "text": "Der *Po sinkt ab*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 16,
+   "to": 20.6,
+   "text": "Po oben · *Kopf zum Kissen*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 9.6,
+   "to": 11.2,
+   "anchor": "elbowR",
+   "r": 62,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "ring",
+   "from": 9.6,
+   "to": 11.2,
+   "anchor": "elbowL",
+   "r": 62,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5.9,
+   "anchor": "head",
+   "fix": true,
+   "ox": 150,
+   "oy": -110,
+   "dx": 0,
+   "dy": 170,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 6.2,
+   "to": 7.2,
+   "anchor": "P",
+   "fix": true,
+   "ox": 0,
+   "oy": -70,
+   "dx": 0,
+   "dy": -110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.1,
+   "to": 15.4,
+   "anchor": "P",
+   "fix": true,
+   "ox": 0,
+   "oy": -190,
+   "dx": 0,
+   "dy": 170,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 1.0,
+   "to": 2.8,
+   "anchors": [
+    "handR",
+    "P",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 14,
+   "to": 15.5,
+   "anchors": [
+    "shR",
+    "P",
+    "ankleR"
+   ],
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 16.2,
+   "to": 20.6,
+   "anchors": [
+    "shR",
+    "P",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 14.1,
+   "to": 15.6,
+   "anchor": "P",
+   "ox": 250,
+   "oy": -190
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Liegestütz, dann mit den Füßen zu den Händen laufen, bis der Po der höchste Punkt ist. Das Kissen liegt etwas vor den Händen."
+  },
+  {
+   "t": 2.8,
+   "label": "Runter",
+   "text": "Zu den Füßen schauen. Ellbogen beugen und den Kopf in 3 Sek. Richtung Kissen senken. Kurz davor stoppen."
+  },
+  {
+   "t": 6,
+   "label": "Hoch",
+   "text": "Hochdrücken, bis die Arme gestreckt sind. Der Po bleibt oben."
+  },
+  {
+   "t": 7.7,
+   "label": "Ellbogen",
+   "text": "Die Ellbogen zeigen schräg nach hinten, nicht gerade zur Seite."
+  },
+  {
+   "t": 12.1,
+   "label": "Fehler",
+   "text": "Der Po sinkt ab. Dann ist es nur ein normaler Liegestütz."
+  },
+  {
+   "t": 15.7,
+   "label": "Nochmal",
+   "text": "Po oben, Kopf langsam zum Kissen. Der Nacken bleibt lang."
+  }
+ ]
+}

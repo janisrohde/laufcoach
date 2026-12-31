@@ -1,0 +1,156 @@
+{
+ "id": "D5",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Oberschenkel",
+    "vorn dehnen im Stehen"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12,
+   "to": 15.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.6,
+   "to": 19.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Hand an die Wand · *Fuß greifen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.4,
+   "text": "Po fest · *Knie nebeneinander*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.4,
+   "to": 7.8,
+   "text": "Ferse *sanft zum Po*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.8,
+   "to": 11.7,
+   "text": "Halten · *ruhig atmen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12,
+   "to": 15.3,
+   "text": "*Hohlkreuz* · Knie zur Seite",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.6,
+   "to": 19.5,
+   "text": "Knie *zusammen* · Rücken gerade",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8,
+   "to": 11.5,
+   "anchor": "ov",
+   "r": 58,
+   "color": "green",
+   "label": "HIER ZIEHT ES",
+   "lx": -190,
+   "ly": 150
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5.2,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": 215,
+   "oy": 10,
+   "dx": -110,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 5.7,
+   "to": 7.6,
+   "anchor": "ankleR",
+   "fix": true,
+   "ox": -170,
+   "oy": 150,
+   "dx": 95,
+   "dy": -110,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 13.7,
+   "to": 15.1,
+   "anchor": "chest",
+   "ox": 270,
+   "oy": -40
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Stell dich neben eine Wand und halt dich mit einer Hand fest. Beug das äußere Bein und nimm den Fuß hinter dir in die Hand."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Spann den Po an und bleib gerade. Zieh die Ferse sanft Richtung Po. Beide Knie bleiben nebeneinander. Halten und ruhig atmen."
+  },
+  {
+   "t": 11.5,
+   "label": "Fehler",
+   "text": "Mach kein Hohlkreuz. Das Knie darf nicht zur Seite wandern."
+  },
+  {
+   "t": 15.2,
+   "label": "Nochmal",
+   "text": "Es zieht vorn am Oberschenkel, nicht im Knie. Dann das andere Bein."
+  }
+ ]
+}

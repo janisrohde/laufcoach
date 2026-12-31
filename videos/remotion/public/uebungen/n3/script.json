@@ -1,0 +1,253 @@
+{
+ "id": "n3",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Wandsitz",
+    "mit Fersen heben"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.65,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 17.15,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.6,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 11.9,
+   "to": 17.099999999999998,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 17.4,
+   "to": 21.8,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Rücken an die Wand · *halb runter*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.1,
+   "text": "Fersen *hoch* · 1 Sek. halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.1,
+   "to": 7.4,
+   "text": "In *2 Sek.* runter",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.4,
+   "to": 9.7,
+   "text": "Druck auf *Ballen* und großem Zeh",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9.7,
+   "to": 11.6,
+   "text": "Langsam *ablegen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.9,
+   "to": 14.4,
+   "text": "Du *rutschst hoch*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 17.1,
+   "text": "Füße *kippen nach außen*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 17.4,
+   "to": 21.8,
+   "text": "Höhe bleibt · *nur die Fersen*",
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.9,
+   "anchor": "heelL",
+   "fix": true,
+   "ox": 100,
+   "oy": 0,
+   "dx": 0,
+   "dy": -140,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 7.8,
+   "to": 9.6,
+   "anchor": "heelL",
+   "fix": true,
+   "ox": 130,
+   "oy": -20,
+   "dx": 0,
+   "dy": -150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.4,
+   "to": 14.2,
+   "anchor": "P",
+   "fix": true,
+   "ox": 150,
+   "oy": 60,
+   "dx": 0,
+   "dy": -190,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 15.2,
+   "to": 16.9,
+   "anchor": "ankleL",
+   "fix": true,
+   "ox": 40,
+   "oy": -60,
+   "dx": 140,
+   "dy": 40,
+   "bend": -30,
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 17.9,
+   "to": 19.5,
+   "anchor": "heelL",
+   "fix": true,
+   "ox": 100,
+   "oy": 0,
+   "dx": 0,
+   "dy": -140,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 3.1,
+   "to": 6.8,
+   "anchors": [
+    "w1",
+    "w2"
+   ],
+   "color": "green",
+   "label": "HÖHE BLEIBT",
+   "lx": 368,
+   "ly": -4
+  },
+  {
+   "type": "line",
+   "from": 12,
+   "to": 14.3,
+   "anchors": [
+    "w1",
+    "w2"
+   ],
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 17.6,
+   "to": 21.8,
+   "anchors": [
+    "w1",
+    "w2"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.1,
+   "to": 14.3,
+   "anchor": "chest",
+   "ox": -270,
+   "oy": 0
+  },
+  {
+   "type": "x",
+   "from": 15.6,
+   "to": 17,
+   "anchor": "ankleR",
+   "ox": -230,
+   "oy": -150
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Rücken an die Wand, Füße hüftbreit, etwa 2 Fußlängen davor. Runterrutschen wie auf einen hohen Barhocker."
+  },
+  {
+   "t": 2.8,
+   "label": "Hoch",
+   "text": "Beide Fersen so hoch heben, wie es geht. Oben 1 Sek. halten. Der Rücken bleibt an der Wand."
+  },
+  {
+   "t": 5,
+   "label": "Runter",
+   "text": "Fersen in 2 Sek. wieder absenken."
+  },
+  {
+   "t": 7.2,
+   "label": "Füße",
+   "text": "Der Druck ist auf dem großen Zeh und dem Ballen."
+  },
+  {
+   "t": 11.5,
+   "label": "Fehler",
+   "text": "Du rutschst an der Wand hoch oder die Füße kippen nach außen."
+  },
+  {
+   "t": 17.1,
+   "label": "Nochmal",
+   "text": "Die Höhe bleibt gleich, nur die Fersen gehen hoch."
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+{
+ "id": "D6",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Po dehnen",
+    "im Liegen"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12,
+   "to": 15.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.6,
+   "to": 19.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Knöchel *über das Knie* legen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.4,
+   "text": "Beide Hände *hinters Bein*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.4,
+   "to": 7.8,
+   "text": "Bein *sanft zu dir* ziehen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.8,
+   "to": 11.7,
+   "text": "Halten · *ruhig atmen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12,
+   "to": 15.3,
+   "text": "*Kopf hoch* · mit Schwung",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.6,
+   "to": 19.5,
+   "text": "Kopf und Schultern *liegen*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8.4,
+   "to": 11.4,
+   "anchor": "pm",
+   "r": 58,
+   "color": "green",
+   "label": "HIER ZIEHT ES",
+   "lx": -230,
+   "ly": 130
+  },
+  {
+   "type": "arrow",
+   "from": 5.7,
+   "to": 7.6,
+   "anchor": "kneeL",
+   "fix": true,
+   "ox": 0,
+   "oy": -80,
+   "dx": 150,
+   "dy": 0,
+   "bend": -30,
+   "color": "green"
+  },
+  {
+   "type": "x",
+   "from": 13.5,
+   "to": 15.1,
+   "anchor": "head",
+   "ox": 30,
+   "oy": -230
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Leg dich auf den Rücken und stell beide Füße auf. Leg den rechten Knöchel auf den linken Oberschenkel, kurz über das Knie."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Greif mit beiden Händen hinter den linken Oberschenkel. Zieh das Bein sanft zu dir, bis es rechts im Po zieht. Halten und ruhig atmen."
+  },
+  {
+   "t": 11.5,
+   "label": "Fehler",
+   "text": "Heb Kopf und Schultern nicht hoch und zieh nicht mit Schwung."
+  },
+  {
+   "t": 15.2,
+   "label": "Nochmal",
+   "text": "Kopf und Schultern bleiben auf der Matte. Dann das andere Bein."
+  }
+ ]
+}

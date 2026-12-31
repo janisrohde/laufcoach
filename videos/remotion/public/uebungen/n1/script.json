@@ -1,0 +1,247 @@
+{
+ "id": "n1",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Bulgarischer",
+    "Ausfallschritt"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.95,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.45,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.899999999999999,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12.2,
+   "to": 15.399999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.7,
+   "to": 20.6,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Fußrücken *hinten auf die Stufe*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 6.1,
+   "text": "In *3 Sek.* halb runter",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.1,
+   "to": 7.6,
+   "text": "Mit der *ganzen Sohle* hoch",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.6,
+   "to": 9.9,
+   "text": "Später auch *tiefer*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9.9,
+   "to": 11.9,
+   "text": "Gewicht auf dem *vorderen Fuß*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12.2,
+   "to": 15.4,
+   "text": "Knie *fällt nach innen* · Ferse hebt ab",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.7,
+   "to": 20.6,
+   "text": "Knie zeigt zum *2. Zeh*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 9.95,
+   "to": 11.7,
+   "anchor": "midR",
+   "r": 62,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "ring",
+   "from": 13.7,
+   "to": 15.2,
+   "anchor": "heelR",
+   "r": 48,
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5.9,
+   "anchor": "P",
+   "fix": true,
+   "ox": -190,
+   "oy": -60,
+   "dx": 0,
+   "dy": 170,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 6.2,
+   "to": 7.3,
+   "anchor": "P",
+   "fix": true,
+   "ox": -190,
+   "oy": 70,
+   "dx": 0,
+   "dy": -170,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 7.9,
+   "to": 10.4,
+   "anchor": "P",
+   "fix": true,
+   "ox": -190,
+   "oy": -60,
+   "dx": 0,
+   "dy": 230,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.2,
+   "to": 15,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": -170,
+   "oy": 40,
+   "dx": 140,
+   "dy": 0,
+   "bend": -20,
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 16.4,
+   "to": 18.9,
+   "anchor": "P",
+   "fix": true,
+   "ox": -260,
+   "oy": -60,
+   "dx": 0,
+   "dy": 200,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 5.0,
+   "to": 6.4,
+   "anchors": [
+    "hipR",
+    "kneeR",
+    "ankleR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 17.4,
+   "to": 19.4,
+   "anchors": [
+    "hipR",
+    "kneeR",
+    "ballR"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 13.9,
+   "to": 15.3,
+   "anchor": "chest",
+   "ox": 280,
+   "oy": 40
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Mit dem Rücken zur Stufe, etwa 2 Fußlängen davor. Ein Fußrücken liegt hinten auf der Stufe, eine Hand an der Wand."
+  },
+  {
+   "t": 2.8,
+   "label": "Runter",
+   "text": "Oberkörper ein kleines Stück nach vorn, vorderes Knie beugen. In 3 Sek. halb runter."
+  },
+  {
+   "t": 6,
+   "label": "Hoch",
+   "text": "Mit der ganzen vorderen Fußsohle wieder hochdrücken."
+  },
+  {
+   "t": 7.5,
+   "label": "Tiefer",
+   "text": "Später: bis der vordere Oberschenkel fast waagerecht ist. Das Gewicht ist auf dem vorderen Fuß."
+  },
+  {
+   "t": 11.8,
+   "label": "Fehler",
+   "text": "Das vordere Knie fällt nach innen oder die Ferse hebt ab."
+  },
+  {
+   "t": 15.4,
+   "label": "Nochmal",
+   "text": "Vorderer Fuß drückt, Knie über dem Zeh. Alle Wdh., dann Bein wechseln."
+  }
+ ]
+}

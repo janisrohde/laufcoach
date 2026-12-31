@@ -1,0 +1,243 @@
+{
+ "id": "n6",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Käfer",
+    "in Rückenlage"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 12.55,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 16.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 12.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12.8,
+   "to": 16.3,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 16.6,
+   "to": 21.4,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Beine wie *auf einem Stuhl*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 6.2,
+   "text": "*Rechter* Arm · *linkes* Bein",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.2,
+   "to": 7.9,
+   "text": "Langsam *zurück*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 7.9,
+   "to": 11.1,
+   "text": "*Linker* Arm · *rechtes* Bein",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 11.1,
+   "to": 12.6,
+   "text": "Langsam *zurück*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12.8,
+   "to": 16.3,
+   "text": "Rücken *hebt ab* · Hohlkreuz",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 16.6,
+   "to": 21.4,
+   "text": "Rücken *klebt* an der Matte",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 14.4,
+   "to": 16.1,
+   "anchor": "lw",
+   "r": 58,
+   "color": "red",
+   "label": "LÜCKE",
+   "lx": 40,
+   "ly": 150
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5.9,
+   "anchor": "handR",
+   "fix": true,
+   "ox": 60,
+   "oy": -30,
+   "dx": 190,
+   "dy": 110,
+   "bend": -50,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 5.9,
+   "anchor": "kneeL",
+   "fix": true,
+   "ox": -60,
+   "oy": -70,
+   "dx": -200,
+   "dy": 60,
+   "bend": 40,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 8.3,
+   "to": 10.8,
+   "anchor": "handL",
+   "fix": true,
+   "ox": 60,
+   "oy": -30,
+   "dx": 190,
+   "dy": 110,
+   "bend": -50,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 8.3,
+   "to": 10.8,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": -60,
+   "oy": -70,
+   "dx": -200,
+   "dy": 60,
+   "bend": 40,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 14,
+   "to": 16,
+   "anchor": "bauch",
+   "fix": true,
+   "ox": 0,
+   "oy": -30,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 1,
+   "to": 2.8,
+   "anchors": [
+    "m1",
+    "m2"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 3.2,
+   "to": 12.4,
+   "anchors": [
+    "m1",
+    "m2"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 16.9,
+   "to": 21.4,
+   "anchors": [
+    "m1",
+    "m2"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 14.7,
+   "to": 16.2,
+   "anchor": "bauch",
+   "ox": 330,
+   "oy": -210
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Auf den Rücken legen, Arme zur Decke. Hüfte und Knie rechtwinklig. Den unteren Rücken sanft in die Matte drücken."
+  },
+  {
+   "t": 2.8,
+   "label": "Seite 1",
+   "text": "In 3 Sek. rechten Arm nach hinten und linkes Bein nach vorn, knapp über den Boden. Dabei ausatmen."
+  },
+  {
+   "t": 7.7,
+   "label": "Seite 2",
+   "text": "Zurück, dann linker Arm und rechtes Bein."
+  },
+  {
+   "t": 12.4,
+   "label": "Fehler",
+   "text": "Der Rücken hebt ab und macht ein Hohlkreuz."
+  },
+  {
+   "t": 16.3,
+   "label": "Nochmal",
+   "text": "Unter den Rücken passt keine Hand. Er klebt die ganze Zeit an der Matte."
+  }
+ ]
+}

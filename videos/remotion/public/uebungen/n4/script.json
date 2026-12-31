@@ -1,0 +1,222 @@
+{
+ "id": "n4",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Ausfallschritt",
+    "zur Seite"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 14.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 18.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 14.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 15,
+   "to": 18.3,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 18.6,
+   "to": 23.4,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Füße *zusammen* · Hände vor die Brust",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.4,
+   "text": "Großer Schritt *zur Seite*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.4,
+   "to": 7.4,
+   "text": "In *3 Sek.* runter · ein Bein bleibt lang",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.4,
+   "to": 9.1,
+   "text": "*Zurückdrücken*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 9.1,
+   "to": 14.7,
+   "text": "Po *nach hinten* · Rücken gerade",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 15,
+   "to": 18.3,
+   "text": "Knie *fällt nach innen* · Rücken rund",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 18.6,
+   "to": 23.4,
+   "text": "Beide Füße *ganz am Boden*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 20.4,
+   "to": 23.2,
+   "anchor": "midR",
+   "r": 60,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "ring",
+   "from": 20.4,
+   "to": 23.2,
+   "anchor": "midL",
+   "r": 60,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.1,
+   "to": 4.3,
+   "anchor": "ankleR",
+   "fix": true,
+   "ox": -90,
+   "oy": -130,
+   "dx": -190,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 10.6,
+   "to": 13,
+   "anchor": "P",
+   "fix": true,
+   "ox": -120,
+   "oy": -30,
+   "dx": -170,
+   "dy": 30,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 16,
+   "to": 18,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": -190,
+   "oy": 0,
+   "dx": 140,
+   "dy": 0,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 5.4,
+   "to": 7.2,
+   "anchors": [
+    "hipL",
+    "kneeL",
+    "ankleL"
+   ],
+   "color": "green",
+   "label": "BLEIBT LANG",
+   "lx": 190,
+   "ly": -70
+  },
+  {
+   "type": "line",
+   "from": 11.6,
+   "to": 13.2,
+   "anchors": [
+    "neck",
+    "chest",
+    "P"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 16.8,
+   "to": 18.2,
+   "anchor": "chest",
+   "ox": 270,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Aufrecht hinstellen, Füße nebeneinander, Zehen nach vorn. Hände vor der Brust."
+  },
+  {
+   "t": 2.8,
+   "label": "Runter",
+   "text": "Großer Schritt zur Seite. Po nach hinten und nur dieses Knie beugen, in 3 Sek. runter. Das andere Bein bleibt gestreckt."
+  },
+  {
+   "t": 7.2,
+   "label": "Zurück",
+   "text": "Mit dem Fuß zurückdrücken in den Stand."
+  },
+  {
+   "t": 8.9,
+   "label": "Von der Seite",
+   "text": "Der Po geht nach hinten, der Rücken bleibt gerade."
+  },
+  {
+   "t": 14.6,
+   "label": "Fehler",
+   "text": "Der Rücken wird rund oder das gebeugte Knie fällt nach innen."
+  },
+  {
+   "t": 18.3,
+   "label": "Nochmal",
+   "text": "Beide Füße bleiben ganz am Boden. Alle Wdh., dann Bein wechseln."
+  }
+ ]
+}

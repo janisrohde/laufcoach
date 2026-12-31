@@ -2083,5 +2083,387 @@
     "text": "Hinteres Knie leicht beugen, Ferse bleibt unten: 30 Sek. halten. Nur angenehm ziehen, nicht wippen. Dann das andere Bein."
    }
   ]
+ },
+ "N1": {
+  "src": "videos/N1.mp4",
+  "poster": "videos/N1.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Mit dem Rücken zur Stufe, etwa 2 Fußlängen davor. Ein Fußrücken liegt hinten auf der Stufe, eine Hand an der Wand."
+   },
+   {
+    "t": 2.8,
+    "label": "Runter",
+    "text": "Oberkörper ein kleines Stück nach vorn, vorderes Knie beugen. In 3 Sek. halb runter."
+   },
+   {
+    "t": 6,
+    "label": "Hoch",
+    "text": "Mit der ganzen vorderen Fußsohle wieder hochdrücken."
+   },
+   {
+    "t": 7.5,
+    "label": "Tiefer",
+    "text": "Später: bis der vordere Oberschenkel fast waagerecht ist. Das Gewicht ist auf dem vorderen Fuß."
+   },
+   {
+    "t": 11.8,
+    "label": "Fehler",
+    "text": "Das vordere Knie fällt nach innen oder die Ferse hebt ab."
+   },
+   {
+    "t": 15.4,
+    "label": "Nochmal",
+    "text": "Vorderer Fuß drückt, Knie über dem Zeh. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "N2": {
+  "src": "videos/N2.mp4",
+  "poster": "videos/N2.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Socken an, auf den Rücken legen. Fersen auf den glatten Boden, Zehen hochziehen."
+   },
+   {
+    "t": 2.8,
+    "label": "Hoch",
+    "text": "Becken hochdrücken, bis Knie, Hüfte und Schultern eine Linie sind."
+   },
+   {
+    "t": 4.2,
+    "label": "Rutschen",
+    "text": "Beide Fersen langsam in 4 Sek. wegrutschen lassen. Das Becken bleibt so lange oben, wie es geht."
+   },
+   {
+    "t": 8.2,
+    "label": "Zurück",
+    "text": "Becken ablegen, wenn die Beine fast gestreckt sind. Füße wieder ranziehen."
+   },
+   {
+    "t": 16,
+    "label": "Fehler",
+    "text": "Das Becken fällt sofort runter und die Füße rutschen zu schnell weg."
+   },
+   {
+    "t": 19.3,
+    "label": "Nochmal",
+    "text": "Becken oben, Fersen ganz langsam weg. Der Bauch ist fest."
+   }
+  ]
+ },
+ "N5": {
+  "src": "videos/N5.mp4",
+  "poster": "videos/N5.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Seitlich auf die unterste Stufe stellen. Ein Bein hängt neben der Stufe. Am Geländer festhalten."
+   },
+   {
+    "t": 3,
+    "label": "Runter",
+    "text": "Das Standbein bleibt fast gestreckt. Die Hüfte vom freien Bein in 3 Sek. sinken lassen."
+   },
+   {
+    "t": 6.2,
+    "label": "Hoch",
+    "text": "Mit dem Po vom Standbein wieder hochziehen, bis die freie Seite etwas höher ist. 1 Sek. halten."
+   },
+   {
+    "t": 14.2,
+    "label": "Fehler",
+    "text": "Nicht das Knie vom Standbein beugen. Nur das Becken bewegt sich."
+   },
+   {
+    "t": 17.7,
+    "label": "Nochmal",
+    "text": "Bein bleibt lang, Becken geht runter und hoch. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "N6": {
+  "src": "videos/N6.mp4",
+  "poster": "videos/N6.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Auf den Rücken legen, Arme zur Decke. Hüfte und Knie rechtwinklig. Den unteren Rücken sanft in die Matte drücken."
+   },
+   {
+    "t": 2.8,
+    "label": "Seite 1",
+    "text": "In 3 Sek. rechten Arm nach hinten und linkes Bein nach vorn, knapp über den Boden. Dabei ausatmen."
+   },
+   {
+    "t": 7.7,
+    "label": "Seite 2",
+    "text": "Zurück, dann linker Arm und rechtes Bein."
+   },
+   {
+    "t": 12.4,
+    "label": "Fehler",
+    "text": "Der Rücken hebt ab und macht ein Hohlkreuz."
+   },
+   {
+    "t": 16.3,
+    "label": "Nochmal",
+    "text": "Unter den Rücken passt keine Hand. Er klebt die ganze Zeit an der Matte."
+   }
+  ]
+ },
+ "D3": {
+  "src": "videos/D3.mp4",
+  "poster": "videos/D3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Knie dich mit einem Knie auf ein Kissen. Der andere Fuß steht vorn. Die Hände liegen auf dem vorderen Knie."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Spann den Po an und kipp das Becken leicht nach hinten. Schieb dann die Hüfte ein kleines Stück nach vorn, bis es vorn zieht. Halten und ruhig atmen."
+   },
+   {
+    "t": 11.5,
+    "label": "Fehler",
+    "text": "Fall nicht ins Hohlkreuz und schieb nicht zu weit nach vorn."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Der Oberkörper bleibt gerade, der Po fest. Dann das andere Bein."
+   }
+  ]
+ },
+ "D5": {
+  "src": "videos/D5.mp4",
+  "poster": "videos/D5.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Stell dich neben eine Wand und halt dich mit einer Hand fest. Beug das äußere Bein und nimm den Fuß hinter dir in die Hand."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Spann den Po an und bleib gerade. Zieh die Ferse sanft Richtung Po. Beide Knie bleiben nebeneinander. Halten und ruhig atmen."
+   },
+   {
+    "t": 11.5,
+    "label": "Fehler",
+    "text": "Mach kein Hohlkreuz. Das Knie darf nicht zur Seite wandern."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Es zieht vorn am Oberschenkel, nicht im Knie. Dann das andere Bein."
+   }
+  ]
+ },
+ "D6": {
+  "src": "videos/D6.mp4",
+  "poster": "videos/D6.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Leg dich auf den Rücken und stell beide Füße auf. Leg den rechten Knöchel auf den linken Oberschenkel, kurz über das Knie."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Greif mit beiden Händen hinter den linken Oberschenkel. Zieh das Bein sanft zu dir, bis es rechts im Po zieht. Halten und ruhig atmen."
+   },
+   {
+    "t": 11.5,
+    "label": "Fehler",
+    "text": "Heb Kopf und Schultern nicht hoch und zieh nicht mit Schwung."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Kopf und Schultern bleiben auf der Matte. Dann das andere Bein."
+   }
+  ]
+ },
+ "D7": {
+  "src": "videos/D7.mp4",
+  "poster": "videos/D7.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Stell dich seitlich neben eine Wand. Leg Hand und Unterarm an die Wand. Der Ellbogen ist rechtwinklig und auf Schulterhöhe."
+   },
+   {
+    "t": 2.7,
+    "label": "Richtig",
+    "text": "Mach mit dem Bein an der Wand einen kleinen Schritt nach vorn. Dreh die Brust langsam von der Wand weg, bis es vorn in der Brust zieht. Halten und ruhig atmen."
+   },
+   {
+    "t": 11.5,
+    "label": "Fehler",
+    "text": "Zieh die Schulter nicht hoch und dreh nicht zu weit."
+   },
+   {
+    "t": 15.2,
+    "label": "Nochmal",
+    "text": "Die Schulter bleibt unten, weg vom Ohr. Dann die andere Seite."
+   }
+  ]
+ },
+ "N3": {
+  "src": "videos/N3.mp4",
+  "poster": "videos/N3.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Rücken an die Wand, Füße hüftbreit, etwa 2 Fußlängen davor. Runterrutschen wie auf einen hohen Barhocker."
+   },
+   {
+    "t": 2.8,
+    "label": "Hoch",
+    "text": "Beide Fersen so hoch heben, wie es geht. Oben 1 Sek. halten. Der Rücken bleibt an der Wand."
+   },
+   {
+    "t": 5,
+    "label": "Runter",
+    "text": "Fersen in 2 Sek. wieder absenken."
+   },
+   {
+    "t": 7.2,
+    "label": "Füße",
+    "text": "Der Druck ist auf dem großen Zeh und dem Ballen."
+   },
+   {
+    "t": 11.5,
+    "label": "Fehler",
+    "text": "Du rutschst an der Wand hoch oder die Füße kippen nach außen."
+   },
+   {
+    "t": 17.1,
+    "label": "Nochmal",
+    "text": "Die Höhe bleibt gleich, nur die Fersen gehen hoch."
+   }
+  ]
+ },
+ "N4": {
+  "src": "videos/N4.mp4",
+  "poster": "videos/N4.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Aufrecht hinstellen, Füße nebeneinander, Zehen nach vorn. Hände vor der Brust."
+   },
+   {
+    "t": 2.8,
+    "label": "Runter",
+    "text": "Großer Schritt zur Seite. Po nach hinten und nur dieses Knie beugen, in 3 Sek. runter. Das andere Bein bleibt gestreckt."
+   },
+   {
+    "t": 7.2,
+    "label": "Zurück",
+    "text": "Mit dem Fuß zurückdrücken in den Stand."
+   },
+   {
+    "t": 8.9,
+    "label": "Von der Seite",
+    "text": "Der Po geht nach hinten, der Rücken bleibt gerade."
+   },
+   {
+    "t": 14.6,
+    "label": "Fehler",
+    "text": "Der Rücken wird rund oder das gebeugte Knie fällt nach innen."
+   },
+   {
+    "t": 18.3,
+    "label": "Nochmal",
+    "text": "Beide Füße bleiben ganz am Boden. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "N7": {
+  "src": "videos/N7.mp4",
+  "poster": "videos/N7.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Liegestütz, dann mit den Füßen zu den Händen laufen, bis der Po der höchste Punkt ist. Das Kissen liegt etwas vor den Händen."
+   },
+   {
+    "t": 2.8,
+    "label": "Runter",
+    "text": "Zu den Füßen schauen. Ellbogen beugen und den Kopf in 3 Sek. Richtung Kissen senken. Kurz davor stoppen."
+   },
+   {
+    "t": 6,
+    "label": "Hoch",
+    "text": "Hochdrücken, bis die Arme gestreckt sind. Der Po bleibt oben."
+   },
+   {
+    "t": 7.7,
+    "label": "Ellbogen",
+    "text": "Die Ellbogen zeigen schräg nach hinten, nicht gerade zur Seite."
+   },
+   {
+    "t": 12.1,
+    "label": "Fehler",
+    "text": "Der Po sinkt ab. Dann ist es nur ein normaler Liegestütz."
+   },
+   {
+    "t": 15.7,
+    "label": "Nochmal",
+    "text": "Po oben, Kopf langsam zum Kissen. Der Nacken bleibt lang."
+   }
+  ]
+ },
+ "N8": {
+  "src": "videos/N8.mp4",
+  "poster": "videos/N8.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Start",
+    "text": "Kleines Band um beide Fußmitten, am besten mit Schuhen. Hüftbreit neben die Wand stellen, eine Hand liegt leicht daran."
+   },
+   {
+    "t": 2.8,
+    "label": "Hoch",
+    "text": "Ein Knie langsam bis auf Hüfthöhe heben, Fußspitze hochziehen. Oben 1 Sek. halten."
+   },
+   {
+    "t": 5.2,
+    "label": "Runter",
+    "text": "Das Bein in 3 Sek. wieder absenken."
+   },
+   {
+    "t": 8.5,
+    "label": "Von vorn",
+    "text": "Das Becken bleibt gerade, das Standbein ist fest."
+   },
+   {
+    "t": 14,
+    "label": "Fehler",
+    "text": "Nicht nach hinten lehnen, damit das Knie höher kommt."
+   },
+   {
+    "t": 17.3,
+    "label": "Nochmal",
+    "text": "Groß bleiben, Knie hoch, Fußspitze hoch. Alle Wdh., dann Bein wechseln."
+   }
+  ]
  }
 }

@@ -1,0 +1,169 @@
+{
+ "id": "D7",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Brust dehnen",
+    "an der Wand"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 11.75,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 15.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 11.7,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 12,
+   "to": 15.299999999999999,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 15.6,
+   "to": 19.5,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.6,
+   "to": 2.8,
+   "text": "Unterarm *an die Wand*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 4.8,
+   "text": "Kleiner *Schritt nach vorn*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.8,
+   "to": 7.6,
+   "text": "Brust *weg von der Wand* drehen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 7.6,
+   "to": 11.7,
+   "text": "Halten · *ruhig atmen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 12,
+   "to": 15.3,
+   "text": "Schulter *hoch* · zu weit gedreht",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 15.6,
+   "to": 19.5,
+   "text": "Schulter bleibt *unten*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 8.5,
+   "to": 11.5,
+   "anchor": "br",
+   "r": 58,
+   "color": "green",
+   "label": "HIER ZIEHT ES",
+   "lx": 230,
+   "ly": 190
+  },
+  {
+   "type": "arrow",
+   "from": 3.2,
+   "to": 4.6,
+   "anchor": "toeR",
+   "fix": true,
+   "ox": -80,
+   "oy": -130,
+   "dx": -75,
+   "dy": 95,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 5.4,
+   "to": 7.4,
+   "anchor": "brust",
+   "fix": true,
+   "ox": 0,
+   "oy": 50,
+   "dx": 190,
+   "dy": -20,
+   "bend": 60,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.2,
+   "to": 14.9,
+   "anchor": "shR",
+   "fix": true,
+   "ox": 25,
+   "oy": -45,
+   "dx": 0,
+   "dy": -110,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "x",
+   "from": 13.7,
+   "to": 15.1,
+   "anchor": "chest",
+   "ox": 270,
+   "oy": -60
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Aufbau",
+   "text": "Stell dich seitlich neben eine Wand. Leg Hand und Unterarm an die Wand. Der Ellbogen ist rechtwinklig und auf Schulterhöhe."
+  },
+  {
+   "t": 2.7,
+   "label": "Richtig",
+   "text": "Mach mit dem Bein an der Wand einen kleinen Schritt nach vorn. Dreh die Brust langsam von der Wand weg, bis es vorn in der Brust zieht. Halten und ruhig atmen."
+  },
+  {
+   "t": 11.5,
+   "label": "Fehler",
+   "text": "Zieh die Schulter nicht hoch und dreh nicht zu weit."
+  },
+  {
+   "t": 15.2,
+   "label": "Nochmal",
+   "text": "Die Schulter bleibt unten, weg vom Ohr. Dann die andere Seite."
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+{
+ "id": "n5",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Hüfte senken",
+    "an der Stufe"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 14.35,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 17.75,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 14.299999999999999,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 14.6,
+   "to": 17.7,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 18,
+   "to": 24,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Seitlich auf die *Stufe* stellen",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3.1,
+   "to": 6.3,
+   "text": "Freie Hüfte *3 Sek.* senken",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 6.3,
+   "to": 8.4,
+   "text": "Hochziehen · *1 Sek.* halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.4,
+   "to": 11.5,
+   "text": "Standbein bleibt *lang*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.5,
+   "to": 14.2,
+   "text": "Du spürst es *seitlich am Po*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 14.6,
+   "to": 17.7,
+   "text": "Das *Knie* beugt sich",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 18,
+   "to": 21.4,
+   "text": "Nur das *Becken* geht runter",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 21.4,
+   "to": 24,
+   "text": "Und wieder *hoch*",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 11.7,
+   "to": 14.1,
+   "anchor": "gm",
+   "r": 58,
+   "color": "green",
+   "label": "HIER",
+   "lx": -190,
+   "ly": -170
+  },
+  {
+   "type": "arrow",
+   "from": 3.4,
+   "to": 6.1,
+   "anchor": "hipL",
+   "fix": true,
+   "ox": -135,
+   "oy": -40,
+   "dx": 0,
+   "dy": 150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 6.4,
+   "to": 8.1,
+   "anchor": "hipL",
+   "fix": true,
+   "ox": -135,
+   "oy": 110,
+   "dx": 0,
+   "dy": -150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 18.5,
+   "to": 21.2,
+   "anchor": "hipL",
+   "fix": true,
+   "ox": -135,
+   "oy": -40,
+   "dx": 0,
+   "dy": 150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 21.5,
+   "to": 23.6,
+   "anchor": "hipL",
+   "fix": true,
+   "ox": -135,
+   "oy": 110,
+   "dx": 0,
+   "dy": -150,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 15.6,
+   "to": 17.4,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": 190,
+   "oy": -90,
+   "dx": 0,
+   "dy": 150,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "line",
+   "from": 3.1,
+   "to": 14.1,
+   "anchors": [
+    "bl",
+    "br"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 18.2,
+   "to": 24,
+   "anchors": [
+    "bl",
+    "br"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 16.2,
+   "to": 17.6,
+   "anchor": "chest",
+   "ox": 250,
+   "oy": 0
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Seitlich auf die unterste Stufe stellen. Ein Bein hängt neben der Stufe. Am Geländer festhalten."
+  },
+  {
+   "t": 3,
+   "label": "Runter",
+   "text": "Das Standbein bleibt fast gestreckt. Die Hüfte vom freien Bein in 3 Sek. sinken lassen."
+  },
+  {
+   "t": 6.2,
+   "label": "Hoch",
+   "text": "Mit dem Po vom Standbein wieder hochziehen, bis die freie Seite etwas höher ist. 1 Sek. halten."
+  },
+  {
+   "t": 14.2,
+   "label": "Fehler",
+   "text": "Nicht das Knie vom Standbein beugen. Nur das Becken bewegt sich."
+  },
+  {
+   "t": 17.7,
+   "label": "Nochmal",
+   "text": "Bein bleibt lang, Becken geht runter und hoch. Alle Wdh., dann Bein wechseln."
+  }
+ ]
+}

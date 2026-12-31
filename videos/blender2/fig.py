@@ -196,6 +196,7 @@ def solve(st):
         da = (we - sh).normalized(); pe = po - da * po.dot(da)
         if pe.length < 1e-3: pe = da.orthogonal()
         M['upperarm.' + q] = (fmap(u0, (0, 1, 0), el - sh, pe), sh)
+        if s.get('u' + q): M['upperarm.' + q] = (Matrix.Rotation(math.radians(s['u' + q]), 3, el - sh) @ M['upperarm.' + q][0], sh)   # Oberarm weniger verdreht (Grad), sonst knickt die Schulter ein
         fd = we - el
         Rfa = fmap(f0, (0, 1, 0), fd, pe)
         hd0 = J0['palm.' + q] - J0['wrist.' + q]

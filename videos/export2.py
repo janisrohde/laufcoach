@@ -17,6 +17,7 @@ N = {
  'xw3': ('X-wade-3', ['X-wade-3', 'X-ferse-2']), 'xh1': ('X-huefte-1', ['X-huefte-1']), 'xh2': ('X-huefte-2', ['X-huefte-2']), 'xh3': ('X-huefte-3', ['X-huefte-3']),
  'xs1': ('X-schulter-1', ['X-schulter-1']), 'xs2': ('X-schulter-2', ['X-schulter-2']), 'xs3': ('X-schulter-3', ['X-schulter-3']),
  **{k: (k.capitalize(), [k]) for k in ('wade', 'innenwade', 'fusssohle', 'po', 'wadedehnen', 'huefte', 'beinhinten')},
+ **{f'n{i}': (f'N{i}', [f'N{i}']) for i in range(1, 9)}, **{k: (k, [k]) for k in ('D3', 'D5', 'D6', 'D7')},
  'fp39': ('FP39', ['39']), 'fp42': ('FP42', ['42']), 'fp44': ('FP44', ['44']), 'fp47': ('FP47', ['47']), 'fp49': ('FP49', ['49', 'PCS']),
 }
 P = OUT + '/index.json'; idx = json.load(open(P, encoding='utf-8'))

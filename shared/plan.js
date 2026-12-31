@@ -604,7 +604,7 @@ export function stretchFor(date, d, ov = {}) {
   if (!def || date < S.from || d.week < 1 || ov.sick) return null;
   // Gereizte Stellen nicht dehnen: Schienbein/Wade → keine Wade, Knie → keine Übung im Knien und nicht vorn am Oberschenkel
   const sore = (ov.extras || []).map((e) => e.area);
-  const skip = [...(ov.bone || sore.some((a) => ['schienbein', 'wade', 'ferse'].includes(a)) ? ['D1', 'D2'] : []), ...(sore.includes('knie') ? ['D3', 'D5'] : [])];
+  const skip = [...(ov.bone || sore.some((a) => ['schienbein', 'wade', 'ferse'].includes(a)) ? ['D1', 'D2'] : []), ...(sore.includes('knie') ? ['D3', 'D5'] : []), ...(ov.thighSore ? ['D4', 'D5'] : [])];
   const baseNote = d.type === 'fp' || d.type === 'rest' ? def.note : 'Dehn nach dem Training, nicht davor.';
   const use = def.items.filter((x) => !skip.includes(x.id));
   const left = use.length < def.items.length;

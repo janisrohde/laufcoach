@@ -20,7 +20,7 @@ async function send(path, body, msg) {
 /** Hinweis direkt beim Abhaken */
 const tell = (id) => {
   const p = k.products.find((x) => x.id === id) || {};
-  return p.maxPerWeek ? '. Sag deinen Eltern, dass du das nimmst.' : p.limitMg && !p.unitMg ? '. Trag unten ein, wie viel mg drin sind.' : '';
+  return p.maxPerWeek ? '. Sag deinen Eltern, dass du das nimmst.' : p.limitMg && !p.unitMg ? '. Trag erst unten die mg vom Etikett ein, dann nimm sie.' : '';
 };
 function todayHtml() {
   if (k.sunday) return `<section class="card"><h2>Heute ist frei</h2><p class="sub">Sonntags nimmst du nichts. Füll dafür unten die Box für die neue Woche.</p></section>`;

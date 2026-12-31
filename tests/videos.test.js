@@ -17,6 +17,9 @@ function keys() {
     (w.neu || []).forEach((n) => out.add(String(n.id)));
   }
   Object.keys(PLAN.fp.stations).forEach((s) => out.add(s));
+  // Neu ab 2027: Kraft-Übungen N1–N8 und Dehnen
+  PLAN.newExercises.forEach((e) => out.add(e.id));
+  PLAN.stretch.exercises.forEach((e) => out.add(e.videoKey || e.id));
   return [...out];
 }
 

@@ -1,0 +1,257 @@
+{
+ "id": "n2",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Fersen wegrutschen",
+    "in der Brücke"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 16.15,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 19.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 16.099999999999998,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 16.4,
+   "to": 19.3,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 19.6,
+   "to": 24.6,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "*Socken* an · glatter Boden",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 2.9,
+   "to": 4.3,
+   "text": "Becken *hoch*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 4.3,
+   "to": 8.3,
+   "text": "Fersen in *4 Sek.* wegrutschen",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.3,
+   "to": 9.5,
+   "text": "Becken *ablegen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 9.5,
+   "to": 11.2,
+   "text": "Füße wieder *ranziehen*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.4,
+   "to": 16.1,
+   "text": "Becken bleibt *lange oben*",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 16.4,
+   "to": 19.3,
+   "text": "Becken *fällt sofort* runter",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 19.6,
+   "to": 24.6,
+   "text": "Becken oben · *langsam* rutschen",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 17.7,
+   "to": 19.2,
+   "anchor": "P",
+   "r": 95,
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.0,
+   "to": 4.2,
+   "anchor": "P",
+   "fix": true,
+   "ox": 0,
+   "oy": -110,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 4.7,
+   "to": 8.2,
+   "anchor": "ankleL",
+   "fix": true,
+   "ox": -20,
+   "oy": -120,
+   "dx": -190,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 12.8,
+   "to": 16,
+   "anchor": "ankleL",
+   "fix": true,
+   "ox": -20,
+   "oy": -120,
+   "dx": -190,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 13.9,
+   "to": 16,
+   "anchor": "P",
+   "fix": true,
+   "ox": 0,
+   "oy": -90,
+   "dx": 0,
+   "dy": -130,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 17.3,
+   "to": 19.2,
+   "anchor": "P",
+   "fix": true,
+   "ox": 0,
+   "oy": -260,
+   "dx": 0,
+   "dy": 140,
+   "bend": 0,
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 20.4,
+   "to": 24,
+   "anchor": "ankleL",
+   "fix": true,
+   "ox": -20,
+   "oy": -120,
+   "dx": -190,
+   "dy": 0,
+   "bend": 0,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 3.9,
+   "to": 5.4,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 12.3,
+   "to": 13.8,
+   "anchors": [
+    "neck",
+    "P",
+    "kneeL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 17.8,
+   "to": 19.3,
+   "anchor": "chest",
+   "ox": 40,
+   "oy": -260
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Socken an, auf den Rücken legen. Fersen auf den glatten Boden, Zehen hochziehen."
+  },
+  {
+   "t": 2.8,
+   "label": "Hoch",
+   "text": "Becken hochdrücken, bis Knie, Hüfte und Schultern eine Linie sind."
+  },
+  {
+   "t": 4.2,
+   "label": "Rutschen",
+   "text": "Beide Fersen langsam in 4 Sek. wegrutschen lassen. Das Becken bleibt so lange oben, wie es geht."
+  },
+  {
+   "t": 8.2,
+   "label": "Zurück",
+   "text": "Becken ablegen, wenn die Beine fast gestreckt sind. Füße wieder ranziehen."
+  },
+  {
+   "t": 16,
+   "label": "Fehler",
+   "text": "Das Becken fällt sofort runter und die Füße rutschen zu schnell weg."
+  },
+  {
+   "t": 19.3,
+   "label": "Nochmal",
+   "text": "Becken oben, Fersen ganz langsam weg. Der Bauch ist fest."
+  }
+ ]
+}

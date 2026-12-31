@@ -2259,7 +2259,8 @@
             }
           ],
           "cue": "Wie eine Waage, Zehen zeigen runter.",
-          "easier": "Wackelig: die ganze Hand an die Wand. Zu schwer: Oberkörper nur halb nach vorn."
+          "easier": "Wackelig: die ganze Hand an die Wand. Zu schwer: Oberkörper nur halb nach vorn.",
+          "sides": "Rechts heißt: Du stehst auf dem rechten Bein."
         },
         {
           "id": "B4",
@@ -2355,13 +2356,34 @@
             {
               "from": 10,
               "sets": 3,
+              "text": "3×12 je Seite",
+              "weight": "ohne Gewicht",
+              "perSide": true,
+              "fp": 10,
+              "variant": {
+                "name": "Rudern mit einem Arm, Gleichgewicht",
+                "start": "Mach das Band im Türanker fest, auf Höhe der Brust. Geh so weit weg, bis es leicht gespannt ist. Ein Fuß steht vorn, einer hinten, dicht hintereinander. Kein Türanker? Band über die Klimmzugstange, im Knien ziehen.",
+                "steps": [
+                  "Zieh das Band mit einem Arm nach hinten zur Hüfte.",
+                  "Halt dein Gleichgewicht, der Bauch bleibt fest.",
+                  "Lass das Band langsam zurück.",
+                  "Mach alle Wiederholungen, dann wechsel den Arm."
+                ],
+                "mistake": "Das Becken kippt zur Seite weg.",
+                "tool": "Band + Türanker",
+                "watch": "Die Schultern bleiben unten. Das Becken bleibt gerade."
+              }
+            },
+            {
+              "from": 12,
+              "sets": 3,
               "text": "3×12 je Seite, auf einem Bein",
               "weight": "ohne Gewicht",
               "perSide": true,
               "fp": 10,
               "variant": {
                 "name": "Rudern mit einem Arm, Gleichgewicht",
-                "start": "Mach das Band im Türanker fest, auf Höhe der Brust. Geh so weit weg, bis es leicht gespannt ist. Die ersten 2 Wochen: ein Fuß vorn, einer hinten. Danach auf einem Bein. Kein Türanker? Band über die Klimmzugstange, im Knien ziehen.",
+                "start": "Mach das Band im Türanker fest, auf Höhe der Brust. Geh so weit weg, bis es leicht gespannt ist. Stell dich auf ein Bein. Kein Türanker? Band über die Klimmzugstange, im Knien ziehen.",
                 "steps": [
                   "Zieh das Band mit einem Arm nach hinten zur Hüfte.",
                   "Halt dein Gleichgewicht, der Bauch bleibt fest.",
@@ -4670,7 +4692,7 @@
         {
           "from": 19,
           "sets": 3,
-          "text": "3×12, in jeder Hand 3 kg auf den Knien abgestützt",
+          "text": "3×12, in jeder Hand 3 kg auf den Oberschenkeln abgestützt",
           "weight": "2 × 3 kg",
           "variant": {
             "start": "Lehn dich mit dem Rücken an die Wand. Die Füße stehen hüftbreit, etwa 2 Fußlängen vor der Wand. Rutsch runter wie auf einen hohen Barhocker. Stell in jeder Hand eine 3-kg-Hantel auf den Oberschenkeln ab."
@@ -4701,7 +4723,7 @@
         },
         {
           "sets": 3,
-          "text": "3×12, in jeder Hand 3 kg auf den Knien abgestützt",
+          "text": "3×12, in jeder Hand 3 kg auf den Oberschenkeln abgestützt",
           "weight": "2 × 3 kg"
         }
       ],
@@ -5024,7 +5046,7 @@
           "weight": "ohne Gewicht"
         }
       ],
-      "cue": "Po oben, Kopf langsam zum Kissen.",
+      "cue": "Po oben, Kopf langsam runter.",
       "careful": "Zwickt die Schulter heute schon: mach lieber Rudern oder „Band auseinanderziehen“.",
       "easier": "Zu leicht: Füße auf die unterste Stufe. Zu schwer: Hände auf die Stufe und nur halb runter.",
       "session": "B",
@@ -5797,7 +5819,8 @@
         "tool": "Matte",
         "hold": 40,
         "sets": 1,
-        "perSide": true
+        "perSide": true,
+        "sides": "Rechts heißt: Der rechte Knöchel liegt auf dem linken Oberschenkel."
       },
       {
         "id": "D7",
@@ -5815,7 +5838,8 @@
         "hold": 30,
         "sets": 1,
         "perSide": true,
-        "careful": "Zwickt die Schulter: Ellbogen tiefer legen oder weglassen."
+        "careful": "Zwickt die Schulter: Ellbogen tiefer legen oder weglassen.",
+        "sides": "Rechts heißt: Der rechte Arm ist an der Wand."
       }
     ]
   }

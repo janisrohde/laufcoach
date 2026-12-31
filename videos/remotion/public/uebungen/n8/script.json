@@ -1,0 +1,234 @@
+{
+ "id": "n8",
+ "elements": [
+  {
+   "type": "title",
+   "from": 0.2,
+   "to": 2.8,
+   "lines": [
+    "Knie hoch",
+    "gegen das Band"
+   ]
+  },
+  {
+   "type": "wipe",
+   "at": 2.85,
+   "color": "cyan"
+  },
+  {
+   "type": "wipe",
+   "at": 14.15,
+   "color": "red"
+  },
+  {
+   "type": "wipe",
+   "at": 17.35,
+   "color": "green"
+  },
+  {
+   "type": "badge",
+   "from": 3.0,
+   "to": 14.1,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "badge",
+   "from": 14.4,
+   "to": 17.3,
+   "kind": "FALSCH"
+  },
+  {
+   "type": "badge",
+   "from": 17.6,
+   "to": 23,
+   "kind": "RICHTIG"
+  },
+  {
+   "type": "caption",
+   "from": 0.4,
+   "to": 2.8,
+   "text": "Band um *beide Füße*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 3,
+   "to": 5.4,
+   "text": "Knie *auf Hüfthöhe* · 1 Sek. halten",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 5.4,
+   "to": 8.6,
+   "text": "In *3 Sek.* runter",
+   "color": "green"
+  },
+  {
+   "type": "caption",
+   "from": 8.6,
+   "to": 11.3,
+   "text": "Becken bleibt *gerade*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 11.3,
+   "to": 14.1,
+   "text": "Standbein bleibt *fest*",
+   "color": "cyan"
+  },
+  {
+   "type": "caption",
+   "from": 14.4,
+   "to": 17.3,
+   "text": "Du *lehnst dich zurück*",
+   "color": "red"
+  },
+  {
+   "type": "caption",
+   "from": 17.6,
+   "to": 23,
+   "text": "*Groß bleiben* · Fußspitze hoch",
+   "color": "green"
+  },
+  {
+   "type": "ring",
+   "from": 1,
+   "to": 2.8,
+   "anchor": "midR",
+   "r": 50,
+   "color": "green",
+   "label": "BAND HIER",
+   "lx": -60,
+   "ly": -190
+  },
+  {
+   "type": "ring",
+   "from": 4.2,
+   "to": 5.3,
+   "anchor": "toeR",
+   "r": 50,
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "arrow",
+   "from": 3.3,
+   "to": 5.2,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": 60,
+   "oy": -60,
+   "dx": 100,
+   "dy": -190,
+   "bend": -40,
+   "color": "green"
+  },
+  {
+   "type": "arrow",
+   "from": 15.4,
+   "to": 17.2,
+   "anchor": "neck",
+   "fix": true,
+   "ox": -60,
+   "oy": -60,
+   "dx": -170,
+   "dy": 30,
+   "bend": -40,
+   "color": "red"
+  },
+  {
+   "type": "arrow",
+   "from": 17.8,
+   "to": 19.6,
+   "anchor": "kneeR",
+   "fix": true,
+   "ox": 60,
+   "oy": -60,
+   "dx": 100,
+   "dy": -190,
+   "bend": -40,
+   "color": "green"
+  },
+  {
+   "type": "line",
+   "from": 9.6,
+   "to": 11.2,
+   "anchors": [
+    "hipR",
+    "hipL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 18.6,
+   "to": 20,
+   "anchors": [
+    "neck",
+    "P",
+    "ankleL"
+   ],
+   "color": "green",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "line",
+   "from": 15.9,
+   "to": 17.2,
+   "anchors": [
+    "neck",
+    "P",
+    "ankleL"
+   ],
+   "color": "red",
+   "lx": 0,
+   "ly": 0
+  },
+  {
+   "type": "x",
+   "from": 16,
+   "to": 17.3,
+   "anchor": "chest",
+   "ox": -270,
+   "oy": 100
+  }
+ ],
+ "kapitel": [
+  {
+   "t": 0,
+   "label": "Start",
+   "text": "Kleines Band um beide Fußmitten, am besten mit Schuhen. Hüftbreit neben die Wand stellen, eine Hand liegt leicht daran."
+  },
+  {
+   "t": 2.8,
+   "label": "Hoch",
+   "text": "Ein Knie langsam bis auf Hüfthöhe heben, Fußspitze hochziehen. Oben 1 Sek. halten."
+  },
+  {
+   "t": 5.2,
+   "label": "Runter",
+   "text": "Das Bein in 3 Sek. wieder absenken."
+  },
+  {
+   "t": 8.5,
+   "label": "Von vorn",
+   "text": "Das Becken bleibt gerade, das Standbein ist fest."
+  },
+  {
+   "t": 14,
+   "label": "Fehler",
+   "text": "Nicht nach hinten lehnen, damit das Knie höher kommt."
+  },
+  {
+   "t": 17.3,
+   "label": "Nochmal",
+   "text": "Groß bleiben, Knie hoch, Fußspitze hoch. Alle Wdh., dann Bein wechseln."
+  }
+ ]
+}

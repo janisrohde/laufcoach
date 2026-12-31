@@ -187,6 +187,16 @@ describe('Fehler aus der Prüfung am 31.12.', () => {
     expect(f({ extras: [{ area: 'schienbein' }] })).toEqual(['D3', 'D4', 'D5', 'D6', 'D7']);
     expect(f({ extras: [{ area: 'knie' }] })).toEqual(['D1', 'D2', 'D4', 'D6', 'D7']);
   });
+  it('Schmerz am Oberschenkel: dort nicht dehnen', () => {
+    const d = '2027-01-09';
+    const ids = (runs) => getDay(d, { overrides: adjust(d, { runs, today: d }).overrides }).stretch.items.map((i) => i.exId);
+    expect(ids([{ date: '2027-01-07', pain: 4, pain_where: 'oberschenkel' }])).toEqual(['D1', 'D2', 'D3', 'D6', 'D7']);
+    expect(ids([{ date: '2027-01-07', pain: 0, pain_where: '' }])).toContain('D5');
+  });
+  it('Rudern auf einem Bein erst ab Woche 12, Text passt zur Woche', () => {
+    const b4 = (w) => strengthSession('B', w, { fpFree: 12 }).items.find((i) => i.exId === 'B4');
+    expect(b4(10).start).toContain('einer hinten'); expect(b4(14).start).toContain('auf ein Bein'); expect(b4(14).start).not.toContain('Wochen');
+  });
   it('Coach darf eine leichte Woche nicht hart machen', () => {
     const c = (workout) => planChange({ action: 'set_workout', date: '2027-03-02', workout }, { today: '2027-03-01', shifts: [], manual: [], notes: [] }).ok;
     expect(c('Di Schwelle 2x12 min')).toBe(false); expect(c('Di Test 5 km')).toBe(false); expect(c('Locker (frei)')).toBe(true);
