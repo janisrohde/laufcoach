@@ -1,6 +1,5 @@
 // Baut aus der maschinenlesbaren `structure` eines Laufs (src/data/plan.json → workouts) eine Garmin-FIT-Workout-Datei.
 // Läuft im Worker und in Node. Gleicher Input ergibt immer dieselben Bytes.
-import { Encoder, Profile } from '@garmin/fitsdk';
 
 /** Höchstlängen, damit die Texte auf das kleine Display des Forerunner 55 passen. */
 export const MAX_STEP_NAME = 15;
@@ -89,13 +88,45 @@ export function workoutFit(name, structure, { serial, created } = {}) {
   if (Number.isNaN(ms)) throw new Error('created fehlt oder ist kein Datum');
 
   const steps = workoutSteps(structure);
-  const encoder = new Encoder();
-  encoder.onMesg(Profile.MesgNum.FILE_ID, {
-    type: 'workout', manufacturer: 'development', product: 0, serialNumber: serial, timeCreated: new Date(Math.floor(ms / 1000) * 1000),
-  });
-  encoder.onMesg(Profile.MesgNum.WORKOUT, { wktName: name, sport: 'running', subSport: 'generic', numValidSteps: steps.length });
-  steps.forEach((s) => encoder.onMesg(Profile.MesgNum.WORKOUT_STEP, s));
-  return encoder.close();
+  const file = new FitFile();
+  // Zeit in FIT = Sekunden seit 31.12.1989
+  file.message(0, [[0, 'enum', 5], [1, 'u16', 255], [2, 'u16', 0], [3, 'u32z', serial], [4, 'u32', Math.floor(ms / 1000) - 631065600]]);
+  file.message(26, [[4, 'enum', 1], [11, 'enum', 0], [6, 'u16', steps.length], [8, 'text', name]]);
+  for (const x of steps) {
+    file.message(27, [[254, 'u16', x.messageIndex], [0, 'text', x.wktStepName], [1, 'enum', DURATION[x.durationType]], [2, 'u32', x.durationValue],
+      [3, 'enum', TARGET[x.targetType]], [4, 'u32', x.targetValue], [5, 'u32', x.customTargetValueLow], [6, 'u32', x.customTargetValueHigh], [7, 'enum', INTENSITY[x.intensity]]]);
+  }
+  return file.close();
+}
+
+// ---------- FIT schreiben ----------
+// Selbst geschrieben: Der Encoder von Garmin reserviert 500 MB Speicher, das verbietet Cloudflare. Die Tests vergleichen mit ihm.
+const DURATION = { time: 0, distance: 1, open: 5, repeatUntilStepsCmplt: 6 };
+const TARGET = { speed: 0, heartRate: 1, open: 2 };
+const INTENSITY = { active: 0, rest: 1, warmup: 2, cooldown: 3, recovery: 4 };
+const TYPES = { enum: [0x00, 1], u16: [0x84, 2], u32: [0x86, 4], u32z: [0x8c, 4], text: [0x07, 0] };
+const CRC = [0x0000, 0xcc01, 0xd801, 0x1400, 0xf001, 0x3c00, 0x2800, 0xe401, 0xa001, 0x6c00, 0x7800, 0xb401, 0x5000, 0x9c01, 0x8801, 0x4400];
+function crc16(bytes) {
+  let c = 0;
+  for (const b of bytes) for (const n of [b & 15, b >> 4]) c = ((c >> 4) & 0x0fff) ^ CRC[c & 15] ^ CRC[n];
+  return c;
+}
+const le = (v, n) => Array.from({ length: n }, (_, i) => Math.floor(v / 256 ** i) & 255);
+class FitFile {
+  data = [];
+  /** fields = [[Feldnummer, Typ, Wert]]; fehlende Werte werden weggelassen. */
+  message(global, fields) {
+    const f = fields.filter(([, , v]) => v !== undefined).map(([num, type, v]) => {
+      const bytes = type === 'text' ? [...new TextEncoder().encode(v), 0] : le(v, TYPES[type][1]);
+      return { def: [num, bytes.length, TYPES[type][0]], bytes };
+    });
+    this.data.push(0x40, 0, 0, ...le(global, 2), f.length, ...f.flatMap((x) => x.def), 0x00, ...f.flatMap((x) => x.bytes));
+  }
+  close() {
+    const head = [14, 0x20, ...le(21225, 2), ...le(this.data.length, 4), 0x2e, 0x46, 0x49, 0x54]; // „.FIT“
+    const all = [...head, ...le(crc16(head), 2), ...this.data];
+    return Uint8Array.from([...all, ...le(crc16(all), 2)]);
+  }
 }
 
 function stepMinutes(s) {

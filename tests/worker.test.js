@@ -133,8 +133,11 @@ describe('Uhr', () => {
     expect(await (await call('/watch/ack', { method: 'POST', token: 'watch', body: { v: 'alt', ok: ['2027-01-05'] } })).json()).toMatchObject({ ok: false });
     expect(await (await call('/watch/ack', { method: 'POST', token: 'watch', body: { v: plan.v, ok: ['2027-01-05', '2030-01-01'], fail: [] } })).json()).toEqual({ ok: true });
     w = (await (await call('/day?date=2027-01-05', { token: t })).json()).watch; expect(w).toMatchObject({ setup: true, onWatch: true });
+    const bg = async (v) => call('/watch/ack', { method: 'POST', token: 'watch', body: { v, ok: [], fail: [], src: 'bg', err: 'bg ungeprueft: 2027-01-05' } });
+    await bg(plan.v); expect((await (await call('/day?date=2027-01-05', { token: t })).json()).watch.onWatch).toBe(true); // Bestätigtes bleibt
     await call('/coach/override', { method: 'POST', token: 'coach', body: { date: '2027-01-05', field: 'workout', value: 'Locker (frei)', reason: 'Müde.' } });
     w = (await (await call('/day?date=2027-01-05', { token: t })).json()).watch; expect(w.onWatch).toBe(false);
+    await bg((await (await call('/watch/plan', { token: 'watch' })).json()).v); w = (await (await call('/day?date=2027-01-05', { token: t })).json()).watch; expect(w).toMatchObject({ onWatch: false, loaded: true });
     const f2 = Buffer.from(await (await call('/watch/workout/2027-01-05.fit', { token: 'watch' })).arrayBuffer()); expect(f2.equals(bytes)).toBe(false);
   });
 });

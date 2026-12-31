@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { Decoder, Stream } from '@garmin/fitsdk';
+import { Decoder, Encoder, Profile, Stream } from '@garmin/fitsdk';
 import { PLAN, runMinutes } from '../shared/plan.js';
 import { workoutFit, structureTotals, watchName, MAX_STEP_NAME, MAX_WATCH_NAME } from '../shared/fit.js';
 
@@ -182,3 +182,19 @@ describe('watchName', () => {
     expect(names).toContain('Di 29.12. Schwelle 20min');
   });
 });
+
+describe('eigener Schreiber = Garmin-Encoder', () => {
+  const read = (bytes) => { const d = new Decoder(Stream.fromByteArray([...bytes])); expect(d.checkIntegrity()).toBe(true); const r = d.read(); expect(r.errors).toEqual([]); return r.messages; };
+  for (const [n, w] of Object.entries(PLAN.workouts)) {
+    it(n, () => {
+      const mine = read(workoutFit('Zügig Öl', w.structure, { serial: 4294967295, created: '2027-01-05T00:00:00Z' }));
+      const e = new Encoder(); // dieselben Nachrichten noch einmal durch den Encoder von Garmin
+      e.onMesg(Profile.MesgNum.FILE_ID, mine.fileIdMesgs[0]); e.onMesg(Profile.MesgNum.WORKOUT, mine.workoutMesgs[0]);
+      for (const s of mine.workoutStepMesgs) e.onMesg(Profile.MesgNum.WORKOUT_STEP, s);
+      expect(read(e.close())).toEqual(mine);
+      expect(mine.workoutMesgs[0]).toMatchObject({ wktName: 'Zügig Öl', sport: 'running' });
+      expect(mine.fileIdMesgs[0]).toMatchObject({ type: 'workout', manufacturer: 'development', serialNumber: 4294967295 });
+    });
+  }
+});
+it('der Server lädt keine Garmin-Bibliothek', async () => { const { readFileSync } = await import('node:fs'); expect(readFileSync('shared/fit.js', 'utf8')).not.toMatch(/^import/m); });

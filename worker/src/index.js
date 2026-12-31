@@ -270,7 +270,7 @@ async function watchStatus(env, date) {
     const run = plan.runs.find((r) => r.d === date);
     if (!run) return null;
     const [row, any] = await Promise.all([env.DB.prepare('SELECT hash, ok, at, err FROM watch_items WHERE date = ?').bind(date).first(), env.DB.prepare('SELECT MAX(at) AS at FROM watch_items').first()]);
-    return { name: run.n, setup: !!any?.at, onWatch: !!row && row.hash === run.h && row.ok === 1, at: row?.at || null, err: row && row.ok !== 1 ? row.err : null };
+    return { name: run.n, setup: !!any?.at, onWatch: !!row && row.hash === run.h && row.ok === 1, loaded: !!row && row.hash === run.h && row.ok === 2, at: row?.at || null, err: row && row.ok === 0 ? row.err : null };
   } catch (e) { console.log('watchStatus', e.message); return null; }
 }
 
@@ -463,6 +463,11 @@ async function handle(req, env, ctx) {
       const list = (x) => (Array.isArray(x) ? x.slice(0, 8) : []);
       const rows = [...list(b.ok).map((d) => [d, 1]), ...list(b.fail).map((d) => [d, 0])].map(([d, ok]) => [plan.runs.find((r) => r.d === d), ok]).filter(([r]) => r);
       if (rows.length) await env.DB.batch(rows.map(([r, ok]) => env.DB.prepare('INSERT OR REPLACE INTO watch_items (date, hash, ok, at, err) VALUES (?, ?, ?, ?, ?)').bind(r.d, r.h, ok, now(), ok ? null : str(b.err, 100))));
+      // Im Hintergrund empfangen, aber von der Uhr noch nicht nachgeprüft: ok = 2 (nie ein bestätigtes überschreiben)
+      if (b.src === 'bg') {
+        const got = plan.runs.filter((r) => String(b.err || '').slice(0, 200).includes(r.d));
+        if (got.length) await env.DB.batch(got.map((r) => env.DB.prepare('INSERT INTO watch_items (date, hash, ok, at, err) VALUES (?, ?, 2, ?, NULL) ON CONFLICT(date) DO UPDATE SET hash = excluded.hash, ok = 2, at = excluded.at, err = NULL WHERE watch_items.hash != excluded.hash OR watch_items.ok != 1').bind(r.d, r.h, now())));
+      }
       return reply({ ok: true });
     }
     return reply({ error: 'not found' }, 404);

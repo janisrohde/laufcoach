@@ -22,6 +22,7 @@ function pushCard(data) {
 function watchLine(day, w) {
   if (!w || state.date < today()) return '';
   if (w.onWatch) return `<p class="watch-line ok">${icon('watch')}Auf der Uhr seit ${esc(timeOf(w.at))} Uhr</p>`;
+  if (w.loaded) return `<p class="watch-line">${icon('watch')}Auf die Uhr geladen, noch nicht bestätigt</p>`;
   if (!w.setup && !day.adjusted && !day.shifted && !day.reasons?.length) return '';
   return `<p class="watch-line">${icon('watch')}Noch nicht auf der Uhr</p>`;
 }

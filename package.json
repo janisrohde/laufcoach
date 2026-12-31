@@ -14,7 +14,8 @@
   },
   "devDependencies": {
     "vite": "^6.0.0",
-    "vitest": "^2.1.0"
+    "vitest": "^2.1.0",
+    "@garmin/fitsdk": "^21.225.0"
   },
   "allowScripts": {
     "esbuild@0.25.12": true,
@@ -22,7 +23,6 @@
   },
   "dependencies": {
     "@fontsource-variable/inter": "^5.3.2",
-    "@fontsource/archivo-black": "^5.3.1",
-    "@garmin/fitsdk": "^21.225.0"
+    "@fontsource/archivo-black": "^5.3.1"
   }
 }
