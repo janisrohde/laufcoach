@@ -71,12 +71,15 @@ describe('Jeder Tag vom 16.11.2026 bis 07.02.2027', () => {
       }
     });
   });
-  it('ab 08.02.2027 Erholungswoche', () => {
-    expect(getDay('2027-02-08').recovery).toBe(true);
-    expect(getDay('2027-02-09')).toMatchObject({ type: 'run', workout: 'Locker (frei)' });
+  it('ab 08.02.2027 Teil 2, ab 03.05.2027 Erholungswoche', () => {
+    expect(getDay('2027-02-08')).toMatchObject({ week: 13, type: 'fp' });
+    expect(getDay('2027-02-09').workout).toBe('Di Fahrtspiel 10x1 min');
+    expect(getDay('2027-05-02')).toMatchObject({ week: 24, workout: 'Lang 9 km' });
+    expect(getDay('2027-05-03').recovery).toBe(true);
+    expect(getDay('2027-05-04')).toMatchObject({ type: 'run', workout: 'Locker (frei)' });
   });
   it('kein Tag ist leer oder kaputt', () => {
-    for (let d = '2026-11-12'; d < '2027-02-08'; d = addDays(d, 1)) {
+    for (let d = '2026-11-12'; d < '2027-05-03'; d = addDays(d, 1)) {
       const x = getDay(d);
       expect(x.title).toBeTruthy();
       if (x.type === 'strength') expect(x.items.length).toBeGreaterThanOrEqual(7);
@@ -137,7 +140,7 @@ describe('Kraft-Dosis laut 4.5/4.6', () => {
     expect(strengthSession('B', 2, { mini: true }).items.map((i) => i.exId)).toEqual(['B0', 'B1', 'B4', 'B6']);
   });
   it('Jede Übungskarte ist vollständig', () => {
-    for (let w = 0; w <= 12; w++) for (const k of ['A', 'B']) for (const it of strengthSession(k, w).items) {
+    for (let w = 0; w <= 24; w++) for (const k of ['A', 'B']) for (const it of strengthSession(k, w).items) {
       for (const f of ['name', 'why', 'start', 'watch', 'mistake', 'doseText', 'weight']) expect(it[f], `${it.id} W${w} ${f}`).toBeTruthy();
       expect(it.steps.length).toBeGreaterThanOrEqual(3);
     }

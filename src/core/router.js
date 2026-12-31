@@ -33,6 +33,7 @@ export function route() {
   if (base === 'lauf') { if (isDate(a)) state.date = a; state.data = null; return renderRunForm(); }
   if (base === 'training') state.mini = isMini(isDate(a) ? a : today());
   if (base === 'training') return renderTraining(isDate(a) ? a : today(), b !== undefined && /^\d+$/.test(b) ? +b : null);
+  if (base === 'dehnen') { state.mini = isMini(isDate(a) ? a : today()); return renderTraining(isDate(a) ? a : today(), b !== undefined && /^\d+$/.test(b) ? +b : null, 'dehnen'); }
   if (base === 'kalender') return renderKalender(a);
   switch (h) {
     case 'woche': history.replaceState(null, '', '#kalender'); return renderKalender();

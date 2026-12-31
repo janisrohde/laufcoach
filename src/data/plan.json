@@ -2,7 +2,7 @@
   "version": 1,
   "planStart": "2026-11-16",
   "week0Start": "2026-11-12",
-  "planEndExclusive": "2027-02-08",
+  "planEndExclusive": "2027-05-03",
   "weeks": [
     {
       "n": 1,
@@ -99,6 +99,102 @@
       "tue": "Di Test 5 km",
       "thu": "Locker (frei)",
       "sun": "Lang 10 km"
+    },
+    {
+      "n": 13,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Fahrtspiel 10x1 min",
+      "thu": "Locker (frei)",
+      "sun": "Lang 11 km"
+    },
+    {
+      "n": 14,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Schwelle 3x8 min",
+      "thu": "Do Entdecker-Lauf",
+      "sun": "Lang 12 km"
+    },
+    {
+      "n": 15,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Pyramide 1-2-3-2-1 min",
+      "thu": "Do Takt-Lauf",
+      "sun": "Lang 12 km"
+    },
+    {
+      "n": 16,
+      "level": 3,
+      "easy": true,
+      "tue": "Di Steigerungen",
+      "thu": "Do Puls-Pace-Check",
+      "sun": "Lang 10 km"
+    },
+    {
+      "n": 17,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Berg 6x40 s",
+      "thu": "Locker (frei)",
+      "sun": "Lang 12 km"
+    },
+    {
+      "n": 18,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Schwelle 4x6 min",
+      "thu": "Do Takt-Lauf",
+      "sun": "Lang 13 km"
+    },
+    {
+      "n": 19,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Schnell 6x2 min",
+      "thu": "Do Entdecker-Lauf",
+      "sun": "Lang 12 km"
+    },
+    {
+      "n": 20,
+      "level": 3,
+      "easy": true,
+      "tue": "Di Steigerungen",
+      "thu": "Do Puls-Pace-Check",
+      "sun": "Lang 10 km"
+    },
+    {
+      "n": 21,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Schwelle 2x12 min",
+      "thu": "Locker (frei)",
+      "sun": "Lang 12 km"
+    },
+    {
+      "n": 22,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Berg 8x40 s",
+      "thu": "Do Entdecker-Lauf",
+      "sun": "Lang 13 km"
+    },
+    {
+      "n": 23,
+      "level": 3,
+      "easy": false,
+      "tue": "Di Schnell 5x2:30 min",
+      "thu": "Do Takt-Lauf",
+      "sun": "Lang 13 km"
+    },
+    {
+      "n": 24,
+      "level": 3,
+      "easy": true,
+      "tue": "Di Test 5 km",
+      "thu": "Locker (frei)",
+      "sun": "Lang 9 km"
     }
   ],
   "week0": {
@@ -134,7 +230,15 @@
         "Drück die Runden-Taste, wenn du fertig bist."
       ],
       "structure": [
-        { "name": "Locker", "intensity": "active", "open": true, "hr": [145, 164] }
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "open": true,
+          "hr": [
+            145,
+            164
+          ]
+        }
       ]
     },
     "Lang 9 km": {
@@ -147,9 +251,29 @@
         "Lauf 0,5 km ganz langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
-        { "name": "Locker", "intensity": "active", "km": 7.5, "hr": [145, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 7.5,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
       ]
     },
     "Lang 10 km": {
@@ -162,9 +286,29 @@
         "Lauf 0,5 km ganz langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
-        { "name": "Locker", "intensity": "active", "km": 8.5, "hr": [145, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 8.5,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
       ]
     },
     "Lang 11 km": {
@@ -177,9 +321,29 @@
         "Lauf 0,5 km ganz langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
-        { "name": "Locker", "intensity": "active", "km": 9.5, "hr": [145, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 9.5,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
       ]
     },
     "Lang 12 km": {
@@ -192,9 +356,29 @@
         "Lauf 0,5 km ganz langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
-        { "name": "Locker", "intensity": "active", "km": 10.5, "hr": [145, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 10.5,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
       ]
     },
     "Lang 13 km": {
@@ -207,9 +391,29 @@
         "Lauf 0,5 km ganz langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
-        { "name": "Locker", "intensity": "active", "km": 11.5, "hr": [145, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 11.5,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
       ]
     },
     "Lang 14 km": {
@@ -222,9 +426,29 @@
         "Lauf 0,5 km ganz langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
-        { "name": "Locker", "intensity": "active", "km": 12.5, "hr": [145, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 12.5,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
       ]
     },
     "Di Steigerungen": {
@@ -238,13 +462,40 @@
         "Lauf 5 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "name": "Locker", "intensity": "active", "time": 1200, "hr": [145, 162] },
-        { "repeat": 6, "steps": [
-          { "name": "Schneller", "intensity": "active", "time": 20 },
-          { "name": "Traben", "intensity": "recovery", "time": 60 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 300 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "time": 1200,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "repeat": 6,
+          "steps": [
+            {
+              "name": "Schneller",
+              "intensity": "active",
+              "time": 20
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 60
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 300
+        }
       ]
     },
     "Di Zügig 3x6 min": {
@@ -258,12 +509,35 @@
         "Lauf 8 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "repeat": 3, "steps": [
-          { "name": "Zügig", "intensity": "active", "time": 360, "pace": ["5:40", "6:00"] },
-          { "name": "Traben", "intensity": "recovery", "time": 120 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 3,
+          "steps": [
+            {
+              "name": "Zügig",
+              "intensity": "active",
+              "time": 360,
+              "pace": [
+                "5:40",
+                "6:00"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schnell 8x1 min": {
@@ -277,12 +551,35 @@
         "Lauf 8 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "repeat": 8, "steps": [
-          { "name": "Schnell", "intensity": "active", "time": 60, "pace": ["4:30", "4:45"] },
-          { "name": "Traben", "intensity": "recovery", "time": 90 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 8,
+          "steps": [
+            {
+              "name": "Schnell",
+              "intensity": "active",
+              "time": 60,
+              "pace": [
+                "4:30",
+                "4:45"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 90
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schwelle 3x6 min": {
@@ -296,12 +593,35 @@
         "Lauf 8 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "repeat": 3, "steps": [
-          { "name": "Schwelle", "intensity": "active", "time": 360, "pace": ["5:15", "5:30"] },
-          { "name": "Traben", "intensity": "recovery", "time": 120 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 3,
+          "steps": [
+            {
+              "name": "Schwelle",
+              "intensity": "active",
+              "time": 360,
+              "pace": [
+                "5:15",
+                "5:30"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schnell 5x2 min": {
@@ -315,12 +635,35 @@
         "Lauf 8 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "repeat": 5, "steps": [
-          { "name": "Schnell", "intensity": "active", "time": 120, "pace": ["4:45", "5:00"] },
-          { "name": "Traben", "intensity": "recovery", "time": 120 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 5,
+          "steps": [
+            {
+              "name": "Schnell",
+              "intensity": "active",
+              "time": 120,
+              "pace": [
+                "4:45",
+                "5:00"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schwelle 2x10 min (Check)": {
@@ -336,11 +679,39 @@
         "Lauf 8 min langsam aus. Merk dir den Puls am Ende vom 2. Stück."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 900 },
-        { "name": "Schwelle 1", "intensity": "active", "time": 600, "pace": ["5:15", "5:30"] },
-        { "name": "Traben", "intensity": "recovery", "time": 120 },
-        { "name": "Schwelle 2", "intensity": "active", "time": 600, "pace": ["5:15", "5:30"] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 900
+        },
+        {
+          "name": "Schwelle 1",
+          "intensity": "active",
+          "time": 600,
+          "pace": [
+            "5:15",
+            "5:30"
+          ]
+        },
+        {
+          "name": "Traben",
+          "intensity": "recovery",
+          "time": 120
+        },
+        {
+          "name": "Schwelle 2",
+          "intensity": "active",
+          "time": 600,
+          "pace": [
+            "5:15",
+            "5:30"
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schwelle 4x5 min": {
@@ -354,12 +725,35 @@
         "Lauf 8 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "repeat": 4, "steps": [
-          { "name": "Schwelle", "intensity": "active", "time": 300, "pace": ["5:15", "5:30"] },
-          { "name": "Traben", "intensity": "recovery", "time": 90 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 4,
+          "steps": [
+            {
+              "name": "Schwelle",
+              "intensity": "active",
+              "time": 300,
+              "pace": [
+                "5:15",
+                "5:30"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 90
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schnell 4x2:30 min": {
@@ -373,12 +767,35 @@
         "Lauf 8 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
-        { "repeat": 4, "steps": [
-          { "name": "Schnell", "intensity": "active", "time": 150, "pace": ["4:45", "5:00"] },
-          { "name": "Traben", "intensity": "recovery", "time": 150 }
-        ] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 4,
+          "steps": [
+            {
+              "name": "Schnell",
+              "intensity": "active",
+              "time": 150,
+              "pace": [
+                "4:45",
+                "5:00"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 150
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
       ]
     },
     "Di Schwelle 20 min": {
@@ -391,9 +808,25 @@
         "Lauf 10 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 900 },
-        { "name": "Schwelle", "intensity": "active", "time": 1200, "pace": ["5:15", "5:30"] },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 600 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 900
+        },
+        {
+          "name": "Schwelle",
+          "intensity": "active",
+          "time": 1200,
+          "pace": [
+            "5:15",
+            "5:30"
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 600
+        }
       ]
     },
     "Di Test 5 km": {
@@ -409,9 +842,21 @@
         "Lauf 10 min langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 900 },
-        { "name": "Test 5 km", "intensity": "active", "km": 5 },
-        { "name": "Auslaufen", "intensity": "cooldown", "time": 600 }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 900
+        },
+        {
+          "name": "Test 5 km",
+          "intensity": "active",
+          "km": 5
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 600
+        }
       ]
     },
     "Do Puls-Pace-Check": {
@@ -426,10 +871,555 @@
         "Lauf ein paar Minuten langsam aus."
       ],
       "structure": [
-        { "name": "Einlaufen", "intensity": "warmup", "time": 600 },
-        { "name": "Puls 158-162", "intensity": "active", "time": 1200, "hr": [158, 162] },
-        { "name": "Auslaufen", "intensity": "cooldown", "open": true }
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 600
+        },
+        {
+          "name": "Puls 158-162",
+          "intensity": "active",
+          "time": 1200,
+          "hr": [
+            158,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "open": true
+        }
       ]
+    },
+    "Lang 9,5 km": {
+      "kind": "long",
+      "km": 9.5,
+      "summary": "9,5 km flach und locker. Dein Puls im Schnitt: höchstens 160.",
+      "steps": [
+        "Lauf 1 km langsam ein (Puls unter 162).",
+        "Lauf 8 km locker (Puls 145–162).",
+        "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "km": 1,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "km": 8,
+          "hr": [
+            145,
+            162
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "km": 0.5
+        }
+      ]
+    },
+    "Di Fahrtspiel 10x1 min": {
+      "kind": "tempo",
+      "reps": 10,
+      "summary": "10× 1 min flott, dazwischen 1 min locker. Du bestimmst das Tempo nach Gefühl.",
+      "steps": [
+        "Lauf 15 min langsam ein.",
+        "Lauf 10× 1 min flott. Such dir ein Ziel, zum Beispiel einen Baum. Du solltest noch kurze Sätze sagen können.",
+        "Trab nach jedem Stück 1 min langsam.",
+        "Lauf 12 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 900
+        },
+        {
+          "repeat": 10,
+          "steps": [
+            {
+              "name": "Flott",
+              "intensity": "active",
+              "time": 60
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 60
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 720
+        }
+      ],
+      "minutes": 45
+    },
+    "Di Schwelle 3x8 min": {
+      "kind": "tempo",
+      "reps": 3,
+      "summary": "3× 8 min an der Schwelle. Das heißt: angenehm hart.",
+      "steps": [
+        "Lauf 12 min langsam ein.",
+        "Lauf 3× 8 min angenehm hart: Tempo 5:15–5:30 min pro km.",
+        "Trab nach jedem Stück 2 min langsam.",
+        "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 3,
+          "steps": [
+            {
+              "name": "Schwelle",
+              "intensity": "active",
+              "time": 480,
+              "pace": [
+                "5:15",
+                "5:30"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
+      ],
+      "minutes": 50
+    },
+    "Di Pyramide 1-2-3-2-1 min": {
+      "kind": "tempo",
+      "reps": 1,
+      "summary": "Schnelle Stücke wie eine Pyramide: 1, 2, 3, 2 und 1 min. Dazwischen langsam traben.",
+      "steps": [
+        "Lauf 12 min langsam ein.",
+        "Lauf 1, 2, 3, 2 und 1 min schnell: Tempo 4:45–5:00 min pro km.",
+        "Trab nach jedem Stück 2 min langsam.",
+        "Lauf 10 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "name": "Schnell 1 min",
+          "intensity": "active",
+          "time": 60,
+          "pace": [
+            "4:45",
+            "5:00"
+          ]
+        },
+        {
+          "name": "Traben",
+          "intensity": "recovery",
+          "time": 120
+        },
+        {
+          "name": "Schnell 2 min",
+          "intensity": "active",
+          "time": 120,
+          "pace": [
+            "4:45",
+            "5:00"
+          ]
+        },
+        {
+          "name": "Traben",
+          "intensity": "recovery",
+          "time": 120
+        },
+        {
+          "name": "Schnell 3 min",
+          "intensity": "active",
+          "time": 180,
+          "pace": [
+            "4:45",
+            "5:00"
+          ]
+        },
+        {
+          "name": "Traben",
+          "intensity": "recovery",
+          "time": 120
+        },
+        {
+          "name": "Schnell 2 min",
+          "intensity": "active",
+          "time": 120,
+          "pace": [
+            "4:45",
+            "5:00"
+          ]
+        },
+        {
+          "name": "Traben",
+          "intensity": "recovery",
+          "time": 120
+        },
+        {
+          "name": "Schnell 1 min",
+          "intensity": "active",
+          "time": 60,
+          "pace": [
+            "4:45",
+            "5:00"
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 600
+        }
+      ],
+      "minutes": 40
+    },
+    "Di Berg 6x40 s": {
+      "kind": "tempo",
+      "reps": 6,
+      "summary": "6× 40 s zügig einen Hügel hoch. Runter gehst du immer langsam.",
+      "steps": [
+        "Lauf 15 min langsam ein, bis zu einem sanften Hügel.",
+        "Lauf 6× 40 s zügig hoch. Kurze Schritte, Blick nach vorn. Kein Sprint.",
+        "Geh oder trab nach jedem Stück 2 min ganz locker runter.",
+        "Lauf 15 min locker aus. Kein Hügel in der Nähe? Mach „Di Steigerungen“."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 900
+        },
+        {
+          "repeat": 6,
+          "steps": [
+            {
+              "name": "Berg hoch",
+              "intensity": "active",
+              "time": 40
+            },
+            {
+              "name": "Locker runter",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 900
+        }
+      ],
+      "minutes": 45
+    },
+    "Di Schwelle 4x6 min": {
+      "kind": "tempo",
+      "reps": 4,
+      "summary": "4× 6 min an der Schwelle. Das heißt: angenehm hart.",
+      "steps": [
+        "Lauf 12 min langsam ein.",
+        "Lauf 4× 6 min angenehm hart: Tempo 5:15–5:30 min pro km.",
+        "Trab nach jedem Stück 90 s langsam.",
+        "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 4,
+          "steps": [
+            {
+              "name": "Schwelle",
+              "intensity": "active",
+              "time": 360,
+              "pace": [
+                "5:15",
+                "5:30"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 90
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
+      ],
+      "minutes": 50
+    },
+    "Di Schnell 6x2 min": {
+      "kind": "tempo",
+      "reps": 6,
+      "summary": "6× 2 min schnell. Dazwischen langsam traben.",
+      "steps": [
+        "Lauf 12 min langsam ein.",
+        "Lauf 6× 2 min schnell: Tempo 4:45–5:00 min pro km.",
+        "Trab nach jedem Stück 2 min langsam.",
+        "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 6,
+          "steps": [
+            {
+              "name": "Schnell",
+              "intensity": "active",
+              "time": 120,
+              "pace": [
+                "4:45",
+                "5:00"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
+      ],
+      "minutes": 45
+    },
+    "Di Berg 8x40 s": {
+      "kind": "tempo",
+      "reps": 8,
+      "summary": "8× 40 s zügig einen Hügel hoch. Runter gehst du immer langsam.",
+      "steps": [
+        "Lauf 15 min langsam ein, bis zu einem sanften Hügel.",
+        "Lauf 8× 40 s zügig hoch. Kurze Schritte, Blick nach vorn. Kein Sprint.",
+        "Geh oder trab nach jedem Stück 2 min ganz locker runter.",
+        "Lauf 12 min locker aus. Kein Hügel in der Nähe? Mach „Di Steigerungen“."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 900
+        },
+        {
+          "repeat": 8,
+          "steps": [
+            {
+              "name": "Berg hoch",
+              "intensity": "active",
+              "time": 40
+            },
+            {
+              "name": "Locker runter",
+              "intensity": "recovery",
+              "time": 120
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 720
+        }
+      ],
+      "minutes": 50
+    },
+    "Di Schwelle 2x12 min": {
+      "kind": "tempo",
+      "reps": 2,
+      "summary": "2× 12 min angenehm hart. Dazwischen kurz traben.",
+      "steps": [
+        "Lauf 12 min langsam ein.",
+        "Lauf 2× 12 min angenehm hart: Tempo 5:15–5:30 min pro km.",
+        "Trab nach jedem Stück 3 min langsam.",
+        "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 2,
+          "steps": [
+            {
+              "name": "Schwelle",
+              "intensity": "active",
+              "time": 720,
+              "pace": [
+                "5:15",
+                "5:30"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 180
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
+      ],
+      "minutes": 50
+    },
+    "Di Schnell 5x2:30 min": {
+      "kind": "tempo",
+      "reps": 5,
+      "summary": "5× 2:30 min schnell. Dazwischen langsam traben.",
+      "steps": [
+        "Lauf 12 min langsam ein.",
+        "Lauf 5× 2:30 min schnell: Tempo 4:45–5:00 min pro km.",
+        "Trab nach jedem Stück 2:30 min langsam.",
+        "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720
+        },
+        {
+          "repeat": 5,
+          "steps": [
+            {
+              "name": "Schnell",
+              "intensity": "active",
+              "time": 150,
+              "pace": [
+                "4:45",
+                "5:00"
+              ]
+            },
+            {
+              "name": "Traben",
+              "intensity": "recovery",
+              "time": 150
+            }
+          ]
+        },
+        {
+          "name": "Auslaufen",
+          "intensity": "cooldown",
+          "time": 480
+        }
+      ],
+      "minutes": 45
+    },
+    "Do Entdecker-Lauf": {
+      "kind": "easy",
+      "summary": "Lauf locker eine Strecke, die du noch nicht kennst. Etwa 6–7 km.",
+      "steps": [
+        "Such dir vorher auf der Karte einen neuen Weg aus und sag zu Hause, wo du läufst.",
+        "Lauf locker. Du kannst noch reden. Puls 145–162.",
+        "Bleib ruhig mal stehen und schau dich um.",
+        "Drück die Runden-Taste, wenn du fertig bist."
+      ],
+      "structure": [
+        {
+          "name": "Locker",
+          "intensity": "active",
+          "open": true,
+          "hr": [
+            145,
+            162
+          ]
+        }
+      ],
+      "minutes": 45
+    },
+    "Do Takt-Lauf": {
+      "kind": "easy",
+      "summary": "Locker laufen und 4× 3 min auf kurze, leise Schritte achten.",
+      "steps": [
+        "Lauf 12 min locker ein.",
+        "Lauf 4× 3 min mit kurzen, leisen Schritten (etwa 170 pro Minute). Nicht schneller werden.",
+        "Lauf nach jedem Stück 3 min ganz normal locker.",
+        "Lauf locker weiter, bis du etwa 6–7 km hast. Drück dann die Runden-Taste."
+      ],
+      "structure": [
+        {
+          "name": "Einlaufen",
+          "intensity": "warmup",
+          "time": 720,
+          "hr": [
+            120,
+            162
+          ]
+        },
+        {
+          "repeat": 4,
+          "steps": [
+            {
+              "name": "Kurze Schritte",
+              "intensity": "active",
+              "time": 180,
+              "hr": [
+                145,
+                162
+              ]
+            },
+            {
+              "name": "Normal locker",
+              "intensity": "active",
+              "time": 180,
+              "hr": [
+                145,
+                162
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Locker weiter",
+          "intensity": "cooldown",
+          "open": true
+        }
+      ],
+      "reps": 4,
+      "minutes": 45
     }
   },
   "zones": [
@@ -3374,5 +4364,1353 @@
         "B4"
       ]
     }
+  },
+  "block2": {
+    "from": 13,
+    "start": "2027-02-08",
+    "status": "Vorschlag",
+    "goal": "Fitter werden und Spaß haben. Kein Wettkampf.",
+    "rules": [
+      "Höchstens 2 anstrengende Läufe pro Woche: Dienstag und der lange Lauf am Sonntag. Donnerstag ist immer locker.",
+      "Der lange Lauf wird höchstens 10 % länger als dein längster Lauf der letzten 30 Tage. Ist der Plan höher, gilt die kleinere Zahl.",
+      "Jede 4. Woche ist leichter.",
+      "Zieht oder zwickt etwas bei schnellem Laufen: Dienstag locker statt schnell, bis es 7 Tage ruhig ist.",
+      "Wächst du gerade schnell oder bist du oft müde: Bleib 2–3 Wochen beim gleichen langen Lauf und lass ein schnelles Stück weg.",
+      "Verpasst: nicht nachholen."
+    ],
+    "startCheck": "Der erste lange Lauf ist dann 10 % länger als der längste der letzten 30 Tage, abgerundet auf 9, 9,5 oder ganze km. Danach steigerst du jede Woche genauso, bis du den Plan eingeholt hast. Leichte Wochen bleiben leicht."
+  },
+  "paceZones": {
+    "Di Schwelle 3x8 min": "schwelle",
+    "Di Schwelle 4x6 min": "schwelle",
+    "Di Schwelle 2x12 min": "schwelle",
+    "Di Schnell 6x2 min": "schnell",
+    "Di Schnell 5x2:30 min": "schnell",
+    "Di Pyramide 1-2-3-2-1 min": "schnell"
+  },
+  "newExercises": [
+    {
+      "id": "N1",
+      "name": "Bulgarischer Ausfallschritt",
+      "why": "Ein Bein macht fast die ganze Arbeit, wie beim Laufen. Das macht Po und Oberschenkel stark.",
+      "start": "Stell dich mit dem Rücken zur untersten Treppenstufe, etwa 2 Fußlängen davor. Leg einen Fuß mit dem Fußrücken hinten auf die Stufe. Der andere Fuß steht flach vorn. Eine Hand liegt leicht an der Wand oder am Geländer.",
+      "steps": [
+        "Kipp den Oberkörper ein kleines Stück nach vorn. Der Rücken bleibt gerade.",
+        "Beug das vordere Knie und senk dich in 3 s ab.",
+        "Stopp, wenn das vordere Knie halb gebeugt ist. Tiefer erst ab Stufe 2.",
+        "Drück dich mit der ganzen vorderen Fußsohle wieder hoch.",
+        "Mach alle Wiederholungen, dann wechsel das Bein."
+      ],
+      "watch": "Das vordere Knie zeigt zum zweiten Zeh. Fast dein ganzes Gewicht ist auf dem vorderen Fuß.",
+      "mistake": "Das vordere Knie fällt nach innen oder die Ferse hebt ab.",
+      "tool": "Stufe, Wand",
+      "focus": [
+        "huefte",
+        "oberschenkel",
+        "knie"
+      ],
+      "dose": [
+        {
+          "from": 13,
+          "sets": 2,
+          "text": "2×6 je Seite, halb tief, eine Hand an der Wand",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 15,
+          "sets": 3,
+          "text": "3×8 je Seite, bis der vordere Oberschenkel fast waagerecht ist",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 16,
+          "sets": 2,
+          "text": "2×8 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 17,
+          "sets": 3,
+          "text": "3×8 je Seite, in jeder Hand 2 kg",
+          "weight": "2 × 2 kg",
+          "perSide": true
+        },
+        {
+          "from": 20,
+          "sets": 2,
+          "text": "2×8 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        }
+      ],
+      "cue": "Vorderer Fuß drückt, Knie über Zeh.",
+      "careful": "Nur machen, wenn Knie und Bein in den letzten 14 Tagen höchstens 2 von 10 wehgetan haben. Sonst bleib beim Runtertippen vom Buch.",
+      "easier": "Zu leicht: Hanteln nehmen oder unten 2 s halten. Zu schwer: beide Füße am Boden, normaler Ausfallschritt.",
+      "session": "A",
+      "replaces": "A3",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×6 je Seite, halb tief, eine Hand an der Wand",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite, bis der vordere Oberschenkel fast waagerecht ist",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite, in jeder Hand 2 kg",
+          "weight": "2 × 2 kg",
+          "perSide": true
+        }
+      ],
+      "stop": "Hör auf, wenn das Knie mehr als 3 von 10 wehtut oder der Knochen direkt unter der Kniescheibe zieht. Tut es am nächsten Morgen noch weh: nächstes Mal wieder Runtertippen vom Buch."
+    },
+    {
+      "id": "N2",
+      "name": "Fersen wegrutschen in der Brücke",
+      "why": "Macht die Rückseite vom Oberschenkel stark, während sie länger wird. Die Rückseite bremst dein Bein bei jedem Schritt.",
+      "start": "Zieh Socken an und leg dich auf den Rücken auf glatten Boden (Laminat oder Fliesen). Unter Rücken und Kopf liegt die Matte, die Füße sind auf dem glatten Boden. Beug die Knie, stell beide Fersen auf und zieh die Zehen hoch. Die Arme liegen neben dem Körper.",
+      "steps": [
+        "Drück das Becken hoch, bis Knie, Hüfte und Schultern eine Linie sind.",
+        "Lass beide Fersen langsam in 4 s von dir wegrutschen. Das Becken bleibt so lange oben, wie es geht.",
+        "Leg das Becken ab, wenn die Beine fast gestreckt sind.",
+        "Zieh die Füße wieder ran und fang neu an."
+      ],
+      "watch": "Du spürst es hinten am Oberschenkel. Der Bauch ist fest, kein Hohlkreuz.",
+      "mistake": "Das Becken fällt sofort runter und die Füße rutschen zu schnell weg.",
+      "tool": "Matte, Socken, glatter Boden",
+      "focus": [
+        "oberschenkel",
+        "huefte"
+      ],
+      "dose": [
+        {
+          "from": 9,
+          "sets": 2,
+          "text": "2×8, nur bis zur halben Strecke",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 11,
+          "sets": 2,
+          "text": "2×10, in 4 s bis fast ganz gestreckt",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 12,
+          "sets": 2,
+          "text": "2×8 (leichte Woche)",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 13,
+          "sets": 3,
+          "text": "3×8, in 4 s bis fast ganz gestreckt",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 16,
+          "sets": 2,
+          "text": "2×8 (leichte Woche)",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 17,
+          "sets": 3,
+          "text": "3×10, in 4 s, Arme vor der Brust gekreuzt",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 24,
+          "sets": 2,
+          "text": "2×8 (leichte Woche)",
+          "weight": "ohne Gewicht"
+        }
+      ],
+      "cue": "Becken oben, Fersen gaaanz langsam weg.",
+      "careful": "Muskelkater hinten am Oberschenkel ist am Anfang normal. Darum startest du mit wenig.",
+      "easier": "Zu leicht: Arme vor der Brust kreuzen. Zu schwer: nur 20 cm weit rutschen.",
+      "session": "A",
+      "replaces": "A4",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×8, nur bis zur halben Strecke",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×8, in 4 s bis fast ganz gestreckt",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×10, in 4 s, Arme vor der Brust gekreuzt",
+          "weight": "ohne Gewicht"
+        }
+      ],
+      "stop": "Hör auf bei einem Stich oder Krampf hinten am Oberschenkel oder wenn der Rücken wehtut. Bei Krampf: Bein lang machen und locker ausschütteln."
+    },
+    {
+      "id": "N3",
+      "name": "Wandsitz mit Fersen heben",
+      "why": "Trainiert den tiefen Wadenmuskel und den Oberschenkel zusammen. Der tiefe Wadenmuskel schiebt dich beim Laufen nach vorn.",
+      "start": "Lehn dich mit dem Rücken an die Wand. Die Füße stehen hüftbreit, etwa 2 Fußlängen vor der Wand. Rutsch runter wie auf einen hohen Barhocker. Die Hände liegen locker auf den Oberschenkeln.",
+      "steps": [
+        "Bleib in dieser Höhe. Der Rücken bleibt an der Wand.",
+        "Heb beide Fersen so hoch, wie es geht.",
+        "Halt oben 1 s.",
+        "Senk die Fersen in 2 s wieder ab."
+      ],
+      "watch": "Die Knie bleiben gleich stark gebeugt. Nur die Fersen bewegen sich. Der Druck ist auf dem großen Zeh und dem Ballen.",
+      "mistake": "Du rutschst beim Fersenheben an der Wand hoch oder die Füße kippen nach außen.",
+      "tool": "Wand",
+      "focus": [
+        "wade",
+        "oberschenkel"
+      ],
+      "dose": [
+        {
+          "from": 17,
+          "sets": 2,
+          "text": "2×10",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 18,
+          "sets": 3,
+          "text": "3×10",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 19,
+          "sets": 3,
+          "text": "3×12, in jeder Hand 3 kg auf den Knien abgestützt",
+          "weight": "2 × 3 kg"
+        },
+        {
+          "from": 20,
+          "sets": 2,
+          "text": "2×10 (leichte Woche)",
+          "weight": "ohne Gewicht"
+        }
+      ],
+      "cue": "Höhe bleibt, nur die Fersen gehen hoch.",
+      "careful": "Tut das Schienbein beim Drücken auf den Knochen weh: heute weglassen.",
+      "easier": "Zu leicht: Hanteln auf die Oberschenkel stellen. Zu schwer: weniger tief sitzen.",
+      "session": "A",
+      "replaces": "A5",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×10",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×10",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×12, in jeder Hand 3 kg auf den Knien abgestützt",
+          "weight": "2 × 3 kg"
+        }
+      ],
+      "stop": "Hör auf, wenn das Knie vorn oder die Achillessehne mehr als 3 von 10 wehtut. Tut es genau an einem Punkt am Schienbeinknochen weh: keine Wadenübungen und nicht laufen. Sag es deinen Eltern."
+    },
+    {
+      "id": "N4",
+      "name": "Ausfallschritt zur Seite",
+      "why": "Beim Laufen geht alles nur nach vorn. Diese Übung macht Po und Innenseite der Beine auch zur Seite stark.",
+      "start": "Stell dich aufrecht hin, Füße nebeneinander, Zehen nach vorn. Du brauchst links und rechts 1 m Platz. Die Hände sind vor der Brust.",
+      "steps": [
+        "Mach mit dem rechten Fuß einen großen Schritt zur Seite.",
+        "Schieb den Po nach hinten und beug nur das rechte Knie. Das linke Bein bleibt gestreckt.",
+        "Senk dich in 3 s ab, höchstens bis der rechte Oberschenkel fast waagerecht ist.",
+        "Drück dich mit dem rechten Fuß zurück in den Stand.",
+        "Mach alle Wiederholungen, dann wechsel das Bein."
+      ],
+      "watch": "Beide Füße bleiben ganz am Boden. Das gebeugte Knie zeigt in die gleiche Richtung wie die Zehen.",
+      "mistake": "Der Rücken wird rund oder das gebeugte Knie fällt nach innen.",
+      "tool": "Nichts",
+      "focus": [
+        "huefte",
+        "oberschenkel",
+        "knie"
+      ],
+      "dose": [
+        {
+          "from": 21,
+          "sets": 2,
+          "text": "2×6 je Seite, halb tief",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 22,
+          "sets": 3,
+          "text": "3×8 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 23,
+          "sets": 3,
+          "text": "3×8 je Seite, eine Hantel vor der Brust",
+          "weight": "1 × 3 kg",
+          "perSide": true
+        },
+        {
+          "from": 24,
+          "sets": 2,
+          "text": "2×6 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        }
+      ],
+      "cue": "Po nach hinten, ein Bein bleibt lang.",
+      "careful": "Geh nur so tief, wie die Innenseite angenehm zieht.",
+      "easier": "Zu leicht: Hantel vor die Brust. Zu schwer: kleiner Schritt und weniger tief.",
+      "session": "A",
+      "replaces": "A3",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×6 je Seite, halb tief",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite, eine Hantel vor der Brust",
+          "weight": "1 × 3 kg",
+          "perSide": true
+        }
+      ],
+      "stop": "Hör auf bei einem Stich in der Leiste oder wenn das Knie mehr als 3 von 10 wehtut."
+    },
+    {
+      "id": "N5",
+      "name": "Hüfte senken und heben an der Stufe",
+      "why": "Trainiert den Muskel seitlich am Po. Er hält beim Laufen dein Becken gerade.",
+      "start": "Stell dich seitlich auf die unterste Treppenstufe. Ein Fuß steht ganz auf der Stufe, das andere Bein hängt neben der Stufe in der Luft. Halt dich am Geländer fest.",
+      "steps": [
+        "Das Standbein bleibt fast gestreckt.",
+        "Lass die Hüfte vom freien Bein in 3 s langsam nach unten sinken.",
+        "Zieh diese Hüfte mit dem Po vom Standbein wieder hoch, bis sie ein kleines Stück höher ist als die andere.",
+        "Halt oben 1 s. Mach alle Wiederholungen, dann wechsel das Bein."
+      ],
+      "watch": "Du spürst es seitlich am Po vom Standbein. Nur das Becken bewegt sich.",
+      "mistake": "Du beugst das Knie vom Standbein, statt die Hüfte zu bewegen.",
+      "tool": "Stufe mit Geländer",
+      "focus": [
+        "huefte",
+        "knie"
+      ],
+      "dose": [
+        {
+          "from": 9,
+          "sets": 2,
+          "text": "2×8 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 10,
+          "sets": 3,
+          "text": "3×8 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 11,
+          "sets": 3,
+          "text": "3×10 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 12,
+          "sets": 2,
+          "text": "2×10 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 13,
+          "sets": 3,
+          "text": "3×10 je Seite, Hantel in der Hand vom freien Bein",
+          "weight": "1 × 3 kg",
+          "perSide": true
+        },
+        {
+          "from": 16,
+          "sets": 2,
+          "text": "2×10 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 17,
+          "sets": 2,
+          "text": "2×10 je Seite, Hantel in der Hand vom freien Bein",
+          "weight": "1 × 3 kg",
+          "perSide": true
+        },
+        {
+          "from": 20,
+          "sets": 2,
+          "text": "2×10 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        }
+      ],
+      "cue": "Bein bleibt lang, Becken geht runter und hoch.",
+      "careful": "Zieht es außen am Knie oder an der Hüfte: nur bis zur geraden Linie senken, nicht tiefer.",
+      "easier": "Zu leicht: Hantel in die Hand vom freien Bein. Zu schwer: nur halb so weit senken.",
+      "session": "B",
+      "replaces": "B1",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×8 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×10 je Seite",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×10 je Seite, Hantel in der Hand vom freien Bein",
+          "weight": "1 × 3 kg",
+          "perSide": true
+        }
+      ],
+      "stop": "Hör auf, wenn es außen am Knie, außen an der Hüfte oder in der Leiste mehr als 3 von 10 wehtut."
+    },
+    {
+      "id": "N6",
+      "name": "Käfer in Rückenlage",
+      "why": "Dein Bauch lernt, den Rücken ruhig zu halten, während Arme und Beine sich bewegen. Genau das passiert beim Laufen.",
+      "start": "Leg dich auf den Rücken auf die Matte. Streck beide Arme senkrecht zur Decke. Heb die Beine, sodass Hüfte und Knie rechtwinklig sind, wie auf einem Stuhl.",
+      "steps": [
+        "Drück den unteren Rücken sanft in die Matte.",
+        "Senk in 3 s den rechten Arm nach hinten und streck das linke Bein nach vorn, knapp über den Boden.",
+        "Atme dabei aus.",
+        "Komm zurück und mach die andere Seite: linker Arm, rechtes Bein."
+      ],
+      "watch": "Der untere Rücken bleibt die ganze Zeit an der Matte. Unter den Rücken passt keine Hand.",
+      "mistake": "Der Rücken hebt ab und macht ein Hohlkreuz.",
+      "tool": "Matte",
+      "focus": [
+        "ruecken",
+        "huefte"
+      ],
+      "dose": [
+        {
+          "from": 13,
+          "sets": 2,
+          "text": "2×12 im Wechsel, Bein nur halb strecken",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 14,
+          "sets": 3,
+          "text": "3×12 im Wechsel, Bein ganz strecken",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 16,
+          "sets": 2,
+          "text": "2×12 im Wechsel (leichte Woche)",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 17,
+          "sets": 3,
+          "text": "3×16 im Wechsel, in jeder Hand 1 kg",
+          "weight": "2 × 1 kg"
+        },
+        {
+          "from": 20,
+          "sets": 2,
+          "text": "2×12 im Wechsel (leichte Woche)",
+          "weight": "ohne Gewicht"
+        }
+      ],
+      "cue": "Rücken klebt an der Matte.",
+      "careful": null,
+      "easier": "Zu leicht: kleine Hanteln in die Hände. Zu schwer: nur die Beine bewegen, die Arme bleiben oben.",
+      "session": "B",
+      "replaces": "B6",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×12 im Wechsel, Bein nur halb strecken",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×12 im Wechsel, Bein ganz strecken",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×16 im Wechsel, in jeder Hand 1 kg",
+          "weight": "2 × 1 kg"
+        }
+      ],
+      "stop": "Hör auf, wenn der untere Rücken wehtut oder du ihn nicht mehr unten halten kannst."
+    },
+    {
+      "id": "N7",
+      "name": "Schulter-Liegestütz (umgedrehtes V)",
+      "why": "Macht Schultern und Arme stark. Ein starker Oberkörper hält die Arme beim Laufen locker und ruhig.",
+      "start": "Leg ein Kissen auf die Matte. Geh in den Liegestütz. Lauf mit den Füßen zu den Händen, bis der Po der höchste Punkt ist, wie ein umgedrehtes V. Das Kissen liegt etwas vor den Händen.",
+      "steps": [
+        "Schau zu deinen Füßen. Die Hände stehen schulterbreit.",
+        "Beug die Ellbogen und senk den Kopf in 3 s Richtung Kissen.",
+        "Stopp kurz vor dem Kissen.",
+        "Drück dich wieder hoch, bis die Arme gestreckt sind. Der Po bleibt oben."
+      ],
+      "watch": "Die Ellbogen zeigen schräg nach hinten, nicht gerade zur Seite. Der Nacken bleibt lang.",
+      "mistake": "Der Po sinkt ab. Dann ist es nur ein normaler Liegestütz.",
+      "tool": "Matte, Kissen, Stufe",
+      "focus": [
+        "schulter"
+      ],
+      "dose": [
+        {
+          "from": 17,
+          "sets": 2,
+          "text": "2×6, Hände auf der Stufe, halb tief",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 18,
+          "sets": 3,
+          "text": "3×6, Hände auf dem Boden",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 20,
+          "sets": 2,
+          "text": "2×6 (leichte Woche)",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 21,
+          "sets": 3,
+          "text": "3×6, Füße auf der untersten Stufe",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "from": 24,
+          "sets": 2,
+          "text": "2×6, Hände auf dem Boden (leichte Woche)",
+          "weight": "ohne Gewicht"
+        }
+      ],
+      "cue": "Po oben, Kopf langsam zum Kissen.",
+      "careful": "Zwickt die Schulter heute schon: mach lieber Rudern oder „Band auseinanderziehen“.",
+      "easier": "Zu leicht: Füße auf die unterste Stufe. Zu schwer: Hände auf die Stufe und nur halb runter.",
+      "session": "B",
+      "replaces": "B5",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×6, Hände auf der Stufe, halb tief",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×6, Hände auf dem Boden",
+          "weight": "ohne Gewicht"
+        },
+        {
+          "sets": 3,
+          "text": "3×6, Füße auf der untersten Stufe",
+          "weight": "ohne Gewicht"
+        }
+      ],
+      "stop": "Hör auf, wenn die Schulter oder das Handgelenk zwickt, dir schwindelig wird oder die Arme zittern und du den Kopf nicht mehr sicher halten kannst."
+    },
+    {
+      "id": "N8",
+      "name": "Knie hoch gegen das Band",
+      "why": "Macht den Muskel stark, der dein Bein nach vorn hochzieht. Das Standbein übt dabei das Gleichgewicht.",
+      "start": "Leg das kleine Band um beide Fußmitten, am besten mit Schuhen. Stell dich hüftbreit neben eine Wand, eine Hand liegt leicht daran. Steh gerade.",
+      "steps": [
+        "Heb das rechte Knie langsam bis auf Hüfthöhe. Das Band wird lang.",
+        "Zieh dabei die Fußspitze hoch, damit das Band nicht abrutscht.",
+        "Halt oben 1 s.",
+        "Senk das Bein in 3 s wieder ab. Mach alle Wiederholungen, dann wechsel das Bein."
+      ],
+      "watch": "Du bleibst groß und gerade. Das Standbein ist fest, das Becken bleibt gerade.",
+      "mistake": "Du lehnst dich nach hinten, damit das Knie höher kommt.",
+      "tool": "Kleines Band, Wand",
+      "focus": [
+        "huefte",
+        "fuss"
+      ],
+      "dose": [
+        {
+          "from": 21,
+          "sets": 2,
+          "text": "2×8 je Seite, eine Hand an der Wand",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 22,
+          "sets": 3,
+          "text": "3×8 je Seite, ohne Wand",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 23,
+          "sets": 3,
+          "text": "3×8 je Seite, Band fester (kürzer nehmen)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "from": 24,
+          "sets": 2,
+          "text": "2×8 je Seite (leichte Woche)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        }
+      ],
+      "cue": "Groß bleiben, Knie hoch, Fußspitze hoch.",
+      "careful": "Prüf das Band vorher auf Risse. Gesicht weg vom Band.",
+      "easier": "Zu leicht: Band kürzer nehmen. Zu schwer: ohne Band.",
+      "session": "B",
+      "replaces": "B1",
+      "levels": [
+        {
+          "sets": 2,
+          "text": "2×8 je Seite, eine Hand an der Wand",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite, ohne Wand",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        },
+        {
+          "sets": 3,
+          "text": "3×8 je Seite, Band fester (kürzer nehmen)",
+          "weight": "ohne Gewicht",
+          "perSide": true
+        }
+      ],
+      "stop": "Hör auf, wenn es vorn in der Leiste sticht oder der Rücken wehtut."
+    }
+  ],
+  "rotation": {
+    "text": "Deine Haupt-Übungen bleiben mindestens 4 Wochen gleich, sonst wirst du nicht stärker. Pro Einheit kommt höchstens eine neue Übung dazu.",
+    "newLabel": "Neu ausprobieren",
+    "gate": {
+      "N1": {
+        "maxPain": 2,
+        "days": 14,
+        "areas": [
+          "knie",
+          "huefte",
+          "oberschenkel",
+          "schienbein"
+        ],
+        "otherwise": "A3"
+      },
+      "N3": {
+        "maxPain": 2,
+        "days": 14,
+        "areas": [
+          "schienbein",
+          "wade",
+          "ferse",
+          "knie"
+        ],
+        "otherwise": "A5"
+      },
+      "N4": {
+        "maxPain": 2,
+        "days": 14,
+        "areas": [
+          "knie",
+          "huefte"
+        ],
+        "otherwise": "A3"
+      },
+      "N5": {
+        "maxPain": 3,
+        "days": 7,
+        "areas": [
+          "knie",
+          "huefte"
+        ],
+        "otherwise": "B1"
+      },
+      "N7": {
+        "maxPain": 2,
+        "days": 14,
+        "areas": [
+          "schulter"
+        ],
+        "otherwise": "B5"
+      }
+    },
+    "rules": {
+      "mainWeeksMin": 4,
+      "mainWeeksMax": 12,
+      "maxNewPerSession": 1,
+      "noNewInEasyWeek": true,
+      "maxMinutes": 60,
+      "targetMinutes": 50,
+      "keepAlways": {
+        "A": [
+          "A0",
+          "A2",
+          "A6",
+          "A7"
+        ],
+        "B": [
+          "B0",
+          "B2"
+        ]
+      }
+    },
+    "phases": [
+      {
+        "id": "P1",
+        "weeks": [
+          9,
+          12
+        ],
+        "start": "2027-01-11",
+        "title": "Po und Rückseite",
+        "new": {
+          "A": "N2",
+          "B": "N5"
+        },
+        "A": [
+          {
+            "id": "A0"
+          },
+          {
+            "id": "A1",
+            "sets": 2
+          },
+          {
+            "id": "A2",
+            "sets": 3
+          },
+          {
+            "id": "A3",
+            "sets": 2
+          },
+          {
+            "id": "N2"
+          },
+          {
+            "id": "A5",
+            "sets": 2
+          },
+          {
+            "id": "A6",
+            "sets": 3
+          },
+          {
+            "id": "A7",
+            "sets": 3
+          }
+        ],
+        "B": [
+          {
+            "id": "B0"
+          },
+          {
+            "id": "N5"
+          },
+          {
+            "id": "B2",
+            "sets": 3
+          },
+          {
+            "id": "B3",
+            "sets": 2
+          },
+          {
+            "id": "B4",
+            "sets": 2
+          },
+          {
+            "id": "B6",
+            "sets": 3
+          },
+          {
+            "id": "B7",
+            "sets": 2
+          }
+        ],
+        "mini": {
+          "A": [
+            "A0",
+            "A2",
+            "A3",
+            "A6"
+          ],
+          "B": [
+            "B0",
+            "N5",
+            "B4",
+            "B6"
+          ]
+        },
+        "trimOrder": {
+          "A": [
+            "A5",
+            "A1",
+            "A3"
+          ],
+          "B": [
+            "B7",
+            "B3",
+            "B4"
+          ]
+        }
+      },
+      {
+        "id": "P2",
+        "weeks": [
+          13,
+          16
+        ],
+        "start": "2027-02-08",
+        "title": "Einbeinig stark",
+        "new": {
+          "A": "N1",
+          "B": "N6"
+        },
+        "A": [
+          {
+            "id": "A0"
+          },
+          {
+            "id": "A1",
+            "sets": 2
+          },
+          {
+            "id": "A2",
+            "sets": 3
+          },
+          {
+            "id": "N1"
+          },
+          {
+            "id": "N2"
+          },
+          {
+            "id": "A6",
+            "sets": 3
+          },
+          {
+            "id": "A7",
+            "sets": 3
+          }
+        ],
+        "B": [
+          {
+            "id": "B0"
+          },
+          {
+            "id": "N5"
+          },
+          {
+            "id": "B2",
+            "sets": 3
+          },
+          {
+            "id": "B3",
+            "sets": 2
+          },
+          {
+            "id": "B4",
+            "sets": 2
+          },
+          {
+            "id": "N6"
+          },
+          {
+            "id": "B7",
+            "sets": 2
+          }
+        ],
+        "mini": {
+          "A": [
+            "A0",
+            "A2",
+            "N1",
+            "A6"
+          ],
+          "B": [
+            "B0",
+            "N5",
+            "B4",
+            "N6"
+          ]
+        },
+        "trimOrder": {
+          "A": [
+            "A1",
+            "N2",
+            "N1"
+          ],
+          "B": [
+            "B7",
+            "B3",
+            "B4"
+          ]
+        }
+      },
+      {
+        "id": "P3",
+        "weeks": [
+          17,
+          20
+        ],
+        "start": "2027-03-08",
+        "title": "Wade und Schultern",
+        "new": {
+          "A": "N3",
+          "B": "N7"
+        },
+        "A": [
+          {
+            "id": "A0"
+          },
+          {
+            "id": "A1",
+            "sets": 2
+          },
+          {
+            "id": "A2",
+            "sets": 3
+          },
+          {
+            "id": "N1"
+          },
+          {
+            "id": "N3"
+          },
+          {
+            "id": "A6",
+            "sets": 3
+          },
+          {
+            "id": "A7",
+            "sets": 3
+          }
+        ],
+        "B": [
+          {
+            "id": "B0"
+          },
+          {
+            "id": "N5",
+            "sets": 2
+          },
+          {
+            "id": "B2",
+            "sets": 3
+          },
+          {
+            "id": "B3",
+            "sets": 2
+          },
+          {
+            "id": "B4",
+            "sets": 2
+          },
+          {
+            "id": "N6"
+          },
+          {
+            "id": "N7"
+          },
+          {
+            "id": "B7",
+            "sets": 2
+          }
+        ],
+        "mini": {
+          "A": [
+            "A0",
+            "A2",
+            "N1",
+            "A6"
+          ],
+          "B": [
+            "B0",
+            "N5",
+            "B4",
+            "N6"
+          ]
+        },
+        "trimOrder": {
+          "A": [
+            "A1",
+            "N3",
+            "N1"
+          ],
+          "B": [
+            "B7",
+            "N7",
+            "B3",
+            "B4"
+          ]
+        }
+      },
+      {
+        "id": "P4",
+        "weeks": [
+          21,
+          24
+        ],
+        "start": "2027-04-05",
+        "title": "Zur Seite und nach vorn",
+        "new": {
+          "A": "N4",
+          "B": "N8"
+        },
+        "A": [
+          {
+            "id": "A0"
+          },
+          {
+            "id": "A1",
+            "sets": 2
+          },
+          {
+            "id": "A2",
+            "sets": 3
+          },
+          {
+            "id": "N4"
+          },
+          {
+            "id": "N2"
+          },
+          {
+            "id": "A6",
+            "sets": 3
+          },
+          {
+            "id": "A7",
+            "sets": 3
+          }
+        ],
+        "B": [
+          {
+            "id": "B0"
+          },
+          {
+            "id": "N8"
+          },
+          {
+            "id": "B2",
+            "sets": 3
+          },
+          {
+            "id": "B3",
+            "sets": 2
+          },
+          {
+            "id": "B4",
+            "sets": 2
+          },
+          {
+            "id": "B6",
+            "sets": 2
+          },
+          {
+            "id": "N7"
+          },
+          {
+            "id": "B7",
+            "sets": 2
+          }
+        ],
+        "mini": {
+          "A": [
+            "A0",
+            "A2",
+            "N4",
+            "A6"
+          ],
+          "B": [
+            "B0",
+            "N8",
+            "B4",
+            "B6"
+          ]
+        },
+        "trimOrder": {
+          "A": [
+            "A1",
+            "N2",
+            "N4"
+          ],
+          "B": [
+            "B7",
+            "N7",
+            "B3",
+            "B4"
+          ]
+        }
+      }
+    ]
+  },
+  "stretch": {
+    "from": "2027-01-01",
+    "rules": [
+      "Dehn bis etwa 3–4 von 10: Es zieht, aber es tut nicht weh.",
+      "Nicht wippen. Atme ruhig weiter.",
+      "Nie lange dehnen direkt vor Tempo, Lang oder Sprüngen. Danach oder an Ruhetagen ist gut.",
+      "Ist etwas frisch gezerrt oder gereizt: diese Stelle nicht dehnen.",
+      "Beim Wachsen bist du manchmal steifer. Das ist normal. Zieh dann nicht stärker.",
+      "Ausgelassen? Kein Problem. Es zählt nicht gegen deine Serie."
+    ],
+    "honest": "Dehnen macht dich beweglicher. Dass es vor Verletzungen schützt, ist nicht belegt.",
+    "warmupSec": 60,
+    "setupSec": 10,
+    "changeSec": 8,
+    "sessions": {
+      "1": {
+        "title": "Kurz dehnen",
+        "warmup": "Kein Extra-Aufwärmen, wenn du direkt nach dem Lockern dehnst. Sonst 1 min auf der Stelle gehen und die Arme kreisen.",
+        "note": "Mach es direkt nach dem Lockern, dann bist du schon warm.",
+        "items": [
+          {
+            "id": "D3",
+            "hold": 40,
+            "sets": 1
+          },
+          {
+            "id": "D4",
+            "hold": 60,
+            "sets": 1
+          },
+          {
+            "id": "D6",
+            "hold": 40,
+            "sets": 1
+          },
+          {
+            "id": "D7",
+            "hold": 30,
+            "sets": 1
+          }
+        ]
+      },
+      "6": {
+        "title": "Dehnen",
+        "warmup": "1 min auf der Stelle gehen, die Knie locker heben und die Arme kreisen.",
+        "note": "Ruhetag. Such dir eine Zeit aus, zum Beispiel beim Musikhören.",
+        "items": [
+          {
+            "id": "D1",
+            "hold": 30,
+            "sets": 1
+          },
+          {
+            "id": "D2",
+            "hold": 30,
+            "sets": 1
+          },
+          {
+            "id": "D3",
+            "hold": 30,
+            "sets": 2
+          },
+          {
+            "id": "D4",
+            "hold": 30,
+            "sets": 2
+          },
+          {
+            "id": "D5",
+            "hold": 40,
+            "sets": 1
+          },
+          {
+            "id": "D6",
+            "hold": 40,
+            "sets": 1
+          },
+          {
+            "id": "D7",
+            "hold": 30,
+            "sets": 1
+          }
+        ]
+      }
+    },
+    "exercises": [
+      {
+        "id": "D1",
+        "name": "Wade dehnen, Bein gestreckt",
+        "why": "Macht die obere Wade beweglicher.",
+        "start": "Stell dich vor eine Wand, beide Hände an die Wand. Mach mit einem Bein einen großen Schritt nach hinten. Beide Füße zeigen nach vorn.",
+        "steps": [
+          "Drück die hintere Ferse fest auf den Boden.",
+          "Das hintere Knie bleibt gestreckt.",
+          "Schieb die Hüfte langsam zur Wand, bis es in der Wade zieht.",
+          "Halten und ruhig atmen. Dann das andere Bein."
+        ],
+        "watch": "Es zieht in der Mitte der Wade, nicht an der Ferse.",
+        "mistake": "Der hintere Fuß dreht nach außen oder die Ferse hebt ab.",
+        "tool": "Wand",
+        "hold": 30,
+        "sets": 1,
+        "perSide": true,
+        "videoKey": "wadedehnen"
+      },
+      {
+        "id": "D2",
+        "name": "Wade dehnen, Knie gebeugt",
+        "why": "Macht die untere, tiefe Wade beweglicher.",
+        "start": "Gleiche Stellung an der Wand. Der hintere Fuß kommt eine halbe Fußlänge näher.",
+        "steps": [
+          "Lass die hintere Ferse am Boden.",
+          "Beug das hintere Knie langsam nach vorn, Richtung zweiter Zeh.",
+          "Stopp, wenn es unten in der Wade zieht.",
+          "Halten und ruhig atmen. Dann das andere Bein."
+        ],
+        "watch": "Es zieht tiefer als bei der ersten Dehnung.",
+        "mistake": "Die Ferse hebt ab.",
+        "tool": "Wand",
+        "hold": 30,
+        "sets": 1,
+        "perSide": true,
+        "videoKey": "wadedehnen"
+      },
+      {
+        "id": "D3",
+        "name": "Hüfte vorn dehnen im Knien",
+        "why": "Sitzen macht die Hüfte vorn steif. Das hier macht sie wieder beweglicher.",
+        "start": "Knie dich mit einem Knie auf die Matte, leg ein Kissen darunter. Der andere Fuß steht vorn, das Knie ist rechtwinklig. Die Hände liegen auf dem vorderen Knie.",
+        "steps": [
+          "Spann den Po auf der Seite an, auf der du kniest.",
+          "Kipp das Becken leicht nach hinten, als ob du den Gürtel vorn hochziehst.",
+          "Schieb die Hüfte ein kleines Stück nach vorn, bis es vorn an der Hüfte zieht.",
+          "Halten und ruhig atmen. Dann das andere Bein."
+        ],
+        "watch": "Es zieht vorn an der Hüfte. Der Oberkörper bleibt gerade.",
+        "mistake": "Du fällst ins Hohlkreuz und schiebst zu weit nach vorn.",
+        "tool": "Matte, Kissen",
+        "hold": 30,
+        "sets": 2,
+        "perSide": true,
+        "careful": "Tut das Knie auf dem Kissen weh: weglassen."
+      },
+      {
+        "id": "D4",
+        "name": "Oberschenkel hinten dehnen",
+        "why": "Macht die Rückseite vom Bein beweglicher.",
+        "start": "Stell ein Bein gestreckt vor dich auf die Ferse. Das andere Knie ist leicht gebeugt. Die Hände liegen auf dem Oberschenkel vom gebeugten Bein.",
+        "steps": [
+          "Mach den Rücken gerade und lang.",
+          "Beug dich aus der Hüfte nach vorn, bis es hinten am Oberschenkel zieht.",
+          "Halten und ruhig atmen. Dann das andere Bein."
+        ],
+        "watch": "Der Po schiebt nach hinten, der Rücken bleibt gerade.",
+        "mistake": "Du machst den Rücken rund oder wippst.",
+        "tool": "Nichts",
+        "hold": 30,
+        "sets": 2,
+        "perSide": true,
+        "careful": "Kribbelt es im Fuß: weniger weit nach vorn.",
+        "videoKey": "PCS"
+      },
+      {
+        "id": "D5",
+        "name": "Oberschenkel vorn dehnen im Stehen",
+        "why": "Macht den vorderen Oberschenkel beweglicher.",
+        "start": "Stell dich neben eine Wand und halt dich mit einer Hand fest. Beug das äußere Bein und nimm den Fuß hinter dir in die Hand.",
+        "steps": [
+          "Spann den Po an und bleib gerade.",
+          "Zieh die Ferse sanft Richtung Po.",
+          "Beide Knie bleiben nebeneinander.",
+          "Halten und ruhig atmen. Dann das andere Bein."
+        ],
+        "watch": "Es zieht vorn am Oberschenkel, nicht im Knie.",
+        "mistake": "Hohlkreuz oder das Knie wandert zur Seite.",
+        "tool": "Wand",
+        "hold": 40,
+        "sets": 1,
+        "perSide": true,
+        "careful": "Zieht es am Knochen unter der Kniescheibe: diese Dehnung weglassen. Das kommt beim Wachsen oft vor."
+      },
+      {
+        "id": "D6",
+        "name": "Po dehnen im Liegen",
+        "why": "Macht den Po und die Hüfte beweglicher.",
+        "start": "Leg dich auf den Rücken. Stell beide Füße auf. Leg den rechten Knöchel auf den linken Oberschenkel, kurz über das Knie.",
+        "steps": [
+          "Greif mit beiden Händen hinter den linken Oberschenkel.",
+          "Zieh das linke Bein sanft zu dir, bis es rechts im Po zieht.",
+          "Kopf und Schultern bleiben auf der Matte.",
+          "Halten und ruhig atmen. Dann das andere Bein."
+        ],
+        "watch": "Es zieht im Po, nicht im Knie. Zieh die Fußspitze vom oberen Bein leicht an.",
+        "mistake": "Du hebst Kopf und Schultern und ziehst mit Schwung.",
+        "tool": "Matte",
+        "hold": 40,
+        "sets": 1,
+        "perSide": true
+      },
+      {
+        "id": "D7",
+        "name": "Brust dehnen an der Wand",
+        "why": "Macht Brust und Schulter vorn beweglicher. Das ist gut nach viel Sitzen und Handy.",
+        "start": "Stell dich seitlich neben eine Wand. Leg Hand und Unterarm an die Wand. Der Ellbogen ist rechtwinklig und auf Schulterhöhe.",
+        "steps": [
+          "Mach mit dem Bein an der Wand einen kleinen Schritt nach vorn.",
+          "Dreh die Brust langsam von der Wand weg, bis es vorn in der Brust zieht.",
+          "Halten und ruhig atmen. Dann die andere Seite."
+        ],
+        "watch": "Die Schulter bleibt unten, weg vom Ohr.",
+        "mistake": "Die Schulter zieht hoch oder du drehst zu weit.",
+        "tool": "Wand",
+        "hold": 30,
+        "sets": 1,
+        "perSide": true,
+        "careful": "Zwickt die Schulter: Ellbogen tiefer legen oder weglassen."
+      }
+    ]
   }
 }

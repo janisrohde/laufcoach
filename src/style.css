@@ -113,6 +113,7 @@ b, strong { font-weight: 800; }
 .pill.cyan { background: rgba(73, 242, 255, .14); color: var(--cyan); }
 .pill.as-btn { border: 0; cursor: pointer; min-height: 44px; padding: 0 14px; font-family: var(--sans); }
 .pill.yellow { background: rgba(255, 196, 0, .16); color: var(--hint); }
+.pill.fresh { background: var(--cyan); color: var(--on-bright); }
 .pill.sick { background: rgba(122, 111, 168, .3); color: #d6d0f0; }
 .chips, .chips-inline { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip {

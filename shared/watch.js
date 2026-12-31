@@ -1,5 +1,5 @@
 // Uhr: aus dem wirksamen Plan (gleiche Quelle wie die App) wird, was die Uhr laden soll.
-import { PLAN } from './plan.js';
+import { workoutFor } from './plan.js';
 
 /** Kurze Prüfsumme (FNV-1a, 8 Hex-Zeichen). Kein Geheimnis, nur zum Erkennen von Änderungen. */
 export function hash8(text) {
@@ -16,7 +16,7 @@ export const runOf = (day) => (day.items || []).find((i) => i.kind === 'watch')?
 const LOW = 120;
 /** Schritte für die Uhr mit den Anpassungen von heute (kürzer, Puls niedriger, ein Stück weniger). */
 export function effectiveStructure(workout, lim = {}) {
-  const w = PLAN.workouts[workout];
+  const w = workoutFor(workout, lim.zones);
   if (!w?.structure) return null;
   const top = Math.min(162, lim.hrMax || 162);
   const easy = (x) => [{ name: 'Locker', intensity: 'active', ...x, hr: [LOW, top] }];

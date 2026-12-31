@@ -1,6 +1,6 @@
 // Heute: Kopf mit Streak, Heute-Karte, Coach in 4 Zeilen, nur bei Bedarf Check / Lauf-Frage
 import { api, AuthError } from '../api.js';
-import { addDays, formatLong, runMinutes } from '../../shared/plan.js';
+import { addDays, formatLong, runMinutes, weekLabel } from '../../shared/plan.js';
 import { replyPromise } from '../../shared/config.js';
 import { app, state, esc, today, dayLabel, setMini, timeOf } from '../core/state.js';
 import { icon, nav, toast, slider, confetti, spinner, openSheet, closeSheet } from '../core/ui.js';
@@ -110,7 +110,7 @@ function hintsHtml(data, day) {
   return `<div class="hint">${icon('info')}<div><p>${out.map(esc).join('</p><p>')}</p>${more.length ? `<details class="how"><summary>Mehr dazu (${more.length})</summary><div class="how-body">${more.map((t) => `<p>${esc(t)}</p>`).join('')}</div></details>` : ''}</div></div>`;
 }
 
-function headHtml(day, streak, isToday, weekLabel) {
+function headHtml(day, streak, isToday, weekTxt) {
   const big = dayLabel(state.date);
   return `<header class="head">
     <div class="head-row">
@@ -121,7 +121,7 @@ function headHtml(day, streak, isToday, weekLabel) {
       <h1 class="big">${esc(big.toUpperCase())}</h1>
       <div class="dayswitch"><button class="round" data-go="-1" aria-label="Vorheriger Tag">${icon('left')}</button><button class="round" data-go="1" aria-label="Nächster Tag">${icon('right')}</button></div>
     </div>
-    <div class="head-meta">${!isToday ? `<button class="pill cyan as-btn" data-go="0">${icon('left')}Zu heute</button>` : ''}<span class="pill">${esc(weekLabel)}</span>${state.data?.wellness?.sleep_min ? `<span class="pill ${state.data.wellness.sleep_min < 420 ? 'yellow' : ''}">Schlaf ${Math.floor(state.data.wellness.sleep_min / 60)}:${String(state.data.wellness.sleep_min % 60).padStart(2, '0')} h</span>` : ''}</div>
+    <div class="head-meta">${!isToday ? `<button class="pill cyan as-btn" data-go="0">${icon('left')}Zu heute</button>` : ''}<span class="pill">${esc(weekTxt)}</span>${state.data?.wellness?.sleep_min ? `<span class="pill ${state.data.wellness.sleep_min < 420 ? 'yellow' : ''}">Schlaf ${Math.floor(state.data.wellness.sleep_min / 60)}:${String(state.data.wellness.sleep_min % 60).padStart(2, '0')} h</span>` : ''}</div>
   </header>`;
 }
 
@@ -196,6 +196,13 @@ function openRunSheet(day, w) {
   </div>`, { label: 'Lauf starten', onBind: (el) => el.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeSheet)) });
 }
 
+/** Dehnen am Montag und Samstag: freiwillig, zählt nicht für die Serie. */
+function stretchCard(day, done) {
+  const s = day.stretch; const n = s.items.filter((it) => isItemDone(it, done)).length;
+  const all = n === s.items.length;
+  return `<section class="card ${all ? 'done-run' : ''}"><div class="row-head">${icon(all ? 'check' : 'timer')}<div class="grow"><h3>${esc(s.title)}</h3><div class="sub">${all ? 'Gemacht. Gut so!' : `${s.minutes} min · ${n ? `${n} von ${s.items.length} fertig` : `${s.items.length} Übungen`} · freiwillig`}</div></div><a class="btn small" href="#dehnen/${day.date}">${all ? 'Ansehen' : n ? 'Weiter' : 'Starten'}</a></div>${all ? '' : `<p class="small muted">${esc(s.note)}</p>`}</section>`;
+}
+
 export async function renderToday({ openCheck = false } = {}) {
   nav('heute');
   if (!state.data || state.data.day.date !== state.date || state.data.mini !== state.mini) app.innerHTML = spinner();
@@ -207,7 +214,7 @@ export async function renderToday({ openCheck = false } = {}) {
   if (data.settings && data.settings.onboarded === false && !sessionStorage.getItem('onbSkip')) { sessionStorage.setItem('onbSkip', '1'); return renderOnboarding(0); }
   const [streak, brief] = await Promise.all([streakP, briefP]);
   const { day, done, runs = [], check } = data;
-  const weekLabel = day.week === 0 ? 'Vorbereitung' : day.week > 12 ? 'Nach dem Plan' : day.week < 0 ? 'Noch nicht gestartet' : `Woche ${day.week}/12${day.easy ? ' · leicht' : ''}`;
+  const weekTxt = weekLabel(day.week);
 
   const counted = day.items.filter((it) => !['watch', 'section'].includes(it.kind) && !(it.kind === 'check' && day.type !== 'run'));
   const doneCount = counted.filter((it) => isItemDone(it, done, runs, check)).length;
@@ -219,7 +226,7 @@ export async function renderToday({ openCheck = false } = {}) {
   const lastCoach = msgs.filter((m) => !m.me).map((m) => m.created_at).sort().pop() || '';
   const newMsg = isToday && lastCoach > lastMine && lastCoach.slice(0, 10) >= addDays(today(), -1);
 
-  let html = headHtml(day, streak, isToday, weekLabel);
+  let html = headHtml(day, streak, isToday, weekTxt);
   if (data.offline) html += '<div class="hint soft">' + icon('info') + '<p>Offline. Du siehst den Plan, Haken werden gerade nicht gespeichert.</p></div>';
 
   if (isToday) html += pushCard(data);
@@ -229,6 +236,7 @@ export async function renderToday({ openCheck = false } = {}) {
   if (openRun && state.date <= today()) html += feelCard(openRun);
 
   html += todayCard(day, data, counted, doneCount) + secondCard(day, data);
+  if (day.stretch) html += stretchCard(day, done);
   html += hintsHtml(data, day);
   if (isToday) html += briefCard(brief, newMsg);
 

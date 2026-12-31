@@ -7,7 +7,7 @@ import { route } from '../core/router.js';
 
 const ONB = [
   ['So funktioniert deine Woche', `<p>Jeden Tag steht hier genau, was dran ist. Du hakst ab, fertig.</p>
-    <ul class="weeklist"><li><b>Mo</b> Ruhetag + Lockern</li><li><b>Di</b> Tempo-Lauf</li><li><b>Mi</b> Kraft A (Beine & Fuß)</li><li><b>Do</b> Lockerer Lauf</li><li><b>Fr</b> Kraft B (Hüfte, Rumpf, Oberkörper)</li><li><b>Sa</b> Ruhetag</li><li><b>So</b> Langer Lauf</li></ul>
+    <ul class="weeklist"><li><b>Mo</b> Ruhetag + Lockern</li><li><b>Di</b> Tempo-Lauf</li><li><b>Mi</b> Kraft A (Beine & Fuß)</li><li><b>Do</b> Lockerer Lauf</li><li><b>Fr</b> Kraft B (Hüfte, Rumpf, Oberkörper)</li><li><b>Sa</b> Ruhetag + Dehnen</li><li><b>So</b> Langer Lauf</li></ul>
     <p>Nach jedem Lauf trägst du kurz ein, wie es war. Dann passt der Coach den Plan an.</p>`],
   ['Deine Zonen in einem Satz', `<p><b>Locker heißt: Puls 145–162. Du kannst noch ganze Sätze reden.</b> Die Uhr piept über 164. Dann langsamer laufen oder gehen.</p>
     <p class="muted">Schnelle Stücke am Dienstag sagt dir die Uhr. Bergauf zählt nur der Puls, Gehen ist richtig.</p>`],

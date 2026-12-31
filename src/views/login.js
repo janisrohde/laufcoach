@@ -9,7 +9,7 @@ export function renderLogin(msg = '') {
   app.innerHTML = `
     <main class="login" id="main">
       ${logo()}
-      <p class="lead">Dein Trainer für die nächsten 12 Wochen. Gib einmal deinen Zugangscode ein.</p>
+      <p class="lead">Dein Trainer für jeden Tag. Gib einmal deinen Zugangscode ein.</p>
       <form id="login-form">
         <label class="f" for="code">Zugangscode</label>
         <input id="code" name="code" class="in code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ZUGANGSCODE" />

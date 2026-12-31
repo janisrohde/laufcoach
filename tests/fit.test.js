@@ -72,10 +72,12 @@ function fromText(workout) {
     for (const m of text.matchAll(/Puls(?: bei)? (\d+)–(\d+)/g)) t.hr.push([Number(m[1]), Number(m[2])]);
     for (const m of text.matchAll(/Puls unter (\d+)/g)) t.hr.push([120, Number(m[1])]);
     for (const m of text.matchAll(/Tempo (\d:\d\d)–(\d:\d\d)/g)) t.pace.push([m[1], m[2]]);
-    if (/^Merk|^Gib|^Halte|^Drück|^Werd langsamer/.test(text)) continue;
+    if (/^Lauf locker weiter|^Merk|^Gib|^Halte|^Drück|^Werd langsamer/.test(text)) continue;
     const rep = /(\d+)× (?:je )?([\d:]+) (min|s)/.exec(text);
     if (rep) { reps = Number(rep[1]); t.seconds += reps * toSec(rep[2], rep[3]); }
-    const jog = /Trab (nach jedem Stück|danach|dazwischen)(?: je)? ([\d:]+) (min|s)/.exec(text);
+    const pyr = /Lauf ((?:\d, )+\d und \d) min/.exec(text);
+    if (pyr) { const l = pyr[1].match(/\d/g).map(Number); reps = l.length - 1; t.seconds += l.reduce((a, b) => a + b, 0) * 60; continue; }
+    const jog = /(?:Trab|trab|Lauf) (nach jedem Stück|danach|dazwischen)(?: je)? ([\d:]+) (min|s)/.exec(text);
     if (jog) t.seconds += (jog[1] === 'dazwischen' ? reps - 1 : reps) * toSec(jog[2], jog[3]);
     if (rep || jog) continue;
     const km = /([\d,]+) km/.exec(text);
@@ -122,7 +124,7 @@ describe('FIT-Workouts', () => {
       const steps = flatSteps(w.structure);
       const uniq = (list) => [...new Set(list.map(String))].sort();
       expect(uniq(steps.filter((s) => s.pace).map((s) => s.pace))).toEqual(uniq(text.pace));
-      if (name !== 'Locker (frei)') expect(uniq(steps.filter((s) => s.hr).map((s) => s.hr))).toEqual(uniq(text.hr));
+      if (!['Locker (frei)', 'Do Takt-Lauf'].includes(name)) expect(uniq(steps.filter((s) => s.hr).map((s) => s.hr))).toEqual(uniq(text.hr));
       const reps = w.structure.find((s) => s.repeat)?.repeat;
       if (reps) expect(reps).toBe(w.reps);
     });

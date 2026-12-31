@@ -1,7 +1,9 @@
 // Vom Coach verbesserte Übungs-Erklärungen: speichern (mit alter Version) und passend einsetzen.
 import { PLAN } from './plan.js';
 
-const ALL = () => [...PLAN.strength.A.exercises, ...PLAN.strength.B.exercises, ...Object.values(PLAN.extraExercises).flat()];
+const ALL = () => [...PLAN.strength.A.exercises, ...PLAN.strength.B.exercises, ...Object.values(PLAN.extraExercises).flat(), ...(PLAN.newExercises || []), ...(PLAN.stretch?.exercises || [])];
+/** Alle Übungen für den Coach: „N1 Name“ */
+export const exerciseIds = () => ALL().map((e) => `${e.id} ${e.name}`);
 export const knownExId = (id) => ALL().some((e) => e.id === id);
 const cut = (v, n = 400) => (v == null || v === '' ? null : String(v).slice(0, n));
 
@@ -34,7 +36,7 @@ export function applyExTexts(day, exTexts = {}) {
     }
     return out;
   };
-  return { ...day, items: day.items.map(fix) };
+  return { ...day, items: day.items.map(fix), ...(day.stretch ? { stretch: { ...day.stretch, items: day.stretch.items.map(fix) } } : {}) };
 }
 
 /** Alte Haken (vor dem 19.11.: Zahl der Sätze) auf die neue Zählung (Zahl der Einzelschritte) umrechnen. */

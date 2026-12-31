@@ -1,0 +1,19 @@
+<?xml version="1.0"?>
+<!-- Laufcoach fuer die Forerunner 55. Typ watch-app: 128 KB Speicher (Widget nur 64 KB). -->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+  <iq:application id="d4e468ef-83ab-4eac-83c4-772d054f50e2" type="watch-app" name="@Strings.AppName" entry="LaufcoachApp" launcherIcon="@Drawables.LauncherIcon" minApiLevel="3.2.0">
+    <iq:products>
+      <iq:product id="fr55"/>
+    </iq:products>
+    <iq:permissions>
+      <iq:uses-permission id="Background"/>
+      <iq:uses-permission id="Communications"/>
+      <iq:uses-permission id="PersistedContent"/>
+    </iq:permissions>
+    <iq:languages>
+      <iq:language>deu</iq:language>
+      <iq:language>eng</iq:language>
+    </iq:languages>
+    <iq:barrels/>
+  </iq:application>
+</iq:manifest>

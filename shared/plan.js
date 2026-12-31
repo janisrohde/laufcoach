@@ -37,7 +37,9 @@ export function formatLong(s) {
 }
 export const weekdayName = (s) => WEEKDAYS[weekday(s)];
 
-/** Planwoche: -1 = vor Woche 0, 0 = Woche 0, 1–12 Plan, 13+ nach dem Plan. */
+/** Letzte Planwoche (Block 1: Woche 1–12, Block 2: Woche 13–24). */
+export const LAST_WEEK = PLAN.weeks.length;
+/** Planwoche: -1 = vor Woche 0, 0 = Woche 0, 1–24 Plan, danach Erholung. */
 export function planWeek(s) {
   if (s < PLAN.week0Start) return -1;
   if (s < PLAN.planStart) return 0;
@@ -46,13 +48,34 @@ export function planWeek(s) {
 
 export function weekInfo(n) {
   if (n < 1) return { n, level: 1, easy: false };
-  if (n > 12) return { n, level: 3, easy: true, recovery: true };
+  if (n > LAST_WEEK) return { n, level: 3, easy: true, recovery: true };
   return PLAN.weeks[n - 1];
+}
+
+/** Name der Woche für die App: „Woche 5/12“, ab Februar „Teil 2 · Woche 1/12“. */
+export function weekLabel(n) {
+  if (n < 0) return 'Noch nicht gestartet';
+  if (n === 0) return 'Vorbereitung';
+  if (n > LAST_WEEK) return 'Nach dem Plan';
+  return `${n > 12 ? `Teil 2 · Woche ${n - 12}/${LAST_WEEK - 12}` : `Woche ${n}/12`}${weekInfo(n).easy ? ' · leicht' : ''}`;
+}
+
+const secOf = (p) => { const [m, x] = p.split(':').map(Number); return m * 60 + x; };
+/** Lauf mit den neuen Tempo-Werten nach dem 5-km-Test (zones = { schwelle: '5:05–5:20', schnell: … }). Unplausible Werte zählen nicht. */
+export function workoutFor(name, zones) {
+  const w = PLAN.workouts[name];
+  const pace = zones && w && PLAN.paceZones?.[name] ? zones[PLAN.paceZones[name]] : null;
+  const m = /^(\d:\d{2})–(\d:\d{2})$/.exec(pace || '');
+  if (!m) return w;
+  const walk = (list) => list.map((s) => (s.repeat ? { ...s, steps: walk(s.steps) } : s.pace ? { ...s, pace: [m[1], m[2]] } : s));
+  const old = JSON.stringify(w.structure).match(/"pace":\["(\d:\d{2})"/);
+  if (!old || secOf(m[1]) >= secOf(m[2]) || Math.abs(secOf(old[1]) - secOf(m[1])) > 45) return w;
+  return { ...w, steps: w.steps.map((s) => s.replace(/Tempo \d:\d{2}–\d:\d{2}/, `Tempo ${m[1]}–${m[2]}`)), structure: walk(w.structure) };
 }
 
 /** Welche FP-Woche laut Plan in Planwoche n dran ist (null = Wiederholung). */
 export function fpPlanFor(n) {
-  return PLAN.fp.byPlanWeek[String(n)] || null;
+  return PLAN.fp.byPlanWeek[String(n > 12 && n <= LAST_WEEK ? 12 : n)] || null;
 }
 
 /** Höchste FP-Woche, die laut Plan bis Planwoche n frei sein sollte. */
@@ -77,13 +100,26 @@ export function pickDose(ex, week, { fpFree = 10, level1 = false } = {}) {
   return chosen;
 }
 
+/** Dosis für eine neue Übung: zu leicht = nächste echte Stufe, zu schwer = eine Stufe leichter, Gelb/Rot = Einstieg. Leichte Wochen bleiben leicht. */
+function pickNewDose(ex, week, shift, level1) {
+  const light = (d) => /leichte Woche/.test(d.text);
+  const real = ex.dose.filter((d) => !light(d));
+  if (level1) return real[0];
+  const now = pickDose(ex, week);
+  if (!now || !shift) return now;
+  if (light(now) && shift > 0) return now;
+  const i = Math.max(0, real.filter((d) => d.from <= week).length - 1);
+  return real[Math.max(0, Math.min(real.length - 1, i + Math.sign(shift)))];
+}
+
 function buildExercise(ex, week, ctx, prefix) {
   if (ex.fromWeek && week < ex.fromWeek) return null;
   if (ex.untilWeek && week > ex.untilWeek) return null;
   if (ex.jumps && (week < 5 || weekInfo(week).easy || ctx.noJumps)) return null;
   const shift = (ctx.exShift && ctx.exShift[ex.id]) || 0;
-  const wkEx = shift ? Math.max(0, Math.min(12, week + shift * 4)) : week;
-  const dose = pickDose(ex, wkEx, { fpFree: ctx.fpFree, level1: ctx.level1 && shift <= 0 });
+  const wk0 = Math.min(week, 12); // alte Übungen bleiben nach Woche 12 auf der höchsten Stufe
+  const wkEx = shift ? Math.max(0, Math.min(12, wk0 + shift * 4)) : wk0;
+  const dose = ex.replaces ? pickNewDose(ex, week, shift, ctx.level1) : pickDose(ex, wkEx, { fpFree: ctx.fpFree, level1: ctx.level1 && shift <= 0 });
   if (!dose) return null;
   const v = dose.variant || {};
   const item = {
@@ -111,6 +147,7 @@ function buildExercise(ex, week, ctx, prefix) {
     fp: !!dose.fp,
     shift,
   };
+  if (ex.replaces) { item.isNew = true; item.stop = ex.stop; item.cue = ex.cue || null; item.oldId = ex.replaces; }
   if (shift > 0) item.shiftNote = 'Das war dir zweimal zu leicht. Darum kommt jetzt die schwerere Stufe.';
   if (shift < 0) item.shiftNote = 'Das war dir zu schwer. Darum kommt jetzt die leichtere Stufe.';
   if (ctx.probe) item.doseText = `Probe: ${probeText(dose.text)}`;
@@ -122,21 +159,51 @@ export function probeText(t) {
   return t.replace(/^\d\s?×\s?/, '1× ').replace(/^\d Runden/, '1 Runde').replace(/^1× (\d)/, '1×$1');
 }
 
+const NEW_EX = Object.fromEntries((PLAN.newExercises || []).map((e) => [e.id, e]));
+/** Phase der Übungs-Rotation (ab Woche 9), sonst null = feste Liste wie bisher. */
+export const phaseOf = (week) => (PLAN.rotation?.phases || []).find((p) => week >= p.weeks[0] && week <= p.weeks[1]) || null;
+/** Alte Übung → welche neuen dürfen sie ersetzen. Der Coach darf nur in diese Richtung zurücktauschen. */
+export const oldExerciseOf = (id) => NEW_EX[id]?.replaces || null;
+
+/** Übungen einer Einheit in dieser Woche. swap = { N1: 'A3' } holt die alte Übung zurück. */
+function sessionExercises(key, week, swap = {}) {
+  const def = PLAN.strength[key];
+  const ph = phaseOf(week);
+  if (!ph) return { ph: null, list: def.exercises.map((ex) => ({ ex })) };
+  const out = [];
+  for (const e of ph[key]) {
+    const back = NEW_EX[e.id] && swap[e.id] === NEW_EX[e.id].replaces;
+    const id = back ? NEW_EX[e.id].replaces : e.id;
+    const ex = NEW_EX[id] || def.exercises.find((x) => x.id === id);
+    if (ex && !out.some((o) => o.ex.id === id)) out.push({ ex, sets: e.sets || (back ? 2 : null), insteadOf: back ? e.id : null, fresh: ph.new[key] === id && week - ph.weeks[0] < 2 });
+  }
+  return { ph, list: out, ids: (list) => list.map((id) => (NEW_EX[id] && swap[id] === NEW_EX[id].replaces ? NEW_EX[id].replaces : id)) };
+}
+
 /** Kraft-Einheit zusammenbauen. */
 export function strengthSession(key, week, ctx = {}) {
   const def = PLAN.strength[key];
   const prefix = key === 'A' ? 'kraftA' : 'kraftB';
   const fpFree = ctx.fpFree ?? expectedFpWeek(week);
   const c = { ...ctx, fpFree };
-  let items = def.exercises.map((ex) => buildExercise(ex, week, c, prefix)).filter(Boolean);
+  const plan = sessionExercises(key, week, ctx.exSwap);
+  const conv = plan.ids || ((x) => x);
+  let items = plan.list.map(({ ex, sets, insteadOf, fresh }) => {
+    const it = buildExercise(ex, week, c, prefix);
+    if (!it) return null;
+    if (sets && it.sets > sets) { it.sets = sets; it.doseText = setCountText(it.doseText, sets); }
+    if (insteadOf) it.swapNote = `Diese Übung machst du statt „${NEW_EX[insteadOf].name}“.`;
+    if (fresh) it.fresh = PLAN.rotation.newLabel;
+    return it;
+  }).filter(Boolean);
   // 18.11.: Kein Ball-Rollen mehr im Aufwärmen an Kraft-Tagen (war unverständlich, kostet Zeit, macht nicht stärker).
   // Die Rollen-Stellen gibt es am Montag beim Lockern.
   if (ctx.mini) {
-    items = items.filter((it) => def.mini.includes(it.exId)).map((it) => (it.exId.endsWith('0') ? it : { ...it, sets: Math.min(it.sets, 2) }));
+    items = items.filter((it) => conv(plan.ph?.mini?.[key] || def.mini).includes(it.exId)).map((it) => (it.exId.endsWith('0') ? it : { ...it, sets: Math.min(it.sets, 2) }));
   }
   const rules = PLAN.extraRules || {};
   // Grundprogramm zu lang (ab Woche 5)? Erst Sätze bei weniger wichtigen Übungen kürzen, dann weniger wichtige weglassen.
-  if (!ctx.mini && !ctx.probe) items = trimToLimit(items, (rules.trimOrder || {})[key] || [], rules.baseMaxMin ?? 55);
+  if (!ctx.mini && !ctx.probe) items = trimToLimit(items, conv(plan.ph?.trimOrder?.[key] || (rules.trimOrder || {})[key] || []), rules.baseMaxMin ?? 55);
   const extras = ctx.extras || [];
   const pref = (rules.sessionAreas || {})[key] || [];
   const rank = (area) => (pref.includes(area) ? pref.indexOf(area) : 99);
@@ -355,6 +422,7 @@ function fpMonday(week, fpFree, ov = {}) {
 /** Ungefähre Dauer eines Laufs in Minuten. */
 export function runMinutes(workout) {
   const w = PLAN.workouts[workout];
+  if (w.minutes) return w.minutes;
   if (w.kind === 'long') return w.km * 6.5;
   if (/Schnell (5x2|4x2)/.test(workout)) return 40;
   if (/Puls-Pace/.test(workout)) return 35;
@@ -362,7 +430,7 @@ export function runMinutes(workout) {
 }
 
 function runItems(date, workoutName, week, ctx) {
-  const w = PLAN.workouts[workoutName];
+  const w = workoutFor(workoutName, ctx.zones);
   const items = [];
   items.push({ id: 'run:check', kind: 'check', name: 'Morgen-Check (30 s)', hop: w.kind !== 'easy', questions: PLAN.rules.morningCheck });
   items.push({ id: 'run:watch', kind: 'watch', name: `Auf der Uhr starten: ${workoutName}`, workout: workoutName, summary: w.summary, steps: w.steps, howto: ctx.instead ? PLAN.runCards[w.kind].map((s) => (/Trainingskalender/.test(s) ? `Im Trainingskalender der Uhr steht noch „${ctx.instead}“. Nimm heute das andere: Laufen → Up halten → Training → Trainings → „${workoutName}“ → Training ausführen.` : s)) : PLAN.runCards[w.kind] });
@@ -395,7 +463,7 @@ function getDayBase(date, ctx = {}) {
     if (d.type === 'run') { type = 'run'; workout = d.workout; }
     else if (d.type === 'strengthA') { type = 'strength'; strengthKey = 'A'; probe = !!d.probe; }
     else type = 'rest';
-  } else if (week > 12) {
+  } else if (week > LAST_WEEK) {
     const t = PLAN.recovery.days[String(wd)];
     if (t === 'easy') { type = 'run'; workout = 'Locker (frei)'; title = 'Locker 35 min'; note = PLAN.recovery.easyNote; }
     else if (t === 'strengthA') { type = 'strength'; strengthKey = 'A'; }
@@ -423,8 +491,8 @@ function getDayBase(date, ctx = {}) {
   }
   if (type === 'strength' && ov.pause) {
     // Rot: nur Oberkörper und Rumpf
-    const s = strengthSession('B', Math.max(week, 0), { fpFree, level1: true, noJumps: true });
-    const items = s.items.filter((it) => ['B0', 'B4', 'B5', 'B6'].includes(it.exId));
+    const s = strengthSession('B', Math.max(week, 0), { fpFree, level1: true, noJumps: true, exSwap: ov.exSwap });
+    const items = s.items.filter((it) => ['B0', 'B4', 'B5', 'B6', 'N6', 'N7'].includes(it.exId));
     return { ...base, type: 'strength', strengthKey: 'B', title: 'Nur Oberkörper und Rumpf', minutes: 20, note: 'Deine Beine haben heute Pause. Oberkörper und Bauch darfst du trainieren.', items, general: s.general, adjusted: true, hasMini: false };
   }
   if (type === 'run' && ov.pause) {
@@ -437,16 +505,15 @@ function getDayBase(date, ctx = {}) {
   let items = []; let minutes = 0; let extra = {};
   if (type === 'run') {
     title = title || workout;
-    items = runItems(date, workout, week, { fpFree, instead: base.plannedWorkout });
-    minutes = week > 12 && workout === 'Locker (frei)' ? 35 : runMinutes(workout);
+    items = runItems(date, workout, week, { fpFree, instead: base.plannedWorkout, zones: ov.watch?.zones });
+    minutes = week > LAST_WEEK && workout === 'Locker (frei)' ? 35 : runMinutes(workout);
     extra.runKind = PLAN.workouts[workout].kind;
     if (ov.runNote) note = ov.runNote;
     if (base.plannedWorkout) note = (note ? note + ' ' : '') + `Starte auf der Uhr „${workout}“, nicht „${base.plannedWorkout}“.`;
-    if (week >= 1 && week <= 12 && wd === 0 && fpFree >= 7 && week >= 7) extra.postRunFp = true;
+    if (week <= LAST_WEEK && wd === 0 && fpFree >= 7 && week >= 7) extra.postRunFp = true;
   } else if (type === 'strength') {
-    const s = strengthSession(strengthKey, Math.max(week, 0), { fpFree, probe, mini: ctx.mini, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift });
+    const s = strengthSession(strengthKey, Math.max(week, 0), { fpFree, probe, mini: ctx.mini, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift, exSwap: ov.exSwap });
     title = probe ? title : s.title; minutes = s.minutes; items = s.items; extra.general = s.general; extra.strengthKey = strengthKey;
-    if (strengthKey === 'B' && week >= 11 && week <= 12) extra.general += ' Woche 11–12: Bei Übung 4–6 darfst du auch deine liebsten FP-Übungen aus Woche 5–10 nehmen. Zum Beispiel One Arm Row, The Press oder Plank with Hip Extension.';
     extra.hasMini = !probe;
   } else if (type === 'fp') {
     const fp = fpMonday(week, fpFree, ov);
@@ -454,7 +521,7 @@ function getDayBase(date, ctx = {}) {
   } else {
     title = title || 'Ruhetag';
     note = note || PLAN.runCards.rest;
-    if (wd === 6 && week >= 1 && week <= 12) {
+    if (wd === 6 && week >= 1 && week <= 12 && date < PLAN.stretch.from) {
       extra.optional = 'Freiwillig (10 min): Roll deine 2 Lieblingsstellen vom Montag.';
     }
   }
@@ -503,7 +570,7 @@ export function getDay(date, ctx = {}) {
   if (ov.addRun && PLAN.workouts[ov.addRun] && (ov.pause || ov.sick)) {
     if (d.type === 'rest') d = { ...d, title: ov.sick ? 'Krank: heute Pause' : 'Heute kein Lauf – Pause', plannedWorkout: ov.addRun, note: ov.runNote || 'Heute nicht laufen.', adjusted: true };
   } else if (ov.addRun && PLAN.workouts[ov.addRun]) {
-    const run = runItems(date, ov.addRun, Math.max(d.week, 0), { fpFree: d.fpFree });
+    const run = runItems(date, ov.addRun, Math.max(d.week, 0), { fpFree: d.fpFree, zones: ov.watch?.zones });
     if (d.type === 'rest' || d.type === 'fp') {
       d = { ...d, type: 'run', workout: ov.addRun, title: `${ov.addRun} (verschoben)`, items: run, runKind: PLAN.workouts[ov.addRun].kind, minutes: Math.round(runMinutes(ov.addRun)), adjusted: true, note: ov.runNote || null };
     } else if (d.type === 'strength') {
@@ -514,7 +581,29 @@ export function getDay(date, ctx = {}) {
   if (!d.items.some((i) => i.kind === 'check')) d = { ...d, items: [CHECK_ITEM(), ...d.items] };
   // Gründe für Extra-Übungen nur, wenn heute wirklich welche drin sind
   if (ov.extraReasons?.length && d.items.some((i) => i.extra || i.extraSet)) d = { ...d, reasons: [...d.reasons, ...ov.extraReasons.map((r, i) => (i === 0 ? r : r))] };
-  return d;
+  const st = stretchFor(date, d, ov);
+  return st ? { ...d, stretch: st } : d;
+}
+
+/**
+ * Dehnen (Mo und Sa): eigenes Feld, zählt nie für Serie oder „geschafft“.
+ * Nicht bei krank und nicht vor dem Start-Datum.
+ */
+export function stretchFor(date, d, ov = {}) {
+  const S = PLAN.stretch;
+  const def = S?.sessions[String(weekday(date))];
+  if (!def || date < S.from || d.week < 1 || ov.sick) return null;
+  let sec = S.warmupSec;
+  const items = def.items.map(({ id, hold, sets }) => {
+    const ex = S.exercises.find((e) => e.id === id);
+    const list = [];
+    for (let k = 1; k <= sets; k++) for (const side of ['rechts', 'links']) list.push({ side, set: k, label: `${side === 'rechts' ? 'Rechts' : 'Links'}${sets > 1 ? ` – Satz ${k}` : ''} – ${hold} s`, hold, pause: S.changeSec });
+    list[list.length - 1].pause = 0;
+    const seconds = S.setupSec + sets * 2 * (hold + S.changeSec);
+    sec += seconds;
+    return { ...ex, id: `dehnen:${id}`, kind: 'exercise', exId: id, stretch: true, hold, sets, perSide: true, doseText: `${sets}× ${hold} s je Seite`, weight: 'ohne Gewicht', focus: [], setList: list, seconds };
+  });
+  return { title: def.title, warmup: def.warmup, note: def.note, rules: S.rules, honest: S.honest, minutes: Math.ceil(sec / 60), items };
 }
 
 function withSession(date, ctx = {}) {
@@ -522,7 +611,7 @@ function withSession(date, ctx = {}) {
   const ov = ctx.overrides || {};
   const add = ov.addSession;
   if (!add || ov.sick || d.type === 'before' || !PLAN.strength[add.key]) return d;
-  const s = strengthSession(add.key, Math.max(d.week, 0), { fpFree: d.fpFree, probe: add.probe, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift });
+  const s = strengthSession(add.key, Math.max(d.week, 0), { fpFree: d.fpFree, probe: add.probe, level1: ov.level1, noJumps: ov.noJumps, extras: ov.extras, exShift: ov.exShift, exSwap: ov.exSwap });
   const title = add.probe ? 'Kraft-A-Probe' : s.title;
   if (d.type === 'rest') {
     return { ...d, type: 'strength', strengthKey: add.key, title: `${title} (verschoben)`, minutes: add.probe ? 15 : s.minutes, items: s.items, general: s.general, hasMini: false, adjusted: true, note: null };

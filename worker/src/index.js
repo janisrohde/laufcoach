@@ -7,7 +7,7 @@ import { coachReply } from './ai.js';
 import { replyPromise, nextCoachRound, COACH_HOURS } from '../../shared/config.js';
 import { monthRange, isMonth, isDateStr, manualOverrides, sickDays, dayDone, monthDay, monthProgress, computeStreak, KRAFT_SCHWELLE, autoBrief, validateBrief } from '../../shared/month.js';
 import { planChange } from '../../shared/planchange.js';
-import { applyExTexts, buildExText, knownExId, normDone } from '../../shared/extexts.js';
+import { applyExTexts, exerciseIds, buildExText, knownExId, normDone } from '../../shared/extexts.js';
 import { KINDS, WINDOW_MIN, cleanNotify, daySchedule, messageFor, mergeMessages, daySig, pushErrorText } from '../../shared/notify.js';
 import { cleanProducts, capsFor, warningsFor, changeProduct, takeError, boxWeek, boxContent, boxSnapshot, boxChanged, packList, stockDays, lockReason } from '../../shared/kapseln.js';
 import { effectiveStructure, watchPlan, runOf, serialOf } from '../../shared/watch.js';
@@ -500,13 +500,21 @@ async function handle(req, env, ctx) {
       const chat7 = (await loadChat(env, { limit: 200 })).messages.filter((m) => m.created_at >= addDays(date, -7)).map((m) => ({ zeit: m.created_at, von: m.me ? 'Janis' : 'Coach', fuerTag: m.date, text: m.text }));
       const next = [];
       for (let i = 1; i <= 7; i++) { const d = addDays(date, i); const x = await dayFor(env, d, data, settings); next.push({ date: d, type: x.day.type, title: x.day.title, workout: x.day.workout, reasons: x.day.reasons }); }
-      return reply({ today: date, now: new Date().toISOString(), coachHours: COACH_HOURS, nextCoach: nextCoachRound(),
+      // Nur lesen: Uhr, Dehnen (7 Tage), Kapseln
+      const kap = await buildKapseln(env).catch(() => null);
+      const uhr = runOf(today.day) ? await watchStatus(env, date).catch(() => null) : null;
+      const nurLesen = {
+        uhr: uhr && { lauf: uhr.name, eingerichtet: uhr.setup, aufDerUhr: uhr.onWatch, geladenUnbestaetigt: uhr.loaded },
+        dehnen: { heute: today.day.stretch ? today.day.stretch.minutes : null, gemachtAm: [...new Set(done.filter((x) => String(x.item_id).startsWith('dehnen:')).map((x) => x.date))] },
+        kapseln: kap && { heute: kap.items.map((c) => ({ name: c.name, menge: c.amount, genommen: c.taken })), hinweise: kap.warnings },
+      };
+      return reply({ today: date, nurLesen, now: new Date().toISOString(), coachHours: COACH_HOURS, nextCoach: nextCoachRound(),
         chat7, todayExercises: exList(today.day, doneOf(date)), yesterday: { date: addDays(date, -1), type: yest.day.type, title: yest.day.title, exercises: exList(yest.day, doneOf(addDays(date, -1))), runs: data.runs.filter((r) => r.date === addDays(date, -1)).map((r) => ({ workout: r.workout, km: r.distance_m ? r.distance_m / 1000 : null })) },
         exTexts: settings.exTexts, week: planWeek(date), ampel: today.ampel, todayPlan: { type: today.day.type, title: today.day.title, workout: today.day.workout, reasons: today.day.reasons }, messages: today.messages, next7: next,
         followups: followupsFor(date, data).map(({ area, side, count, last, lastAnswer, lastCheckDate, closed, due }) => ({ area, side, count, last, lastAnswer, lastCheckDate, closed, due })),
         spotChecks: data.spotChecks.filter((c) => c.date >= from), wellness: data.wellness.filter((w) => w.date >= from),
         runs: data.runs.filter((r) => r.date >= from).map((r) => ({ ...r, auto: analyzeRun(r, data.runs) })), coachPlan: data.coachPlan.filter((c) => c.date >= addDays(date, -7)), athleteNotes: data.athleteNotes.filter((n) => n.date >= from),
-        allowed: { focusAreas: Object.keys(PLAN.extraExercises), workouts: Object.keys(PLAN.workouts), exerciseIds: [...PLAN.strength.A.exercises, ...PLAN.strength.B.exercises, ...Object.values(PLAN.extraExercises).flat()].map((e) => `${e.id} ${e.name}`) }, checks: data.checks.filter((c) => c.date >= from), feedback: data.feedback.filter((f) => f.date >= from), overrides: data.manual.filter((m) => m.date >= from), done, notes });
+        allowed: { focusAreas: Object.keys(PLAN.extraExercises), workouts: Object.keys(PLAN.workouts), exerciseIds: exerciseIds(), exSwap: Object.fromEntries(PLAN.newExercises.map((e) => [e.id, e.replaces])) }, checks: data.checks.filter((c) => c.date >= from), feedback: data.feedback.filter((f) => f.date >= from), overrides: data.manual.filter((m) => m.date >= from), done, notes });
     }
     if (path === '/coach/note' && req.method === 'POST') {
       const b = await req.json().catch(() => ({}));
@@ -699,7 +707,7 @@ async function appRoutes(req, env, ctx, { url, path, reply, body, date }) {
     return reply({ day, ampel, messages, done: normDone(day, done), check: data.checks.find((c) => c.date === date) || null,
       followups: followupsFor(date, data).filter((f) => f.due).slice(0, 2).map((f) => ({ area: f.area, side: f.side, question: f.question })),
       wellness: data.wellness.find((w) => w.date === date) || null, watch: runOf(day) ? await watchStatus(env, date) : null, push: { on: settings.push, devices: (await pushStatus(env)).devices },
-      runs: data.runs.filter((r) => r.date === date).map((r) => ({ ...r, auto: analyzeRun(r, data.runs) })), notes, chat, nextCoach: nextCoachRound(), myNotes: data.athleteNotes.filter((n) => n.date === date), feedback: Object.fromEntries(fb.map((f) => [f.ex_id, f.value])), settings: { fpFree: settings.fpFree, fpLinks: settings.fpLinks, onboarded: settings.onboarded } });
+      runs: data.runs.filter((r) => r.date === date).map((r) => ({ ...r, auto: analyzeRun(r, data.runs) })), notes, chat, nextCoach: nextCoachRound(), myNotes: data.athleteNotes.filter((n) => n.date === date), feedback: Object.fromEntries(fb.filter((f) => ['leicht', 'schwer', 'ok'].includes(f.value)).map((f) => [f.ex_id, f.value])), thumbs: Object.fromEntries(fb.filter((f) => ['hoch', 'runter'].includes(f.value)).map((f) => [f.ex_id, f.value])), stops: fb.filter((f) => f.value === 'stopp').map((f) => f.ex_id), settings: { fpFree: settings.fpFree, fpLinks: settings.fpLinks, onboarded: settings.onboarded } });
   }
   if (path === '/chat' && req.method === 'GET') {
     const before = url.searchParams.get('before');
@@ -741,9 +749,10 @@ async function appRoutes(req, env, ctx, { url, path, reply, body, date }) {
   }
   if (path === '/feedback' && req.method === 'POST') {
     const ex = str(body.ex_id, 40);
-    if (!ex || !['leicht', 'schwer', 'ok'].includes(body.value)) return reply({ error: 'ungültig' }, 400);
-    await env.DB.prepare('DELETE FROM feedback WHERE date = ? AND ex_id = ?').bind(date, ex).run();
-    if (body.value !== 'ok') await env.DB.prepare('INSERT INTO feedback (date, ex_id, value, created_at) VALUES (?, ?, ?, ?)').bind(date, ex, body.value, now()).run();
+    const group = [['leicht', 'schwer', 'ok'], ['hoch', 'runter', 'egal'], ['stopp', 'weiter']].find((g) => g.includes(body.value));
+    if (!ex || !group) return reply({ error: 'ungültig' }, 400);
+    await env.DB.prepare('DELETE FROM feedback WHERE date = ? AND ex_id = ? AND value IN (?, ?, ?)').bind(date, ex, group[0], group[1], group[2] || group[1]).run();
+    if (!['ok', 'egal', 'weiter'].includes(body.value)) await env.DB.prepare('INSERT INTO feedback (date, ex_id, value, created_at) VALUES (?, ?, ?, ?)').bind(date, ex, body.value, now()).run();
     return reply({ ok: true });
   }
   if (path === '/spotcheck' && req.method === 'POST') {

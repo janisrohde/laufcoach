@@ -4,7 +4,7 @@ import { icon, nav, logo } from '../core/ui.js';
 
 const ITEMS = [
   ['verlauf', 'chart', 'Verlauf', 'Puls, Kilometer, alle Läufe'],
-  ['plan', 'list', 'Plan', 'Alle 12 Wochen auf einen Blick'],
+  ['plan', 'list', 'Plan', 'Alle Wochen auf einen Blick'],
   ['bericht', 'report', 'Wochenbericht', 'Was du diese Woche geschafft hast'],
   ['lauf', 'pen', 'Lauf selbst eintragen', 'Falls er nicht von der Uhr kommt'],
   ['hilfe', 'help', 'Hilfe', 'Zonen, Regeln, Übungen'],

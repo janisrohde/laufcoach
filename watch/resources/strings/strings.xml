@@ -1,0 +1,46 @@
+<strings>
+    <string id="AppName">Laufcoach</string>
+
+    <string id="Heute">HEUTE</string>
+    <string id="NochKeinPlan">Noch kein Plan geladen</string>
+    <string id="PlanAlt">Plan ist alt. START drücken</string>
+    <string id="KeinLauf">Kein Lauf</string>
+
+    <string id="Pruefe">Prüfe Plan ...</string>
+    <string id="Lade">Lade</string>
+    <string id="Melde">Melde ...</string>
+    <string id="LaufBereit">Lauf bereit</string>
+    <string id="LaeufeBereit">Läufe bereit</string>
+    <string id="KeineLaeufe">Kein Lauf geplant</string>
+    <string id="NichtAlle">Nicht alles da</string>
+
+    <string id="TitelLaeufe">NÄCHSTE LÄUFE</string>
+    <string id="TitelHilfe">SO STARTEST DU</string>
+    <string id="HilfeText">1 START, dann Laufen\n2 Warten auf GPS\n3 Opt. > Training\n4 Trainings: Tag wählen</string>
+    <string id="TitelStatus">STATUS</string>
+    <string id="AllesOk">Alles in Ordnung.</string>
+    <string id="Zuletzt">Geprüft</string>
+    <string id="NieGeprueft">Noch nie geprüft</string>
+    <string id="HgOffen">Automatik: noch offen</string>
+    <string id="HgGeht">Automatik: geht</string>
+    <string id="HgUngeprueft">Automatik: wird geprüft</string>
+    <string id="HgNein">Automatik: nur Hinweis</string>
+
+    <string id="KHandy">Handy fehlt</string>
+    <string id="LHandy">Kein Handy. Bluetooth an? Garmin Connect öffnen, dann START.</string>
+    <string id="KNetz">Kein Internet</string>
+    <string id="LNetz">Handy ist da, aber kein Internet. Später START drücken.</string>
+    <string id="KSchluessel">Schlüssel falsch</string>
+    <string id="LSchluessel">Der Schlüssel in der Uhr-App ist falsch. Sag Claude Bescheid.</string>
+    <string id="KServer">Server-Fehler</string>
+    <string id="LServer">Der Laufcoach-Server hat ein Problem. Später START drücken.</string>
+    <string id="KVoll">Speicher voll</string>
+    <string id="LVoll">Uhr-Speicher voll. Lösche alte Trainings auf der Uhr.</string>
+    <string id="KAbgelehnt">Nicht angenommen</string>
+    <string id="LAbgelehnt">Die Uhr hat ein Training nicht gespeichert. START drücken.</string>
+    <string id="KZeit">Zu langsam</string>
+    <string id="LZeit">Keine Antwort. Handy näher heran, dann START.</string>
+    <string id="KUnbekannt">Fehler</string>
+    <string id="LUnbekannt">Unbekannter Fehler. START drücken.</string>
+    <string id="LAlt">Altes Training bitte selbst löschen:</string>
+</strings>

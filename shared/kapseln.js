@@ -14,7 +14,7 @@ export function cleanProducts(list) {
       days: Array.isArray(p.days) ? p.days.filter((d) => Number.isInteger(d) && d >= 1 && d <= 6) : [1, 2, 3, 4, 5, 6],
       amount: Math.max(1, Math.min(3, num(p.amount) || 1)), amountSport: num(p.amountSport) ? Math.min(3, num(p.amountSport)) : null,
       unitMg: num(p.unitMg), limitMg: num(p.limitMg), maxPerWeek: num(p.maxPerWeek),
-      substances: ids(p.substances), conflicts: ids(p.conflicts), needsOk: !!p.needsOk, ok: !!p.ok, needsLabel: !!p.needsLabel, label: String(p.label || '').slice(0, 80),
+      substances: ids(p.substances), conflicts: ids(p.conflicts), needsOk: !!p.needsOk, ok: !!p.ok, blocked: String(p.blocked || '').slice(0, 200), needsLabel: !!p.needsLabel, label: String(p.label || '').slice(0, 80),
       advice: String(p.advice || '').slice(0, 300), why: String(p.why || '').slice(0, 300), stock: num(p.stock), on: !!p.on,
     };
     if (lockReason(q)) q.on = false; // Sicherung: nie an, wenn etwas ungeklärt ist
@@ -23,6 +23,7 @@ export function cleanProducts(list) {
 }
 /** Warum lässt sich ein Produkt nicht einschalten? null = geht. */
 export function lockReason(p) {
+  if (p.blocked) return p.blocked; // steht so auf dem Etikett: kein Haken in der App hebt das auf
   if (p.needsOk && !p.ok) return 'Erst mit deinen Eltern oder einem Arzt klären und den Haken setzen.';
   if (p.needsLabel && !p.label.trim()) return 'Erst die Dosis vom Etikett eintragen.';
   return null;

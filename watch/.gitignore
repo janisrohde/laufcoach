@@ -1,0 +1,8 @@
+# Schlüssel und Bau-Ergebnisse nie ins öffentliche Repo
+source/Secrets.mc
+bin/
+*.prg
+*.iq
+*.der
+*.pem
+developer_key*

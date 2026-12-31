@@ -90,16 +90,17 @@ export async function coachReply(env, date, trigger, opts = {}) {
       q('SELECT * FROM done WHERE date >= ? ORDER BY date', addDays(date, -1)),
     ]);
     const manual = await q('SELECT * FROM overrides WHERE date >= ? ORDER BY id', addDays(date, -10));
+    const shifts = await q('SELECT * FROM plan_shifts ORDER BY id');
     const setRows = await q("SELECT key, value FROM settings WHERE key IN ('fpFree', 'exTexts')");
     const fpFree = Number(setRows.find((r) => r.key === 'fpFree')?.value) || undefined;
     let exTexts = {};
     try { exTexts = JSON.parse(setRows.find((r) => r.key === 'exTexts')?.value || '{}'); } catch { exTexts = {}; }
-    const data = { runs, checks, athleteNotes: mine, coachPlan: plan, spotChecks, wellness, feedback, manual };
+    const data = { runs, checks, athleteNotes: mine, coachPlan: plan, spotChecks, wellness, feedback, manual, shifts };
     const days = [];
     for (let i = 0; i <= 6; i++) {
       const d = addDays(date, i);
       const a = adjust(d, data);
-      const day = getDay(d, { overrides: a.overrides, fpFree });
+      const day = getDay(d, { overrides: a.overrides, fpFree, shifts });
       days.push({ datum: d, typ: day.type, titel: day.title, workout: day.workout, angepasst: day.reasons, extraUebungen: day.items.filter((it) => it.extra).map((it) => it.name) });
     }
     const verlauf = [
@@ -108,7 +109,7 @@ export async function coachReply(env, date, trigger, opts = {}) {
     ].sort((a, b) => a.t.localeCompare(b.t)).filter((m) => m.t >= addDays(date, -7));
     const exOf = (d) => {
       const a2 = adjust(d, data);
-      const day = applyExTexts(getDay(d, { overrides: a2.overrides, fpFree }), exTexts);
+      const day = applyExTexts(getDay(d, { overrides: a2.overrides, fpFree, shifts }), exTexts);
       const dn = normDone(day, doneRows.filter((r) => r.date === d));
       let n = 0;
       return { typ: day.type, titel: day.title, uebungen: day.items.filter((it) => it.kind === 'exercise').map((it) => ({ nr: ++n, id: it.exId, name: it.name, dosis: it.doseText, saetze: (it.setList || []).map((x) => x.label), abgehakt: dn[it.id] || 0 })) };

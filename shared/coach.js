@@ -1,7 +1,7 @@
 import { spotStatus, spotNom } from './followup.js';
 // Trainer-Logik: reine Funktionen, keine Datenbank.
 // Eingabe: alle Daten (Checks, Läufe, Feedback, manuelle Overrides), Ausgabe: Anpassungen für ein Datum.
-import { PLAN, getDay, addDays, diffDays, planWeek, weekInfo, weekday, mondayOf } from './plan.js';
+import { PLAN, getDay, addDays, diffDays, planWeek, weekInfo, weekday, mondayOf, LAST_WEEK } from './plan.js';
 
 export const AREAS = {
   knie: { label: 'Knie', extras: ['knie', 'huefte'] },
@@ -90,7 +90,7 @@ export function runColor(r) {
 
 const avg = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 
-const LONG_KM = [9, 10, 11, 12, 13, 14];
+const LONG_KM = [9, 9.5, 10, 11, 12, 13, 14];
 /** Läufe bis `date`, ergänzt um die geplanten Läufe ab heute (nur für km-Grenzen an Tagen, die noch kommen). */
 function withPlanned(date, data, runs) {
   const today = data.today;
@@ -111,7 +111,7 @@ function withPlanned(date, data, runs) {
   return [...runs, ...sim.runs.filter((r) => r.date < date)];
 }
 
-const longName = (km) => `Lang ${km} km`;
+const longName = (km) => `Lang ${String(km).replace('.', ',')} km`;
 const floorLong = (km) => LONG_KM.filter((k) => k <= km).pop() || 9;
 
 /** VDOT nach Daniels/Gilbert aus Zeit (s) und Strecke (m). */
@@ -145,6 +145,15 @@ export const parseTime = (s) => {
   return p.length === 3 ? p[0] * 3600 + p[1] * 60 + p[2] : p.length === 2 ? p[0] * 60 + p[1] : p[0];
 };
 const fmtPace = (sec) => `${Math.floor(sec / 60)}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
+
+/** Tempo-Werte aus dem letzten 5-km-Test: { schwelle, schnell } oder null. */
+function zonesFromTest(runs) {
+  const t = runs.filter((r) => r.test_value && PLAN.workouts[r.workout]?.test === '5k').pop();
+  const sec = t && parseTime(t.test_value);
+  if (!sec || sec <= 600 || sec >= 3600) return null;
+  const { schwelle, schnell } = zonesFromVdot(vdot(sec));
+  return { schwelle, schnell };
+}
 
 /** Geplanter (unangepasster) Lauf an einem Datum. */
 const plannedRun = (d, shifts) => { const x = getDay(d, shifts && shifts.length ? { shifts } : {}); return x.type === 'run' ? x.workout : null; };
@@ -339,12 +348,12 @@ export function adjust(date, data = {}) {
     const prevPlanned = planWeek(prevSun) >= 1 ? plannedRun(prevSun, data.shifts) : null;
     const prevLongRun = runs.find((r) => r.date === prevSun && kindOf(r.workout) === 'long');
     const prevKm = prevLongRun ? PLAN.workouts[prevLongRun.workout].km : prevPlanned && kindOf(prevPlanned) === 'long' ? PLAN.workouts[prevPlanned].km : null;
-    if (monCheck && monCheck.squat > 2 && prevKm) limit(prevKm, `Langer Lauf bleibt bei ${prevKm} km, weil die Hocke am Montag nicht grün war.`);
+    if (monCheck && monCheck.squat > 2 && prevKm) limit(prevKm, `Langer Lauf bleibt bei ${String(prevKm).replace('.', ',')} km, weil die Hocke am Montag nicht grün war.`);
     const longest = (days) => { const a = known.filter((r) => r.distance_m && diffDays(date, r.date) <= days).map((r) => r.distance_m / 1000); return a.length ? Math.max(...a) : null; };
     const deKm = (x) => x.toFixed(1).replace('.', ',');
     const l30 = longest(30); const l20 = longest(20);
     if (l30) limit(l30 * 1.1, `Dein längster Lauf in 30 Tagen war ${deKm(l30)} km. Du darfst nur 10 % länger laufen.`);
-    if (l20) limit(l20 * 1.2, `Dein längster Lauf in den letzten 3 Wochen war ${deKm(l20)} km. Darum steigerst du in kleinen Schritten.`);
+    if (l20) limit(l20 * 1.15, `Dein längster Lauf in den letzten 3 Wochen war ${deKm(l20)} km. Darum steigerst du in kleinen Schritten.`);
     else if (l30) limit(l30 * 0.7, 'Du bist länger nicht gelaufen. Darum startest du kürzer.');
     if (redDate && diffDays(date, redDate) <= 21 && !known.some((r) => r.date > redDate && kindOf(r.workout) === 'long')) {
       const boneCase = lastBone && lastBone.date >= redDate;
@@ -355,7 +364,7 @@ export function adjust(date, data = {}) {
         ov.watch = { ...ov.watch, maxKm: km };
         ov.workout = 'Locker (frei)'; ov.runNote = `Lauf heute locker ${km} km, nicht mehr.${ampel === 'gelb' ? ' Lauf flach. Halte den Puls unter 158.' : ''}`; }
       ov.limitKm = km;
-      ov.kmLimited = `${reason} Darum heute ${km} km.`;
+      ov.kmLimited = `${reason} Darum heute ${String(km).replace('.', ',')} km.`;
       ov.reasons.push(ov.kmLimited);
     }
   }
@@ -379,7 +388,7 @@ export function adjust(date, data = {}) {
   // ---------- 4./5. Tempo-Läufe ----------
   const tempoRuns = runs.filter((r) => r.date < date && kindOf(r.workout) === 'tempo');
   const lastTempo = tempoRuns[tempoRuns.length - 1];
-  if (planned && plannedKind === 'tempo' && !ov.workout && lastTempo && ((lastTempo.rpe ?? 0) >= 9 || ((lastTempo.pain ?? 0) >= 3 && lastTempo.pain_gone !== 'schnell'))) {
+  if (planned && plannedKind === 'tempo' && !ov.workout && lastTempo && diffDays(date, lastTempo.date) <= 21 && ((lastTempo.rpe ?? 0) >= 9 || ((lastTempo.pain ?? 0) >= 3 && lastTempo.pain_gone !== 'schnell'))) {
     const reps = PLAN.workouts[planned].reps;
     if (reps > 1) {
       ov.watch = { ...ov.watch, dropRep: 1 };
@@ -419,6 +428,10 @@ export function adjust(date, data = {}) {
       messages.push({ type: 'good', zones: z, text: `5-km-Test: ${t5.test_value} → Fitness-Wert (VDOT) ${z.vdot}. Dein neues Tempo in min pro km: locker ${z.locker}, zügig ${z.zuegig}, Schwelle ${z.schwelle}, schnell ${z.schnell}.` });
     }
   }
+
+  // Neue Tempo-Werte aus dem 5-km-Test gelten in Teil 2 für Text und Uhr (nur Läufe vor heute zählen)
+  const z5 = zonesFromTest(runs.filter((r) => r.date < date));
+  if (z5) ov.watch = { ...ov.watch, zones: z5 };
 
   // ---------- Schwachstellen → gezieltes Krafttraining ----------
   const status = spotStatus(date, weakSpots(date, runs, checks, data.athleteNotes || [], data.spotChecks || []), data.spotChecks || []);
@@ -492,12 +505,14 @@ export function adjust(date, data = {}) {
   // ---------- Übungs-Feedback zu leicht / zu schwer ----------
   const exShift = {};
   const byEx = {};
-  for (const f of [...feedback].filter((x) => x.date < date).sort((a, b) => a.date.localeCompare(b.date))) (byEx[f.ex_id] ||= []).push(f.value);
+  for (const f of [...feedback].filter((x) => x.date < date && ['leicht', 'schwer', 'ok'].includes(x.value)).sort((a, b) => a.date.localeCompare(b.date))) (byEx[f.ex_id] ||= []).push(f.value);
   for (const [ex, vals] of Object.entries(byEx)) {
     const last = vals.slice(-2);
     if (vals[vals.length - 1] === 'schwer') exShift[ex] = -1;
     else if (last.length === 2 && last.every((v) => v === 'leicht')) exShift[ex] = 1;
   }
+  const exSwap = exerciseSwaps(date, { ...data, runs, checks });
+  if (Object.keys(exSwap).length) ov.exSwap = exSwap;
   Object.assign(exShift, ov.exShiftCoach || {});
   delete ov.exShiftCoach;
   if (Object.keys(exShift).length) ov.exShift = exShift;
@@ -527,6 +542,43 @@ export function adjust(date, data = {}) {
   // Verschobener Lauf + Anpassung (z. B. gelb: Tempo → Locker) → angepassten Lauf einsetzen
   if (ov.addRun && addedRun && planned === addedRun && ov.workout && PLAN.workouts[ov.workout]) ov.addRun = ov.workout;
   return { ampel, overrides: ov, messages };
+}
+
+export const STOP_DAYS = 14;
+/**
+ * Neue Übung zurück auf die alte tauschen ({ N1: 'A3' }), wenn
+ * a) Janis „tut weh“ gemeldet hat (14 Tage), b) zweimal Daumen runter, c) die Stelle zuletzt wehtat, d) der Coach es will.
+ */
+export function exerciseSwaps(date, data = {}) {
+  const out = {};
+  const near = (d, n) => d <= date && diffDays(date, d) <= n;
+  for (const ex of PLAN.newExercises || []) {
+    const fb = (data.feedback || []).filter((f) => f.ex_id === ex.id && f.date <= date).sort((a, b) => a.date.localeCompare(b.date));
+    const thumbs = fb.filter((f) => ['hoch', 'runter'].includes(f.value) && f.date < date).slice(-2);
+    const stopped = fb.some((f) => f.value === 'stopp' && f.date < date && near(f.date, STOP_DAYS));
+    const g = PLAN.rotation.gate[ex.id];
+    const hurt = !!g && painIn(date, g, data);
+    const coach = (data.coachPlan || []).some((c) => {
+      if (c.kind !== 'strength' || !near(c.date, 28)) return false;
+      try { const d = typeof c.data === 'string' ? JSON.parse(c.data) : c.data; return d.exSwap?.[ex.id] === ex.replaces && diffDays(date, c.date) < Math.min(28, Math.max(1, Number(d.days) || 1)); } catch { return false; }
+    });
+    if (stopped || hurt || coach || (thumbs.length === 2 && thumbs.every((f) => f.value === 'runter'))) out[ex.id] = ex.replaces;
+  }
+  return out;
+}
+/** Tat eine der Stellen in den letzten g.days Tagen mehr als g.maxPain weh? Ohne Angabe: keine Beschwerden annehmen. */
+function painIn(date, g, data) {
+  const near = (d) => d <= date && diffDays(date, d) <= g.days;
+  const hit = (areas) => areas.some((a) => g.areas.includes(a));
+  if ((data.runs || []).some((r) => near(r.date) && (r.pain ?? 0) > g.maxPain && hit([...String(r.pain_where || '').split(',').map((w) => w.trim()), ...parseNote(r.note || '').areas]))) return true;
+  if ((data.checks || []).some((c) => near(c.date) && ((g.areas.includes('knie') && (c.squat ?? 0) > g.maxPain) || (g.areas.includes('schienbein') && ((c.shin ?? 0) > g.maxPain || c.bone))))) return true;
+  if ((data.spotChecks || []).some((c) => near(c.date) && c.answer === 'schlimmer' && g.areas.includes(c.area))) return true;
+  return (data.athleteNotes || []).some((n) => {
+    const t = String(n.text || '');
+    if (!near(n.date) || !hit(parseNote(t).areas) || !/zwick|schmerz|weh|zieh|stech|stich/i.test(t) || /(nicht|nichts|kein\S*)\s+(mehr\s+)?(weh|schmerz|zwick)|wieder (gut|weg|okay)/i.test(t)) return false;
+    const m = /(?<![\d,.])(\d|10)\s*(von|\/|aus)\s*10\b/i.exec(t);
+    return !m || Number(m[1]) > g.maxPain;
+  });
 }
 
 /** Stellen, die in den letzten 21 Tagen gezwickt haben (Lauf-Eintrag, Notiz oder Morgen-Check). */
@@ -592,6 +644,6 @@ export function weekReport(date, data, doneByDate = {}) {
   if (easy.length && avg(easy) > 164) coach += 'Die lockeren Läufe waren zu schnell, nächste Woche bewusst langsamer. ';
   const spots = weakSpots(days[6], data.runs, data.checks);
   if (spots.length) coach += `Fokus nächste Woche: ${spots.map((s) => AREAS[s.area].label).join(', ')} – dafür gibt es Extra-Übungen in Kraft A und B. `;
-  if (weekNo >= 1 && weekNo < 12 && weekInfo(weekNo + 1).easy) coach += 'Nächste Woche ist leichter. In der Pause wird dein Körper stärker.';
+  if (weekNo >= 1 && weekNo < LAST_WEEK && weekInfo(weekNo + 1).easy) coach += 'Nächste Woche ist leichter. In der Pause wird dein Körper stärker.';
   return { week: weekNo, planned, done, km: Math.round(km * 10) / 10, easyHr: easy.length ? Math.round(avg(easy)) : null, longest: Math.round(longest * 10) / 10, ampel: amp, coach: coach.trim(), nextMessages: next.messages };
 }

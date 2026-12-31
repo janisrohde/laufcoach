@@ -134,8 +134,8 @@ describe('Langer Lauf', () => {
   });
   it('9 10-%-Regel', () => {
     const data = { runs: [run('2026-11-22', 'Lang 10 km', { distance_m: 9000, rpe: 5 })] };
-    // geplant 11 km, längster Lauf 9 km → höchstens 9,9 → Lang 9 km
-    expect(dayWith('2026-11-29', data).workout).toBe('Lang 9 km');
+    // geplant 11 km, längster Lauf 9 km → höchstens 9,9 → Lang 9,5 km
+    expect(dayWith('2026-11-29', data).workout).toBe('Lang 9,5 km');
   });
   it('10 normale Steigerung bleibt', () => {
     const data = { checks: [chk('2026-11-23')], runs: [run('2026-11-22', 'Lang 10 km', { distance_m: 10200, rpe: 5 })] };

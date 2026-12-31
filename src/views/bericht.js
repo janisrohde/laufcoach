@@ -15,7 +15,7 @@ export async function renderReport() {
   let r;
   try { r = await api(`/report?date=${today()}`); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); app.innerHTML = `<main class="page">${subHead('Wochenbericht')}<div class="hint soft"><p>${esc(e.message)}. Der Bericht braucht Netz.</p></div></main>`; return; }
   const tile = (l, v) => `<div class="tile"><span class="stat-l">${l}</span><span class="stat-v">${v}</span></div>`;
-  app.innerHTML = `<main class="page" id="main">${subHead(`Wochenbericht${r.week >= 1 && r.week <= 12 ? ` · Woche ${r.week}` : ''}`)}
+  app.innerHTML = `<main class="page" id="main">${subHead(`Wochenbericht${r.week >= 1 && r.week <= 24 ? ` · Woche ${r.week > 12 ? r.week - 12 : r.week}` : ''}`)}
     <section class="tiles">
       ${tile('Erledigt', `${r.done}<small>von ${r.planned}</small>`)}
       ${tile('Kilometer', r.km)}

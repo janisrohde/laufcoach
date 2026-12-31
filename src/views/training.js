@@ -29,7 +29,8 @@ const doneVal = (it) => ctx.data.done[it.id] || 0;
 const isDone = (it) => isItemDone(it, ctx.data.done);
 const firstOpen = () => { const k = ctx.items.findIndex((it) => !isDone(it)); return k < 0 ? 0 : k; };
 
-export async function renderTraining(date, idx) {
+/** mode 'dehnen' = Dehn-Runde (Mo, Sa) in der gleichen Ansicht, zählt nicht für die Serie. */
+export async function renderTraining(date, idx, mode = 'training') {
   nav('heute');
   state.date = date;
   if (!state.data || state.data.day.date !== date || state.data.mini !== state.mini) {
@@ -37,12 +38,12 @@ export async function renderTraining(date, idx) {
     try { await loadDay(date); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); throw e; }
   }
   const data = state.data;
-  const items = trainingItems(data.day);
+  const items = mode === 'dehnen' ? data.day.stretch?.items || [] : trainingItems(data.day);
   data.done ||= {};
-  ctx = { date, day: data.day, data, items, i: 0 };
+  ctx = { mode, date, day: data.day, data, items, i: 0 };
   if (!items.length) {
-    app.innerHTML = `<main class="page"><header class="t-head"><a class="round" href="#heute" aria-label="Zurück zu Heute">${icon('left')}</a><span class="t-title">Training</span></header>
-      <section class="card"><h2>Heute gibt es keine Übungen.</h2><p class="sub">${esc(data.day.title)}</p><a class="btn primary block" href="#heute">Zurück zu Heute</a></section></main>`;
+    app.innerHTML = `<main class="page"><header class="t-head"><a class="round" href="#heute" aria-label="Zurück zu Heute">${icon('left')}</a><span class="t-title">${mode === 'dehnen' ? 'Dehnen' : 'Training'}</span></header>
+      <section class="card"><h2>${mode === 'dehnen' ? 'Heute ist kein Dehnen dran.' : 'Heute gibt es keine Übungen.'}</h2><p class="sub">${esc(data.day.title)}</p><a class="btn primary block" href="#heute">Zurück zu Heute</a></section></main>`;
     return;
   }
   ctx.i = Number.isInteger(idx) && idx >= 0 && idx < items.length ? idx : firstOpen();
@@ -51,7 +52,7 @@ export async function renderTraining(date, idx) {
 
 function go(i) {
   ctx.i = Math.max(0, Math.min(ctx.items.length - 1, i));
-  history.replaceState(null, '', `#training/${ctx.date}/${ctx.i}`);
+  history.replaceState(null, '', `#${ctx.mode}/${ctx.date}/${ctx.i}`);
   renderShell();
   window.scrollTo(0, 0);
 }
@@ -71,7 +72,7 @@ function setsHtml(it) {
   if (!list.length) return '';
   const cur = list[k];
   const next = list[k + 1];
-  const after = !cur ? 'Alle Sätze geschafft.' : !next ? 'Das ist der letzte Satz.' : cur.switchSide ? `Danach Band auf den anderen Fuß umbauen (${cur.pause} s). Dann: ${next.label}.` : cur.pause ? `Danach ${cur.pause} s Pause, die läuft von allein. Dann: ${next.label}.` : `Danach sofort: ${next.label}.`;
+  const after = !cur ? 'Alle Sätze geschafft.' : !next ? 'Das ist der letzte Satz.' : cur.switchSide ? `Danach Band auf den anderen Fuß umbauen (${cur.pause} s). Dann: ${next.label}.` : cur.pause ? `Danach ${cur.pause} s ${it.stretch ? 'zum Wechseln' : 'Pause'}, die ${it.stretch ? 'laufen' : 'läuft'} von allein. Dann: ${next.label}.` : `Danach sofort: ${next.label}.`;
   return `<div class="sets">
     <div class="sets-head"><span>Sätze</span><span class="muted">${Math.min(k, list.length)} von ${list.length}</span></div>
     <div class="setgrid">${list.map((st, j) => `<button class="setb ${j < k ? 'done' : j === k ? 'cur' : ''}" data-set="${j}" aria-label="${esc(st.label)}${j < k ? ', geschafft' : j === k ? ', jetzt dran' : ''}" ${j === k ? '' : 'aria-disabled="true"'}>${j < k ? icon('check') : `<span>${esc(setShort(st))}</span>`}</button>`).join('')}</div>
@@ -94,8 +95,9 @@ function howHtml(it, open) {
     <ol class="steps">${(it.steps || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
     ${it.watch ? `<p class="how-row ok"><b>Richtig, wenn:</b> ${esc(it.watch)}</p>` : ''}
     ${it.mistake ? `<p class="how-row warn"><b>Häufigster Fehler:</b> ${esc(it.mistake)}</p>` : ''}
+    ${it.stop ? `<p class="how-row warn"><b>Aufhören:</b> ${esc(it.stop)}</p>` : ''}
     ${it.easier ? `<p><b>Ohne Gerät oder zu schwer:</b> ${esc(it.easier)}</p>` : ''}
-    ${it.perSide ? (it.blockSides ? '<p><b>Seiten:</b> Erst alle Sätze rechts, dann Band umbauen und alle Sätze links. Zwischen den Sätzen läuft die Pause.</p>' : '<p><b>Seiten:</b> Erst eine Seite, dann sofort die andere. Die andere Seite ist deine Pause.</p>') : ''}
+    ${it.perSide ? (it.blockSides ? '<p><b>Seiten:</b> Erst alle Sätze rechts, dann Band umbauen und alle Sätze links. Zwischen den Sätzen läuft die Pause.</p>' : it.stretch ? '' : '<p><b>Seiten:</b> Erst eine Seite, dann sofort die andere. Die andere Seite ist deine Pause.</p>') : ''}
     ${it.tool ? `<p><b>Du brauchst:</b> ${esc(it.tool)}</p>` : ''}
     ${it.why ? `<p class="muted"><b>Wofür:</b> ${esc(it.why)}</p>` : ''}
     ${it.shiftNote ? `<p class="muted">${esc(it.shiftNote)}</p>` : ''}
@@ -133,17 +135,17 @@ function renderShell() {
   const kg = it.weight && it.weight !== 'ohne Gewicht';
   const fb = ctx.data.feedback || {};
   const pend = ctx.pendingFb;
-  const isStart = it.exId?.endsWith('0') && !it.extra;
   const html = `<main class="page training" id="main">
     <header class="t-head">
       <a class="round" href="${backHref()}" aria-label="Zurück zu ${esc(dayLabel(ctx.date))}">${icon('left')}</a>
-      <span class="t-title">${esc(day.title)}</span>
+      <span class="t-title">${esc(ctx.mode === 'dehnen' ? day.stretch.title : day.title)}</span>
       <span class="t-count"><b>${i + 1}</b>/${items.length}</span>
     </header>
     <div id="seg">${segHtml()}</div>
     ${ctx.data.offline ? `<div class="hint soft">${icon('info')}<p>Offline. Haken werden gerade nicht gespeichert.</p></div>` : ''}
-    ${pend ? `<div class="card fbq"><p>Wie war <b>${esc(pend.name)}</b>?</p><div class="chips">${[['leicht', 'zu leicht'], ['ok', 'passt'], ['schwer', 'zu schwer']].map(([v, l]) => `<button class="chip" data-pfb="${v}">${l}</button>`).join('')}</div></div>` : ''}
+    ${pend ? `<div class="card fbq"><p>Wie war <b>${esc(pend.name)}</b>?</p><div class="chips">${[['leicht', 'zu leicht'], ['ok', 'passt'], ['schwer', 'zu schwer']].map(([v, l]) => `<button class="chip" data-pfb="${v}">${l}</button>`).join('')}</div>${pend.isNew ? `<div class="chips">${THUMBS.map(([v, l]) => `<button class="chip" data-pthumb="${v}">${l}</button>`).join('')}</div>` : ''}</div>` : ''}
     <section class="ex-top">
+      ${it.fresh ? `<span class="pill fresh">${esc(it.fresh)}</span>` : ''}
       ${it.extra ? `<span class="pill yellow">Extra · ${esc(AREA_NAMES[it.area] || '')}${it.level > 1 ? ` · Stufe ${it.level}` : ''}</span>` : ''}
       ${dose.big ? `<div class="dose"><span class="dose-big">${esc(dose.big)}</span>${dose.small ? `<span class="dose-small">${esc(dose.small)}</span>` : ''}</div>` : dose.small ? `<div class="dose"><span class="dose-mid">${esc(dose.small)}</span></div>` : ''}
       <h1 class="ex-name">${esc(it.name)}</h1>
@@ -152,15 +154,19 @@ function renderShell() {
     </section>
     <div id="media"></div>
     ${it.careful ? `<div class="hint">${icon('info')}<p>${esc(it.careful)}</p></div>` : ''}
+    ${it.swapNote ? `<p class="aside">${esc(it.swapNote)}</p>` : ''}
+    ${it.stretch && i === 0 && doneVal(it) === 0 ? `<div class="hint soft">${icon('info')}<p><b>Vorher:</b> ${esc(day.stretch.warmup)}</p></div>` : ''}
     ${it.cue ? `<p class="cue">„${esc(it.cue)}“</p>` : ''}
     <div id="sets">${setsHtml(it)}</div>
     <div id="howwrap">${howHtml(it, false)}</div>
     ${it.coachFixed ? `<p class="small muted">Erklärung vom Coach verbessert${typeof it.coachFixed === 'string' ? ` am ${+berlinDay(it.coachFixed).slice(8)}.${+berlinDay(it.coachFixed).slice(5, 7)}.` : ''}</p>` : ''}
-    <div id="fbwrap">${isDone(it) && !isStart && !it.extra && it.kind !== 'lesson' ? fbRow(it, fb) : ''}</div>
+    <div id="fbwrap">${wantsFb(it) ? fbRow(it, fb) : ''}</div>
+    ${it.isNew ? stopHtml(it) : ''}
+    ${ctx.mode === 'dehnen' ? `<details class="how"><summary>Regeln fürs Dehnen</summary><div class="how-body"><ul>${day.stretch.rules.map((r) => `<li>${esc(r)}</li>`).join('')}</ul><p class="muted">${esc(day.stretch.honest)}</p></div></details>` : ''}
     ${it.url ? `<a class="btn small" href="${esc(safeUrl((ctx.data.settings?.fpLinks || {})[it.lessonId]) || safeUrl(it.url) || '#')}" target="_blank" rel="noopener">So sieht es aus (Video, Englisch)</a>` : ''}
     <button class="linkbtn" id="ask">${icon('coach')}Frage zu dieser Übung an den Coach</button>
-    ${day.type === 'strength' ? '<details class="how"><summary>Schmerz-Regel</summary><div class="how-body"><p><b>0–3 von 10:</b> okay, weitermachen. <b>4:</b> leichter machen (weniger tief, weniger Wiederholungen). <b>Ab 5:</b> Übung aufhören.</p><p><b>Tut ein Punkt am Schienbeinknochen richtig weh:</b> nicht laufen und deinen Eltern Bescheid sagen. Das sollte sich ein Arzt anschauen.</p></div></details>' : ''}
-    ${day.type === 'fp' && day.fp ? fpInfo(day) : ''}
+    ${ctx.mode === 'training' && day.type === 'strength' ? '<details class="how"><summary>Schmerz-Regel</summary><div class="how-body"><p><b>0–3 von 10:</b> okay, weitermachen. <b>4:</b> leichter machen (weniger tief, weniger Wiederholungen). <b>Ab 5:</b> Übung aufhören.</p><p><b>Tut ein Punkt am Schienbeinknochen richtig weh:</b> nicht laufen und deinen Eltern Bescheid sagen. Das sollte sich ein Arzt anschauen.</p></div></details>' : ''}
+    ${ctx.mode === 'training' && day.type === 'fp' && day.fp ? fpInfo(day) : ''}
     <div class="t-nav"><button class="btn" data-act="prev" ${i === 0 ? 'disabled' : ''}>${icon('left')}Zurück</button><button class="btn" data-act="skip" ${i === items.length - 1 ? 'disabled' : ''}>Weiter${icon('right')}</button></div>
     <div class="actionbar" id="action">${actionHtml(it)}</div>
   </main>`;
@@ -169,8 +175,19 @@ function renderShell() {
   mountMedia(it);
 }
 
+const canFb = (it) => !(it.exId?.endsWith('0') && !it.extra) && !it.extra && !it.stretch && it.kind !== 'lesson';
+const wantsFb = (it) => isDone(it) && canFb(it);
+const THUMBS = [['hoch', 'Mag ich'], ['runter', 'Mag ich nicht']];
+/** Nur bei neuen Übungen: tut es weh, kommt sofort die alte Übung zurück. */
+function stopHtml(it) {
+  const on = (ctx.data.stops || []).includes(it.exId);
+  return on ? `<div class="hint">${icon('info')}<p>Gemeldet: Diese Übung tut dir weh. Mach sie heute nicht weiter. Ab dem nächsten Mal kommt für 2 Wochen die alte Übung.</p></div><button class="linkbtn" data-stop="weiter">${icon('undo')}Doch nicht, war ein Versehen</button>`
+    : '<button class="linkbtn" data-stop="stopp">Die Übung tut mir weh</button>';
+}
+
 function fbRow(it, fb) {
-  return `<div class="fb"><span>Wie war's?</span>${[['leicht', 'zu leicht'], ['ok', 'passt'], ['schwer', 'zu schwer']].map(([v, l]) => `<button class="chip ${fb[it.exId] === v ? 'on' : ''}" data-fb="${v}">${l}</button>`).join('')}</div>`;
+  const t = (ctx.data.thumbs || {})[it.exId];
+  return `${it.isNew ? `<div class="fb"><span>Neue Übung:</span>${THUMBS.map(([v, l]) => `<button class="chip ${t === v ? 'on' : ''}" data-thumb="${v}" aria-pressed="${t === v}">${l}</button>`).join('')}</div>` : ''}<div class="fb"><span>Wie war's?</span>${[['leicht', 'zu leicht'], ['ok', 'passt'], ['schwer', 'zu schwer']].map(([v, l]) => `<button class="chip ${fb[it.exId] === v ? 'on' : ''}" data-fb="${v}">${l}</button>`).join('')}</div>`;
 }
 
 function fpInfo(day) {
@@ -183,7 +200,7 @@ function fpInfo(day) {
 }
 
 /** Sind wir noch in diesem Training? (nicht zurückspringen, wenn man schon woanders ist) */
-const here = () => location.hash.startsWith(`#training/${ctx.date}`) && !!document.getElementById('seg');
+const here = () => (location.hash.startsWith(`#${ctx.mode}/${ctx.date}`) || location.hash === `#${ctx.mode}`) && !!document.getElementById('seg');
 
 /** Nur Sätze, Segmente und Knopf neu zeichnen – das Video läuft weiter. */
 function refreshParts(it) {
@@ -194,8 +211,7 @@ function refreshParts(it) {
   document.getElementById('seg').innerHTML = segHtml();
   document.getElementById('sets').innerHTML = setsHtml(it);
   document.getElementById('action').innerHTML = actionHtml(it);
-  const isStart = it.exId?.endsWith('0') && !it.extra;
-  document.getElementById('fbwrap').innerHTML = isDone(it) && !isStart && !it.extra && it.kind !== 'lesson' ? fbRow(it, ctx.data.feedback || {}) : '';
+  document.getElementById('fbwrap').innerHTML = wantsFb(it) ? fbRow(it, ctx.data.feedback || {}) : '';
   bindParts(it);
 }
 
@@ -209,7 +225,7 @@ async function save(id, value) {
     return false;
   }
   // Kurze Version: ganzen Tag als geschafft melden, sobald alles abgehakt ist
-  if (id !== 'day:mini' && c.data.mini) {
+  if (id !== 'day:mini' && c.data.mini && c.mode === 'training') {
     const all = c.items.every((x) => isDone(x)) ? 1 : 0;
     if (all !== (c.data.done['day:mini'] || 0)) await save('day:mini', all);
   }
@@ -219,8 +235,7 @@ async function save(id, value) {
 function afterExerciseDone(it) {
   if (!here()) return;
   toast(`${it.name}: fertig`);
-  const isStart = it.exId?.endsWith('0') && !it.extra;
-  if (!isStart && !it.extra && it.kind !== 'lesson') ctx.pendingFb = { exId: it.exId, name: it.name };
+  if (wantsFb(it)) ctx.pendingFb = { exId: it.exId, name: it.name, isNew: it.isNew };
   const nextOpen = ctx.items.findIndex((x, j) => j > ctx.i && !isDone(x));
   const any = nextOpen >= 0 ? nextOpen : ctx.items.findIndex((x) => !isDone(x));
   if (any >= 0) setTimeout(() => { if (here()) go(any); }, 450);
@@ -229,12 +244,29 @@ function afterExerciseDone(it) {
 
 function bind(it) {
   app.querySelector('#ask').onclick = () => askCoach(it);
+  app.querySelectorAll('[data-pthumb]').forEach((b) => b.onclick = () => {
+    const p = ctx.pendingFb;
+    if (!p.half) { p.half = true; b.parentElement.remove(); } else { ctx.pendingFb = null; b.closest('.fbq').remove(); }
+    sendThumb(p.exId, b.dataset.pthumb);
+  });
+  app.querySelectorAll('[data-stop]').forEach((b) => b.onclick = async () => {
+    b.disabled = true;
+    try {
+      await api('/feedback', { method: 'POST', body: { date: ctx.date, ex_id: it.exId, value: b.dataset.stop } });
+      ctx.data.stops = (ctx.data.stops || []).filter((x) => x !== it.exId);
+      if (b.dataset.stop === 'stopp') ctx.data.stops.push(it.exId);
+      renderShell();
+    } catch (e) { b.disabled = false; toast(e.message); }
+  });
   bindParts(it);
   app.querySelectorAll('[data-pfb]').forEach((b) => b.onclick = async () => {
-    const p = ctx.pendingFb; ctx.pendingFb = null;
-    b.closest('.fbq').remove();
+    const p = ctx.pendingFb;
+    if (p.isNew && !p.half) { p.half = true; b.parentElement.remove(); } else { ctx.pendingFb = null; b.closest('.fbq').remove(); }
     try { await api('/feedback', { method: 'POST', body: { date: ctx.date, ex_id: p.exId, value: b.dataset.pfb } }); (ctx.data.feedback ||= {})[p.exId] = b.dataset.pfb; toast(fbText(b.dataset.pfb)); } catch (e) { toast(e.message); }
   });
+}
+async function sendThumb(exId, v) {
+  try { await api('/feedback', { method: 'POST', body: { date: ctx.date, ex_id: exId, value: v } }); (ctx.data.thumbs ||= {})[exId] = v; toast(v === 'hoch' ? 'Schön, sie bleibt.' : 'Notiert. Nach zweimal kommt die alte Übung zurück.'); return true; } catch (e) { toast(e.message); return false; }
 }
 const fbText = (v) => (v === 'leicht' ? 'Notiert. Zweimal „zu leicht“ → nächste Stufe.' : v === 'schwer' ? 'Notiert. Nächstes Mal leichter.' : 'Gut so!');
 
@@ -255,7 +287,7 @@ function bindParts(it) {
     if (!ok) return refreshParts(it);
     if (n >= full) return afterExerciseDone(it);
     const nx = steps[n];
-    if (st && st.pause) startTimer(st.pause, 'Pause', null, { kind: 'pause', next: `Gleich: ${nx.label}` });
+    if (st && st.pause) startTimer(st.pause, it.stretch ? 'Seite wechseln' : 'Pause', null, { kind: 'pause', next: `Gleich: ${nx.label}` });
     else toast(`Jetzt: ${nx.label}`);
   };
   const doSet = (btn) => {
@@ -266,7 +298,7 @@ function bindParts(it) {
     if (!st) return;
     const nx = steps[k + 1];
     if (st.holds) return startTimerSeq(st.holds, stepDone);
-    if (st.hold) return startTimer(st.hold, st.label, stepDone, { kind: 'hold', next: nx ? `Danach: ${st.pause ? 'Pause, dann ' : ''}${nx.label}` : 'Letzter Satz!' });
+    if (st.hold) return startTimer(st.hold, st.label, stepDone, { kind: 'hold', next: nx ? `Danach: ${st.pause && !it.stretch ? 'Pause, dann ' : ''}${nx.label}` : 'Letzter Satz!' });
     return stepDone();
   };
   app.querySelectorAll('.setb').forEach((b) => b.onclick = () => {
@@ -288,6 +320,7 @@ function bindParts(it) {
     if (!(await save(it.id, full))) return refreshParts(it);
     afterExerciseDone(it);
   };
+  app.querySelectorAll('[data-thumb]').forEach((b) => b.onclick = async () => { if (await sendThumb(it.exId, b.dataset.thumb)) refreshParts(it); });
   app.querySelectorAll('[data-fb]').forEach((b) => b.onclick = async () => {
     try {
       await api('/feedback', { method: 'POST', body: { date: ctx.date, ex_id: it.exId, value: b.dataset.fb } });
@@ -303,7 +336,7 @@ let baseNames = null;
 function baseName(exId) {
   if (!baseNames) {
     baseNames = {};
-    const all = [...(PLAN.strength?.A?.exercises || []), ...(PLAN.strength?.B?.exercises || []), ...Object.values(PLAN.extraExercises || {}).flat()];
+    const all = [...(PLAN.strength?.A?.exercises || []), ...(PLAN.strength?.B?.exercises || []), ...Object.values(PLAN.extraExercises || {}).flat(), ...(PLAN.newExercises || [])];
     for (const e of all) if (e?.id && !(e.id in baseNames)) baseNames[e.id] = e.name;
   }
   return baseNames[exId];
@@ -314,6 +347,7 @@ function baseName(exId) {
  */
 export function pickVideo(idx, it) {
   if (!idx) return { key: null, v: null };
+  if (it.videoKey) return { key: it.videoKey, v: idx[it.videoKey] || null };
   if (it.exId) {
     const base = baseName(it.exId);
     const hasVariant = !!base && it.name !== base;

@@ -54,3 +54,12 @@ describe('Kapseln', () => {
   it('Sonntag füllt die nächste Woche', () => { expect(boxWeek('2027-01-10')).toBe('2027-01-11'); expect(boxWeek('2027-01-09')).toBe('2027-01-04'); });
   it('Bestand rechnet freie Sonntage mit', () => { const p = { ...P[0], stock: 6 }; expect(stockDays(p, '2027-01-04')).toBe(7); expect(stockDays({ ...p, stock: 0 }, '2027-01-04')).toBe(0); expect(stockDays({ ...p, stock: null }, '2027-01-04')).toBeNull(); });
 });
+
+describe('gesperrt laut Etikett', () => {
+  it('lässt sich auch mit allen Haken nicht einschalten', () => {
+    const [p] = cleanProducts([{ id: 'x1', name: 'Test', on: true, ok: true, needsOk: true, label: '5 g', blocked: 'Nicht für Jugendliche.' }]);
+    expect(p.on).toBe(false);
+    expect(changeProduct([p], 'x1', { ok: true, label: '5 g', on: true }).error).toMatch(/Jugendliche/);
+    expect(capsFor('2027-01-04', [p])).toEqual([]);
+  });
+});
