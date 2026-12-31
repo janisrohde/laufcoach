@@ -1,5 +1,5 @@
 // Service Worker: Offline-Start + Benachrichtigungen
-const CACHE = 'laufcoach-v5';
+const CACHE = 'laufcoach-v6';
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['./', './index.html', './manifest.webmanifest'])).catch(() => {}));
   self.skipWaiting();

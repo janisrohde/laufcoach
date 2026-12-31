@@ -1,6 +1,5 @@
 // Laufcoach-API (Cloudflare Worker + D1)
-import { buildPushPayload } from '@block65/webcrypto-web-push';
-import { getDay, berlinDate, berlinTime, addDays, diffDays, morningText, previewText, weekday, planWeek, PLAN } from '../../shared/plan.js';
+import { getDay, berlinDate, berlinTime, addDays, diffDays, weekday, planWeek, PLAN } from '../../shared/plan.js';
 import { adjust, weekReport, parseNote, weakSpots, AREAS } from '../../shared/coach.js';
 import { analyzeRun } from '../../shared/analysis.js';
 import { spotStatus, ANSWERS } from '../../shared/followup.js';
@@ -9,6 +8,11 @@ import { replyPromise, nextCoachRound, COACH_HOURS } from '../../shared/config.j
 import { monthRange, isMonth, isDateStr, manualOverrides, sickDays, dayDone, monthDay, monthProgress, computeStreak, KRAFT_SCHWELLE, autoBrief, validateBrief } from '../../shared/month.js';
 import { planChange } from '../../shared/planchange.js';
 import { applyExTexts, buildExText, knownExId, normDone } from '../../shared/extexts.js';
+import { KINDS, WINDOW_MIN, cleanNotify, daySchedule, messageFor, mergeMessages, daySig, pushErrorText } from '../../shared/notify.js';
+import { cleanProducts, capsFor, warningsFor, changeProduct, takeError, boxWeek, boxContent, boxSnapshot, boxChanged, packList, stockDays, lockReason } from '../../shared/kapseln.js';
+import { effectiveStructure, watchPlan, runOf, serialOf } from '../../shared/watch.js';
+import { workoutFit, watchName } from '../../shared/fit.js';
+import { sendPush, sendOnce, pushStatus, pushHostOk } from './push.js';
 
 const followupsFor = (date, data) => spotStatus(date, weakSpots(date, data.runs, data.checks, data.athleteNotes, data.spotChecks), data.spotChecks);
 // Sofort-Antwort von Claude, höchstens ~25 s warten
@@ -100,6 +104,7 @@ async function getSettings(env) {
     fpFree: s.fpFree ? Number(s.fpFree) : null,
     fpLinks: s.fpLinks ? JSON.parse(s.fpLinks) : {},
     onboarded: s.onboarded === '1',
+    notify: (() => { try { return cleanNotify(JSON.parse(s.notify || '{}')); } catch { return cleanNotify(); } })(),
     exTexts: (() => { try { return s.exTexts ? JSON.parse(s.exTexts) : {}; } catch { return {}; } })(),
   };
 }
@@ -118,7 +123,7 @@ async function loadChat(env, { before = null, limit = 60 } = {}) {
 async function dayFor(env, date, data, settings, opts = {}) {
   const a = adjust(date, data);
   const day = applyExTexts(getDay(date, { overrides: a.overrides, fpFree: settings.fpFree ?? undefined, mini: opts.mini, shifts: data.shifts }), settings.exTexts);
-  return { day, ampel: a.ampel, messages: a.messages, paused: !!a.overrides.pause };
+  return { day, ampel: a.ampel, messages: a.messages, paused: !!a.overrides.pause, sick: !!a.overrides.sick, limits: a.overrides.watch || {} };
 }
 
 // ---------- Monat, Streak, Coach-Kurzfassung ----------
@@ -219,69 +224,110 @@ async function buildBrief(env, today) {
   return { ...b, source: 'auto' };
 }
 
-// ---------- Push ----------
-async function sendPush(env, payload) {
-  const { results } = await env.DB.prepare('SELECT * FROM push_subs').all();
-  const vapid = { subject: env.VAPID_SUBJECT || 'mailto:laufcoach@example.com', publicKey: env.VAPID_PUBLIC_KEY, privateKey: env.VAPID_PRIVATE_KEY };
-  let sent = 0;
-  for (const row of results) {
-    const sub = { endpoint: row.endpoint, expirationTime: null, keys: JSON.parse(row.keys_json) };
-    try {
-      const req = await buildPushPayload({ data: JSON.stringify(payload), options: { ttl: 3600 * 6, urgency: 'high' } }, sub, vapid);
-      const res = await fetch(sub.endpoint, req);
-      if (res.status === 404 || res.status === 410) await env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?').bind(row.endpoint).run();
-      else if (res.ok) sent++;
-    } catch (e) { console.log('push error', e.message); }
-  }
-  return sent;
+// ---------- Kapseln ----------
+async function loadProducts(env) {
+  const row = await env.DB.prepare("SELECT value FROM settings WHERE key = 'kapseln'").first();
+  try { return cleanProducts(JSON.parse(row?.value || '[]')); } catch { return []; }
 }
-async function onceToday(env, key) {
-  const r = await env.DB.prepare('INSERT OR IGNORE INTO push_log (key, sent_at) VALUES (?, ?)').bind(key, now()).run();
-  return r.meta.changes > 0;
+const isSport = (x) => !x.sick && !x.paused && (x.day.type === 'run' || x.day.type === 'strength');
+async function buildKapseln(env) {
+  const today = berlinDate();
+  const week = boxWeek(today);
+  const [products, settings, data] = await Promise.all([loadProducts(env), getSettings(env), loadData(env, addDays(today, 14))]);
+  const sport = {};
+  for (let i = -6; i < 14; i++) { const d = addDays(today, i); sport[d] = isSport(await dayFor(env, d, data, settings)); }
+  const sportOf = (d) => !!sport[d];
+  const [taken, box] = await Promise.all([
+    env.DB.prepare('SELECT date, product, amount FROM caps_taken WHERE date >= ?').bind(addDays(today, -7)).all().then((r) => r.results),
+    env.DB.prepare('SELECT content, filled_at FROM caps_box WHERE week = ?').bind(week).first(),
+  ]);
+  const days = boxContent(week, products, sportOf);
+  let snap = null; try { snap = box ? JSON.parse(box.content) : null; } catch { /* neu füllen */ }
+  return {
+    today, week, sunday: weekday(today) === 0, sportOf, takenRows: taken, raw: products,
+    items: capsFor(today, products, sportOf(today)).map((c) => ({ ...c, taken: taken.some((t) => t.date === today && t.product === c.id) })),
+    days, pack: packList(days, today), filledAt: snap ? box.filled_at : null, changed: boxChanged(days, snap, today), warnings: warningsFor(products),
+    products: products.map((p) => ({ ...p, lock: lockReason(p), daysLeft: stockDays(p, today, sportOf) })),
+  };
 }
-const minutes = (hhmm) => { const [h, m] = hhmm.split(':').map(Number); return h * 60 + m; };
+const saveProducts = (env, list) => env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('kapseln', ?)").bind(JSON.stringify(list)).run();
+const publicKapseln = ({ sportOf, takenRows, raw, ...k }) => k;
+
+// ---------- Uhr ----------
+/** Heute bis +7 Tage, wirksam (gleiche Quelle wie die App). */
+async function watchDays(env, n = 8) {
+  const today = berlinDate();
+  const [settings, data] = [await getSettings(env), await loadData(env, addDays(today, n))];
+  const list = [];
+  for (let i = 0; i < n; i++) list.push(await dayFor(env, addDays(today, i), data, settings));
+  return list;
+}
+const buildWatchPlan = async (env) => watchPlan(await watchDays(env), watchName);
+/** Für die App: Ist der Lauf von `date` auf der Uhr? null = kein Lauf oder zu weit weg. */
+async function watchStatus(env, date) {
+  try {
+    const plan = await buildWatchPlan(env);
+    const run = plan.runs.find((r) => r.d === date);
+    if (!run) return null;
+    const [row, any] = await Promise.all([env.DB.prepare('SELECT hash, ok, at, err FROM watch_items WHERE date = ?').bind(date).first(), env.DB.prepare('SELECT MAX(at) AS at FROM watch_items').first()]);
+    return { name: run.n, setup: !!any?.at, onWatch: !!row && row.hash === run.h && row.ok === 1, at: row?.at || null, err: row && row.ok !== 1 ? row.err : null };
+  } catch (e) { console.log('watchStatus', e.message); return null; }
+}
+
+// ---------- Nachrichten ----------
+/** Trainings-Kennung merken, damit eigene Änderungen von Janis keine „Plan geändert“-Nachricht auslösen. */
+async function rememberDay(env) {
+  try {
+    const date = berlinDate();
+    const { day } = await dayFor(env, date, await loadData(env, addDays(date, 1)), await getSettings(env));
+    await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('daySig', ?)").bind(JSON.stringify({ date, sig: daySig(day) })).run();
+  } catch (e) { console.log('rememberDay', e.message); }
+}
 
 async function cron(env) {
+  const date = berlinDate();
+  // Protokoll klein halten
+  await env.DB.batch([
+    env.DB.prepare('DELETE FROM push_attempts WHERE at < ?').bind(addDays(date, -30)),
+    env.DB.prepare('DELETE FROM push_log WHERE key < ?').bind(addDays(date, -60)),
+  ]).catch((e) => console.log('aufräumen', e.message));
   const settings = await getSettings(env);
   if (!settings.push) return;
-  const date = berlinDate();
   const { hour, minute } = berlinTime();
   const t = hour * 60 + minute;
-  const wd = weekday(date);
-  const due = (hhmm) => t >= minutes(hhmm) && t < minutes(hhmm) + 60;
-  const data = await loadData(env, addDays(date, 1));
+  const tomorrow = addDays(date, 1);
+  const data = await loadData(env, tomorrow);
   const { day } = await dayFor(env, date, data, settings);
-  if (day.type === 'before') return;
-
-  const morning = wd === 0 || wd === 6 ? settings.morningWeekend : settings.morningWeek;
-  if (due(morning) && (await onceToday(env, `${date}:morning`))) {
-    let body = morningText(day);
-    if (day.adjusted || (day.reasons && day.reasons.length)) body += ' (angepasst)';
-    if (day.dailyReminder) body += ` · ${day.dailyReminder}`;
-    await sendPush(env, { title: body, body: day.reasons[0] || day.note || '', url: './#heute' });
-    if (wd === 1 && planWeek(date) >= 2) {
-      await sendPush(env, { title: 'Wie ist die Hocke nach dem langen Lauf?', body: 'Kurz den Morgen-Check machen – entscheidet über +1 km.', url: './#check' });
+  const k = await buildKapseln(env).catch((e) => { console.log('kapseln', e.message); return null; });
+  const open = (slot) => (k ? k.items.filter((c) => c.slot === slot && !c.taken) : []);
+  const count = (slot) => (k ? k.items.filter((c) => c.slot === slot).length : 0);
+  const plan = daySchedule({ date, settings, day, stretch: !!day.stretch, caps: { am: count('am'), pm: count('pm'), any: !!k?.products.some((p) => p.on) } });
+  const [doneRows, log] = await Promise.all([
+    env.DB.prepare('SELECT item_id FROM done WHERE date = ?').bind(date).all().then((r) => r.results.map((x) => x.item_id)),
+    env.DB.prepare("SELECT key FROM push_log WHERE key LIKE ? AND sent_at NOT LIKE 'offen %'").bind(`${date}:%`).all().then((r) => new Set(r.results.map((x) => x.key))),
+  ]);
+  const training = doneRows.filter((id) => !id.startsWith('dehnen:'));
+  const facts = {
+    date, day, doneCount: training.length, ran: data.runs.some((r) => r.date === date), checked: data.checks.some((c) => c.date === date),
+    capsAM: open('am'), capsPM: open('pm'), boxFilled: !!k?.filledAt && !k.changed.length,
+    stretch: day.stretch ? { minutes: day.stretch.minutes, done: day.stretch.items.every((i) => doneRows.includes(i.id)) } : null,
+    tomorrow: (await dayFor(env, tomorrow, data, settings)).day,
+  };
+  for (const slot of plan) {
+    if (t < slot.at || t >= slot.at + WINDOW_MIN) continue;
+    const parts = slot.kinds.filter((x) => !log.has(`${date}:${x}`)).map((x) => ({ kind: x, msg: messageFor(x, facts) })).filter((x) => x.msg);
+    if (!parts.length) continue;
+    const r = await sendOnce(env, parts.map((x) => `${date}:${x.kind}`), parts[0].kind, mergeMessages(parts.map((x) => x.msg)));
+    if (r.sent && parts.some((x) => x.kind === 'morning')) await rememberDay(env);
+  }
+  // Training hat sich nach der Morgen-Nachricht geändert (z. B. durch den Coach): einmal Bescheid sagen
+  if (log.has(`${date}:morning`) && !training.length && !facts.ran && t < 21 * 60 && !settings.notify.off.includes('morning')) {
+    let old = null; try { old = JSON.parse((await env.DB.prepare("SELECT value FROM settings WHERE key = 'daySig'").first())?.value || 'null'); } catch { /* egal */ }
+    const sig = daySig(day);
+    if (old?.date === date && old.sig !== sig) {
+      const r = await sendOnce(env, [`${date}:change:${sig}`], 'change', { title: `Plan geändert: ${day.title}`, body: day.reasons[0] || 'Schau kurz in die App.', url: './#heute' });
+      if (r.sent) await rememberDay(env);
     }
-  }
-  const { results: doneRows } = await env.DB.prepare('SELECT item_id FROM done WHERE date = ?').bind(date).all();
-  const runToday = data.runs.some((r) => r.date === date);
-  if (due('17:30') && ['run', 'strength', 'fp'].includes(day.type) && !doneRows.length && !runToday && (await onceToday(env, `${date}:remind`))) {
-    await sendPush(env, { title: `Noch offen: ${day.title}`, body: 'Du schaffst das. Kurz die App öffnen.', url: './#heute' });
-  }
-  if (wd === 0 && due('19:00') && planWeek(date) >= 1 && (await onceToday(env, `${date}:report`))) {
-    await sendPush(env, { title: 'Dein Wochenbericht ist da 📊', body: 'Was lief gut, was kommt nächste Woche.', url: './#bericht' });
-  }
-  const checkToday = data.checks.some((c) => c.date === date);
-  if (due('15:00') && day.type === 'run' && !checkToday && !runToday && (await onceToday(env, `${date}:precheck`))) {
-    await sendPush(env, { title: 'Vor dem Lauf: Wie geht es dir?', body: '30 Sekunden Check – dann weiß ich, ob heute alles passt.', url: `./#heute/${date}` });
-  }
-  if (due('20:00') && (await onceToday(env, `${date}:preview`))) {
-    const tomorrow = addDays(date, 1);
-    const { day: d2 } = await dayFor(env, tomorrow, data, settings);
-    if (d2.type !== 'before') await sendPush(env, { title: previewText(d2), body: d2.reasons[0] || '', url: './#heute' });
-  }
-  if (due('20:30') && day.type === 'run' && !runToday && (await onceToday(env, `${date}:runlog`))) {
-    await sendPush(env, { title: 'Wie war dein Lauf?', body: 'Kurz antippen: Gefühl und ob etwas wehtat.', url: `./#lauf/${date}` });
   }
 }
 
@@ -395,6 +441,31 @@ async function handle(req, env, ctx) {
     }
     await env.DB.prepare('INSERT INTO login_attempts (ip, ts) VALUES (?, ?)').bind(ip, Date.now()).run();
     return reply({ error: `Falscher Code. Noch ${Math.max(0, 4 - n)} Versuche.` }, 401);
+  }
+
+  // Uhr (eigener Schlüssel WATCH_TOKEN: nur diese drei Pfade, sonst nichts)
+  if (path.startsWith('/watch/')) {
+    const auth = (req.headers.get('Authorization') || '').replace(/^Bearer /, '');
+    if (!env.WATCH_TOKEN || !safeEqual(auth, env.WATCH_TOKEN)) return reply({ error: 'unauthorized' }, 401);
+    if (path === '/watch/plan' && req.method === 'GET') return reply(await buildWatchPlan(env));
+    const m = path.match(/^\/watch\/workout\/(\d{4}-\d{2}-\d{2})\.fit$/);
+    if (m && req.method === 'GET') {
+      const hit = (await watchDays(env)).find((x) => x.day.date === m[1]);
+      const workout = hit && runOf(hit.day);
+      const st = workout && effectiveStructure(workout, hit.limits);
+      if (!st) return reply({ error: 'An diesem Tag ist kein Lauf.' }, 404);
+      return new Response(workoutFit(watchName(m[1], workout), st, { serial: serialOf(m[1], st), created: new Date(`${m[1]}T00:00:00Z`) }), { headers: { 'Content-Type': 'application/vnd.ant.fit', 'Cache-Control': 'no-store', 'Content-Disposition': `attachment; filename="${m[1]}.fit"` } });
+    }
+    if (path === '/watch/ack' && req.method === 'POST') {
+      const b = await req.json().catch(() => null);
+      const plan = await buildWatchPlan(env);
+      if (!b || b.v !== plan.v) return reply({ ok: false, v: plan.v }); // Plan hat sich inzwischen geändert: Uhr holt neu
+      const list = (x) => (Array.isArray(x) ? x.slice(0, 8) : []);
+      const rows = [...list(b.ok).map((d) => [d, 1]), ...list(b.fail).map((d) => [d, 0])].map(([d, ok]) => [plan.runs.find((r) => r.d === d), ok]).filter(([r]) => r);
+      if (rows.length) await env.DB.batch(rows.map(([r, ok]) => env.DB.prepare('INSERT OR REPLACE INTO watch_items (date, hash, ok, at, err) VALUES (?, ?, ?, ?, ?)').bind(r.d, r.h, ok, now(), ok ? null : str(b.err, 100))));
+      return reply({ ok: true });
+    }
+    return reply({ error: 'not found' }, 404);
   }
 
   // Coach-Schnittstelle für Claude (eigener Token, nur lesen + Notiz schreiben)
@@ -569,7 +640,47 @@ async function handle(req, env, ctx) {
   const body = req.method === 'POST' ? await req.json().catch(() => ({})) : {};
   const qDate = url.searchParams.get('date');
   const date = isDate(qDate) ? qDate : isDate(body.date) ? body.date : berlinDate();
+  if (req.method === 'POST' && ['/move', '/check', '/spotcheck', '/run', '/run/feel', '/note'].includes(path)) {
+    const res = await appRoutes(req, env, ctx, { url, path, reply, body, date });
+    ctx.waitUntil(rememberDay(env));
+    return res;
+  }
+  return appRoutes(req, env, ctx, { url, path, reply, body, date });
+}
 
+/** Alle Pfade der App (nur nach geprüfter Anmeldung). */
+async function appRoutes(req, env, ctx, { url, path, reply, body, date }) {
+  if (path === '/kapseln' && req.method === 'GET') return reply(publicKapseln(await buildKapseln(env)));
+  if (path === '/kapseln/take' && req.method === 'POST') {
+    const k = await buildKapseln(env);
+    const id = str(body.product, 12);
+    const p = k.raw.find((x) => x.id === id);
+    const had = k.takenRows.find((x) => x.date === date && x.product === id);
+    const stock = async (diff) => { if (p?.stock != null) await saveProducts(env, k.raw.map((x) => (x.id === id ? { ...x, stock: Math.max(0, x.stock + diff) } : x))); };
+    if (body.on === false) {
+      if (date !== k.today) return reply({ error: 'Nur heute änderbar.' }, 400);
+      if (had) { await env.DB.prepare('DELETE FROM caps_taken WHERE date = ? AND product = ?').bind(date, id).run(); await stock(had.amount); }
+    } else if (!had) {
+      const err = takeError({ date, today: k.today, product: id, products: k.raw, taken: k.takenRows, sport: k.sportOf(date) });
+      if (err) return reply({ error: err }, 400);
+      const amount = capsFor(date, k.raw, k.sportOf(date)).find((c) => c.id === id).amount;
+      const ins = await env.DB.prepare('INSERT OR IGNORE INTO caps_taken (date, product, amount, taken_at) VALUES (?, ?, ?, ?)').bind(date, id, amount, now()).run();
+      if (ins.meta.changes) await stock(-amount);
+    }
+    return reply(publicKapseln(await buildKapseln(env)));
+  }
+  if (path === '/kapseln/product' && req.method === 'POST') {
+    const c = changeProduct(await loadProducts(env), str(body.product, 12), body);
+    if (c.error) return reply({ error: c.error }, 400);
+    await saveProducts(env, c.products);
+    return reply(publicKapseln(await buildKapseln(env)));
+  }
+  if (path === '/kapseln/box' && req.method === 'POST') {
+    const k = await buildKapseln(env);
+    if (body.filled === false) await env.DB.prepare('DELETE FROM caps_box WHERE week = ?').bind(k.week).run();
+    else await env.DB.prepare('INSERT OR REPLACE INTO caps_box (week, content, filled_at) VALUES (?, ?, ?)').bind(k.week, JSON.stringify(boxSnapshot(k.days)), now()).run();
+    return reply(publicKapseln(await buildKapseln(env)));
+  }
   if (path === '/day' && req.method === 'GET') {
     const settings = await getSettings(env);
     const data = await loadData(env, addDays(date, 1));
@@ -582,7 +693,7 @@ async function handle(req, env, ctx) {
     const fb = data.feedback.filter((f) => f.date === date);
     return reply({ day, ampel, messages, done: normDone(day, done), check: data.checks.find((c) => c.date === date) || null,
       followups: followupsFor(date, data).filter((f) => f.due).slice(0, 2).map((f) => ({ area: f.area, side: f.side, question: f.question })),
-      wellness: data.wellness.find((w) => w.date === date) || null,
+      wellness: data.wellness.find((w) => w.date === date) || null, watch: runOf(day) ? await watchStatus(env, date) : null, push: { on: settings.push, devices: (await pushStatus(env)).devices },
       runs: data.runs.filter((r) => r.date === date).map((r) => ({ ...r, auto: analyzeRun(r, data.runs) })), notes, chat, nextCoach: nextCoachRound(), myNotes: data.athleteNotes.filter((n) => n.date === date), feedback: Object.fromEntries(fb.map((f) => [f.ex_id, f.value])), settings: { fpFree: settings.fpFree, fpLinks: settings.fpLinks, onboarded: settings.onboarded } });
   }
   if (path === '/chat' && req.method === 'GET') {
@@ -759,12 +870,12 @@ async function handle(req, env, ctx) {
   }
   if (path === '/settings') {
     if (req.method === 'POST') {
-      const allowed = ['push', 'morningWeek', 'morningWeekend', 'fpFree', 'fpLinks', 'onboarded'];
+      const allowed = ['push', 'morningWeek', 'morningWeekend', 'fpFree', 'fpLinks', 'onboarded', 'notify'];
       for (const [k, v] of Object.entries(body)) {
         if (!allowed.includes(k)) continue;
         if ((k === 'morningWeek' || k === 'morningWeekend') && !/^\d{2}:\d{2}$/.test(String(v))) continue;
         if (k === 'fpLinks' && !(v && typeof v === 'object' && Object.values(v).every((x) => typeof x === 'string' && /^https:\/\//.test(x)))) continue;
-        const val = k === 'fpLinks' ? JSON.stringify(v) : typeof v === 'boolean' ? (v ? '1' : '0') : String(v);
+        const val = k === 'notify' ? JSON.stringify(cleanNotify(v)) : k === 'fpLinks' ? JSON.stringify(v) : typeof v === 'boolean' ? (v ? '1' : '0') : String(v);
         await env.DB.prepare('INSERT OR REPLACE INTO settings (key, value) VALUES (?, ?)').bind(k, val).run();
       }
     }
@@ -773,7 +884,8 @@ async function handle(req, env, ctx) {
     let wk = (await env.DB.prepare("SELECT value FROM settings WHERE key = 'wellnessKey'").first())?.value;
     if (!wk) { wk = b64url(crypto.getRandomValues(new Uint8Array(18))); await env.DB.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('wellnessKey', ?)").bind(wk).run(); }
     const lastW = await env.DB.prepare('SELECT * FROM wellness ORDER BY date DESC LIMIT 1').first();
-    return reply({ ...s, wellnessUrl: `${url.origin}/wellness/in?k=${wk}`, lastWellness: lastW || null, strava: !!strava, stravaClientId: env.STRAVA_CLIENT_ID || null, vapidPublicKey: env.VAPID_PUBLIC_KEY || null });
+    const ps = await pushStatus(env);
+    return reply({ ...s, pushStatus: { ...ps, errorText: ps.lastError ? pushErrorText(ps.lastError.status) : null }, notifyKinds: Object.entries(KINDS).map(([id, x]) => ({ id, label: x.label, time: s.notify.times[id] || x.time || null })), wellnessUrl: `${url.origin}/wellness/in?k=${wk}`, lastWellness: lastW || null, strava: !!strava, stravaClientId: env.STRAVA_CLIENT_ID || null, vapidPublicKey: env.VAPID_PUBLIC_KEY || null });
   }
   if (path === '/strava/connect' && req.method === 'GET') {
     if (!env.STRAVA_CLIENT_ID) return reply({ error: 'Strava ist noch nicht eingerichtet.' }, 400);
@@ -797,13 +909,15 @@ async function handle(req, env, ctx) {
   }
   if (path === '/push/subscribe' && req.method === 'POST') {
     const sub = body.subscription;
-    if (!sub || !sub.endpoint || !sub.keys) return reply({ error: 'subscription fehlt' }, 400);
-    await env.DB.prepare('INSERT OR REPLACE INTO push_subs (endpoint, keys_json, created_at) VALUES (?, ?, ?)').bind(sub.endpoint, JSON.stringify(sub.keys), now()).run();
+    if (!sub || typeof sub.endpoint !== 'string' || typeof sub.keys?.p256dh !== 'string' || typeof sub.keys?.auth !== 'string') return reply({ error: 'subscription fehlt' }, 400);
+    if (!pushHostOk(sub.endpoint, env)) return reply({ error: 'Unbekannter Nachrichten-Dienst.' }, 400);
+    await env.DB.prepare('INSERT INTO push_subs (endpoint, keys_json, created_at) VALUES (?, ?, ?) ON CONFLICT(endpoint) DO UPDATE SET keys_json = excluded.keys_json').bind(sub.endpoint, JSON.stringify({ p256dh: sub.keys.p256dh, auth: sub.keys.auth }), now()).run();
+    if (typeof body.old === 'string' && body.old !== sub.endpoint) await env.DB.prepare('DELETE FROM push_subs WHERE endpoint = ?').bind(body.old).run();
     return reply({ ok: true });
   }
   if (path === '/push/test' && req.method === 'POST') {
-    const n = await sendPush(env, { title: 'Test: Laufcoach funktioniert ✓', body: 'So sieht deine Nachricht auf der Uhr aus.', url: './#heute' });
-    return reply({ ok: true, sent: n });
+    const r = await sendPush(env, { title: 'Test: Nachrichten kommen an', body: 'Wenn du das liest, klappt es.', url: './#einstellungen' }, { kind: 'test' });
+    return reply({ ok: r.sent > 0, sent: r.sent, error: r.sent ? null : pushErrorText(r.status) });
   }
   return reply({ error: 'not found' }, 404);
 }

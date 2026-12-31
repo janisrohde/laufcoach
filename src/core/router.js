@@ -8,6 +8,7 @@ import { renderToday } from '../views/heute.js';
 import { renderKalender } from '../views/kalender.js';
 import { renderTraining } from '../views/training.js';
 import { renderCoach } from '../views/coach.js';
+import { renderKapseln } from '../views/kapseln.js';
 import { renderMehr } from '../views/mehr.js';
 import { renderRunForm } from '../views/lauf.js';
 import { renderHistory } from '../views/verlauf.js';
@@ -36,6 +37,7 @@ export function route() {
   switch (h) {
     case 'woche': history.replaceState(null, '', '#kalender'); return renderKalender();
     case 'coach': return renderCoach();
+    case 'kapseln': return renderKapseln();
     case 'mehr': return renderMehr();
     case 'plan': return renderPlan();
     case 'verlauf': return renderHistory();

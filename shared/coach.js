@@ -295,6 +295,7 @@ export function adjust(date, data = {}) {
       ov.runNote = plannedKind === 'long' && redDate && diffDays(date, redDate) <= 21
         ? 'Lauf flach und locker. Halte den Puls unter 158.'
         : 'Lauf heute ein Drittel kürzer als sonst. Lauf flach. Halte den Puls unter 158.';
+      ov.watch = { ...ov.watch, hrMax: 158 };
     }
     // Nur sagen, was für HEUTE gilt: an Lauftagen der Lauf-Hinweis, an Kraft-Tagen nur „leichter, ohne Sprünge“
     const todayType = effType;
@@ -323,6 +324,7 @@ export function adjust(date, data = {}) {
   if (ampel !== 'rot' && planned && plannedKind !== 'easy' && !ov.workout && (afterSick || gap >= 10)) {
     ov.workout = 'Locker (frei)';
     ov.runNote = `Erster Lauf nach ${afterSick ? 'der Krankheit' : 'der langen Pause'}: ganz locker, höchstens 5 km. Geht es dir dabei nicht gut, geh nach Hause.`;
+    ov.watch = { ...ov.watch, maxKm: 5 };
     ov.kmLimited = `Heute nur locker, weil es der erste Lauf nach ${afterSick ? 'deiner Krankheit' : `${gap} Tagen Pause`} ist.`;
     ov.reasons.push(ov.kmLimited);
   }
@@ -350,6 +352,7 @@ export function adjust(date, data = {}) {
     } else if (ampel === 'gelb') limit((planKm * 2) / 3, 'Heute ein Drittel kürzer als geplant.');
     if (km < planKm) {
       if (km >= LONG_KM[0] - 0.5) { km = floorLong(Math.max(km, LONG_KM[0])); ov.workout = longName(km); } else { km = Math.max(3, Math.round(km)); // runden, sonst kommt man nie zurück auf 9 km
+        ov.watch = { ...ov.watch, maxKm: km };
         ov.workout = 'Locker (frei)'; ov.runNote = `Lauf heute locker ${km} km, nicht mehr.${ampel === 'gelb' ? ' Lauf flach. Halte den Puls unter 158.' : ''}`; }
       ov.limitKm = km;
       ov.kmLimited = `${reason} Darum heute ${km} km.`;
@@ -379,6 +382,7 @@ export function adjust(date, data = {}) {
   if (planned && plannedKind === 'tempo' && !ov.workout && lastTempo && ((lastTempo.rpe ?? 0) >= 9 || ((lastTempo.pain ?? 0) >= 3 && lastTempo.pain_gone !== 'schnell'))) {
     const reps = PLAN.workouts[planned].reps;
     if (reps > 1) {
+      ov.watch = { ...ov.watch, dropRep: 1 };
       ov.runNote = `Heute ein schnelles Stück weniger: Drück nach ${reps - 1} Stücken Stopp und lauf aus.`;
       ov.reasons.push(`Heute ein schnelles Stück weniger, weil der letzte Tempo-Lauf ${lastTempo.rpe >= 9 ? `sehr hart war (Gefühl ${lastTempo.rpe})` : `wehgetan hat (Schmerz ${lastTempo.pain})`}.`);
     }
@@ -424,6 +428,7 @@ export function adjust(date, data = {}) {
   for (const f of status) {
     if (f.worse && ['schienbein', 'knie', 'innenknoechel', 'aussenknoechel', 'wade', 'grosszehe'].includes(f.area) && dayType === 'run' && !ov.pause) {
       ov.runNote = 'Lauf heute nur locker und flach, höchstens 30 min. Tut es beim Laufen mehr als 3 von 10 weh? Dann geh sofort.';
+      ov.watch = { ...ov.watch, maxMin: 30, hrMax: 158 };
       ov.reasons.push(`Du hast gesagt, ${spotNom(f.area, f.side)} ist schlimmer geworden. Darum heute vorsichtig.`);
     }
     if (!f.closed && f.since >= 7 && ['gleich', 'schlimmer'].includes(f.lastAnswer)) {
@@ -474,6 +479,7 @@ export function adjust(date, data = {}) {
       else if (d.pause && planned && !okAfter(date)) {
         if (!d.workout && plannedKind !== 'easy') ov.workout = 'Locker (frei)';
         if (!d.runNote) ov.runNote = 'Lauf heute nur locker und flach, höchstens 30 min. Tut es beim Laufen mehr als 3 von 10 weh? Dann geh nach Hause.';
+        ov.watch = { ...ov.watch, maxMin: 30 };
       }
       if (d.reason) ov.reasons.push(`Coach: ${d.reason}`);
     }
@@ -501,7 +507,7 @@ export function adjust(date, data = {}) {
   for (const m of manToday.filter((x, i) => !manToday.slice(i + 1).some((y) => y.field === x.field))) {
     if (m.field === 'workout') {
       ov.workout = m.value;
-      if (ov.kmLimited) { ov.reasons = ov.reasons.filter((r) => r !== ov.kmLimited); if (kindOf(m.value) !== 'easy') delete ov.runNote; }
+      if (ov.kmLimited) { ov.reasons = ov.reasons.filter((r) => r !== ov.kmLimited); if (kindOf(m.value) !== 'easy') { delete ov.runNote; if (ov.watch) delete ov.watch.maxKm; } }
     }
     // „0“ hebt eine Absage nur auf, wenn kein echter Grund da ist (krank, Schmerz ≥ 5, Hinken, Knochen, Pause gewünscht)
     if (m.field === 'pause') {

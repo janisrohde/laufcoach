@@ -33,6 +33,8 @@ const IC = {
   pen: '<path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/>',
   undo: '<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12"/>',
   chevron: '<path d="M6 9l6 6 6-6"/>',
+  kapseln: '<path d="M13.8 4.6a4 4 0 0 1 5.6 5.6l-9.2 9.2a4 4 0 0 1-5.6-5.6z"/><path d="M9.2 9.2l5.6 5.6"/>',
+  bell: '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/>',
   timer: '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 1.5M9.5 3h5"/>',
 };
 export const icon = (k, cls = '') => `<svg class="ic ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[k] || IC.info}</svg>`;
@@ -42,7 +44,7 @@ export const LOGO_MARK = '<svg class="logo-mark" viewBox="0 8 100 84" aria-hidde
 export const logo = () => `<div class="logo">${LOGO_MARK}<span class="wordmark" translate="no">LAUFCOACH</span></div>`;
 
 // ---------- Navigation unten ----------
-const NAV = [['heute', 'Heute'], ['kalender', 'Kalender'], ['coach', 'Coach'], ['mehr', 'Mehr']];
+const NAV = [['heute', 'Heute'], ['kalender', 'Kalender'], ['kapseln', 'Kapseln'], ['coach', 'Coach'], ['mehr', 'Mehr']];
 export function nav(active) {
   let n = document.querySelector('nav.tabs');
   if (!n) { n = document.createElement('nav'); n.className = 'tabs'; n.setAttribute('aria-label', 'Hauptmenü'); document.body.appendChild(n); }

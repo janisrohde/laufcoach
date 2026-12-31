@@ -2,12 +2,29 @@
 import { api, AuthError } from '../api.js';
 import { addDays, formatLong, runMinutes } from '../../shared/plan.js';
 import { replyPromise } from '../../shared/config.js';
-import { app, state, esc, today, dayLabel, setMini } from '../core/state.js';
+import { app, state, esc, today, dayLabel, setMini, timeOf } from '../core/state.js';
 import { icon, nav, toast, slider, confetti, spinner, openSheet, closeSheet } from '../core/ui.js';
 import { loadDay, loadStreak, loadBrief, isItemDone, trainingItems, dayStats } from '../core/data.js';
 import { runSummary, analysisHtml } from './shared-cards.js';
 import { renderLogin } from './login.js';
 import { renderOnboarding } from './onboarding.js';
+import { enablePush, pushState, syncPush } from '../core/push.js';
+
+/** Karte „Nachrichten einschalten“: solange dieses Handy keine Nachrichten bekommt */
+function pushCard(data) {
+  if (data.offline || !data.push || data.push.on === false) return '';
+  const st = pushState();
+  if (st === 'unsupported' || (st === 'ok' && data.push.devices !== 0)) return '';
+  const text = { install: 'Öffne die App vom Home-Bildschirm. In Safari: Teilen, dann „Zum Home-Bildschirm“. Danach kannst du hier die Nachrichten einschalten.', denied: 'Dein Handy blockiert sie. Öffne die iPhone-Einstellungen, dann Mitteilungen, dann Laufcoach, und schalte sie ein.' }[st] || 'Sonst erinnert dich die App nicht an Training, Kapseln und Dehnen.';
+  return `<section class="card push-card"><div class="row-head">${icon('bell')}<div class="grow"><h3>Nachrichten sind aus</h3><div class="sub">${text}</div></div></div>${st === 'ask' || st === 'ok' ? '<button class="btn primary block" id="push-on">Nachrichten einschalten</button>' : ''}</section>`;
+}
+/** Steht der Lauf schon auf der Uhr? */
+function watchLine(day, w) {
+  if (!w || state.date < today()) return '';
+  if (w.onWatch) return `<p class="watch-line ok">${icon('watch')}Auf der Uhr seit ${esc(timeOf(w.at))} Uhr</p>`;
+  if (!w.setup && !day.adjusted && !day.shifted && !day.reasons?.length) return '';
+  return `<p class="watch-line">${icon('watch')}Noch nicht auf der Uhr</p>`;
+}
 
 const SPOTS = [['knie', 'Knie'], ['schienbein', 'Schienbein'], ['aussenknoechel', 'Knöchel außen'], ['innenknoechel', 'Knöchel innen'], ['ferse', 'Ferse'], ['wade', 'Wade'], ['grosszehe', 'Großzehe'], ['huefte', 'Hüfte'], ['schulter', 'Schulter'], ['sonstiges', 'Sonstiges']];
 const FEELS = [[2, 'locker'], [4, 'gut'], [6, 'mittel'], [8, 'hart'], [10, 'Limit']];
@@ -128,6 +145,7 @@ function todayCard(day, data, counted, doneCount) {
     <h2 class="today-title">${esc(day.title)}</h2>
     ${day.plannedWorkout ? `<p class="sub">statt „${esc(day.plannedWorkout)}“</p>` : ''}
     ${statsHtml(stats)}
+    ${watchLine(day, data.watch)}
     ${seg}
     ${day.note && (day.type === 'rest' || day.type === 'run') ? `<p class="today-note">${esc(day.note)}</p>` : ''}
     ${tools.length && doneTr === 0 ? `<p class="sub">Leg dir bereit: ${esc(tools.join(', '))}</p>` : ''}
@@ -152,7 +170,16 @@ function secondCard(day, data) {
 }
 
 /** Sheet für Lauftage: kurze Uhr-Anleitung + „Lauf eintragen“ */
-function openRunSheet(day) {
+/** Anleitung für die Uhr, je nachdem, ob der Lauf schon drauf ist */
+function watchHelp(it, w, day) {
+  const start = ['Drück START und wähl „Laufen“.', 'Warte draußen, bis die Uhr GPS gefunden hat.', 'Halt UP gedrückt. Dann Training, dann Trainings.', `Wähl „${w?.name || it.workout}“ und dann „Training ausführen“.`];
+  const box = (title, list, open) => `<details class="how" ${open ? 'open' : ''}><summary>${title}</summary><div class="how-body"><ol class="steps">${list.map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div></details>`;
+  if (w?.onWatch) return box('So startest du es auf der Uhr', start);
+  const manual = box('Schnell mit dem Handy auf die Uhr', ['Öffne Garmin Connect. Tippe auf Mehr, dann Training und Planung, dann Trainings.', `Öffne „${it.workout}“.`, 'Tippe oben rechts auf das Handy-Zeichen und wähl deine Forerunner 55.', 'Warte kurz, bis die Uhr fertig geladen hat.'], day.adjusted || day.shifted);
+  if (w?.setup) return `<div class="hint">${icon('watch')}<p>Noch nicht auf der Uhr. Öffne auf der Uhr die App „Laufcoach“, dein Handy muss in der Nähe sein.</p></div>${manual}${box('So startest du es auf der Uhr', start)}`;
+  return manual + box('So startest du es auf der Uhr', it.howto || []);
+}
+function openRunSheet(day, w) {
   const it = day.items.find((i) => i.kind === 'watch');
   if (!it) return;
   const hasEx = trainingItems(day).length > 0;
@@ -161,7 +188,7 @@ function openRunSheet(day) {
     <h2 class="sheet-title">${esc(it.workout)}</h2>
     <p class="lead">${esc(it.summary)}</p>
     <ol class="steps">${it.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
-    <details class="how"><summary>So startest du es auf der Uhr</summary><div class="how-body"><ol>${(it.howto || []).map((s) => `<li>${esc(s)}</li>`).join('')}</ol></div></details>
+    ${watchHelp(it, w, day)}
     <a class="btn primary block" href="#lauf/${state.date}">Lauf eintragen</a>
     ${hasEx ? `<a class="btn block" href="#training/${state.date}">${trainingItems(day).some((i) => String(i.id).startsWith('plus:')) ? 'Zum Krafttraining' : 'Dehnen danach'}</a>` : ''}
     <p class="small muted">Meist kommt der Lauf automatisch von der Uhr. Dann fragt dich die App nur, wie es war.</p>
@@ -194,6 +221,7 @@ export async function renderToday({ openCheck = false } = {}) {
   let html = headHtml(day, streak, isToday, weekLabel);
   if (data.offline) html += '<div class="hint soft">' + icon('info') + '<p>Offline. Du siehst den Plan, Haken werden gerade nicht gespeichert.</p></div>';
 
+  if (isToday) html += pushCard(data);
   // Fragen zuerst (nur wenn nötig)
   if (isToday) for (const f of data.followups || []) html += followCard(f);
   const openRun = runs.find((r) => !r.rpe);
@@ -236,8 +264,11 @@ function bindToday(day, data, openCheck) {
     const d = g === 0 ? today() : addDays(state.date, g);
     location.hash = d === today() ? '#heute' : `#heute/${d}`;
   });
+  const po = document.getElementById('push-on');
+  if (po) po.onclick = async () => { po.disabled = true; const ok = await enablePush(); if (ok) { data.push.devices = 1; po.closest('.push-card').remove(); toast('Nachrichten sind an'); } else po.disabled = false; };
+  if (po && pushState() === 'ok') syncPush().then((ok) => { if (ok && po.isConnected) { data.push.devices = 1; po.closest('.push-card').remove(); } });
   const rs = document.getElementById('run-start');
-  if (rs) rs.onclick = () => openRunSheet(day);
+  if (rs) rs.onclick = () => openRunSheet(day, data.watch);
   // Check
   const cc = app.querySelector('.check-card');
   if (cc) {

@@ -132,6 +132,9 @@
         "Halte den Puls bei 145–162.",
         "Werd langsamer oder geh, wenn die Uhr über 164 piept.",
         "Drück die Runden-Taste, wenn du fertig bist."
+      ],
+      "structure": [
+        { "name": "Locker", "intensity": "active", "open": true, "hr": [145, 164] }
       ]
     },
     "Lang 9 km": {
@@ -142,6 +145,11 @@
         "Lauf 1 km langsam ein (Puls unter 162).",
         "Lauf 7,5 km locker (Puls 145–162).",
         "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
+        { "name": "Locker", "intensity": "active", "km": 7.5, "hr": [145, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
       ]
     },
     "Lang 10 km": {
@@ -152,6 +160,11 @@
         "Lauf 1 km langsam ein (Puls unter 162).",
         "Lauf 8,5 km locker (Puls 145–162).",
         "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
+        { "name": "Locker", "intensity": "active", "km": 8.5, "hr": [145, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
       ]
     },
     "Lang 11 km": {
@@ -162,6 +175,11 @@
         "Lauf 1 km langsam ein (Puls unter 162).",
         "Lauf 9,5 km locker (Puls 145–162).",
         "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
+        { "name": "Locker", "intensity": "active", "km": 9.5, "hr": [145, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
       ]
     },
     "Lang 12 km": {
@@ -172,6 +190,11 @@
         "Lauf 1 km langsam ein (Puls unter 162).",
         "Lauf 10,5 km locker (Puls 145–162).",
         "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
+        { "name": "Locker", "intensity": "active", "km": 10.5, "hr": [145, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
       ]
     },
     "Lang 13 km": {
@@ -182,6 +205,11 @@
         "Lauf 1 km langsam ein (Puls unter 162).",
         "Lauf 11,5 km locker (Puls 145–162).",
         "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
+        { "name": "Locker", "intensity": "active", "km": 11.5, "hr": [145, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
       ]
     },
     "Lang 14 km": {
@@ -192,6 +220,11 @@
         "Lauf 1 km langsam ein (Puls unter 162).",
         "Lauf 12,5 km locker (Puls 145–162).",
         "Lauf 0,5 km ganz langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "km": 1, "hr": [120, 162] },
+        { "name": "Locker", "intensity": "active", "km": 12.5, "hr": [145, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "km": 0.5 }
       ]
     },
     "Di Steigerungen": {
@@ -203,6 +236,15 @@
         "Lauf 20 min locker (Puls 145–162).",
         "Werd 6× je 20 s immer schneller. Trab danach je 60 s.",
         "Lauf 5 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "name": "Locker", "intensity": "active", "time": 1200, "hr": [145, 162] },
+        { "repeat": 6, "steps": [
+          { "name": "Schneller", "intensity": "active", "time": 20 },
+          { "name": "Traben", "intensity": "recovery", "time": 60 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 300 }
       ]
     },
     "Di Zügig 3x6 min": {
@@ -214,6 +256,14 @@
         "Lauf 3× 6 min zügig: Tempo 5:40–6:00 min pro km.",
         "Trab nach jedem Stück 2 min langsam.",
         "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "repeat": 3, "steps": [
+          { "name": "Zügig", "intensity": "active", "time": 360, "pace": ["5:40", "6:00"] },
+          { "name": "Traben", "intensity": "recovery", "time": 120 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schnell 8x1 min": {
@@ -225,6 +275,14 @@
         "Lauf 8× 1 min schnell: Tempo 4:30–4:45 min pro km.",
         "Trab nach jedem Stück 90 s langsam.",
         "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "repeat": 8, "steps": [
+          { "name": "Schnell", "intensity": "active", "time": 60, "pace": ["4:30", "4:45"] },
+          { "name": "Traben", "intensity": "recovery", "time": 90 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schwelle 3x6 min": {
@@ -236,6 +294,14 @@
         "Lauf 3× 6 min angenehm hart: Tempo 5:15–5:30 min pro km.",
         "Trab nach jedem Stück 2 min langsam.",
         "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "repeat": 3, "steps": [
+          { "name": "Schwelle", "intensity": "active", "time": 360, "pace": ["5:15", "5:30"] },
+          { "name": "Traben", "intensity": "recovery", "time": 120 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schnell 5x2 min": {
@@ -247,6 +313,14 @@
         "Lauf 5× 2 min schnell: Tempo 4:45–5:00 min pro km.",
         "Trab nach jedem Stück 2 min langsam.",
         "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "repeat": 5, "steps": [
+          { "name": "Schnell", "intensity": "active", "time": 120, "pace": ["4:45", "5:00"] },
+          { "name": "Traben", "intensity": "recovery", "time": 120 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schwelle 2x10 min (Check)": {
@@ -260,6 +334,13 @@
         "Lauf 2× 10 min angenehm hart: Tempo 5:15–5:30 min pro km.",
         "Trab dazwischen 2 min langsam.",
         "Lauf 8 min langsam aus. Merk dir den Puls am Ende vom 2. Stück."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 900 },
+        { "name": "Schwelle 1", "intensity": "active", "time": 600, "pace": ["5:15", "5:30"] },
+        { "name": "Traben", "intensity": "recovery", "time": 120 },
+        { "name": "Schwelle 2", "intensity": "active", "time": 600, "pace": ["5:15", "5:30"] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schwelle 4x5 min": {
@@ -271,6 +352,14 @@
         "Lauf 4× 5 min angenehm hart: Tempo 5:15–5:30 min pro km.",
         "Trab nach jedem Stück 90 s langsam.",
         "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "repeat": 4, "steps": [
+          { "name": "Schwelle", "intensity": "active", "time": 300, "pace": ["5:15", "5:30"] },
+          { "name": "Traben", "intensity": "recovery", "time": 90 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schnell 4x2:30 min": {
@@ -282,6 +371,14 @@
         "Lauf 4× 2:30 min schnell: Tempo 4:45–5:00 min pro km.",
         "Trab nach jedem Stück 2:30 min langsam.",
         "Lauf 8 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 720 },
+        { "repeat": 4, "steps": [
+          { "name": "Schnell", "intensity": "active", "time": 150, "pace": ["4:45", "5:00"] },
+          { "name": "Traben", "intensity": "recovery", "time": 150 }
+        ] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 480 }
       ]
     },
     "Di Schwelle 20 min": {
@@ -292,6 +389,11 @@
         "Lauf 15 min langsam ein.",
         "Lauf 20 min angenehm hart: Tempo 5:15–5:30 min pro km.",
         "Lauf 10 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 900 },
+        { "name": "Schwelle", "intensity": "active", "time": 1200, "pace": ["5:15", "5:30"] },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 600 }
       ]
     },
     "Di Test 5 km": {
@@ -305,6 +407,11 @@
         "Starte ruhig. Lauf 5 km in gleichem Tempo.",
         "Gib auf dem letzten km alles.",
         "Lauf 10 min langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 900 },
+        { "name": "Test 5 km", "intensity": "active", "km": 5 },
+        { "name": "Auslaufen", "intensity": "cooldown", "time": 600 }
       ]
     },
     "Do Puls-Pace-Check": {
@@ -317,6 +424,11 @@
         "Lauf 20 min mit Puls 158–162.",
         "Merk dir dein Tempo aus diesen 20 min.",
         "Lauf ein paar Minuten langsam aus."
+      ],
+      "structure": [
+        { "name": "Einlaufen", "intensity": "warmup", "time": 600 },
+        { "name": "Puls 158-162", "intensity": "active", "time": 1200, "hr": [158, 162] },
+        { "name": "Auslaufen", "intensity": "cooldown", "open": true }
       ]
     }
   },

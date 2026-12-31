@@ -1,9 +1,9 @@
 // Einstellungen: Benachrichtigungen, Schlaf-Link, FP-Woche, Läufe, Abmelden
 import { api, AuthError, setToken } from '../api.js';
 import { planWeek, expectedFpWeek } from '../../shared/plan.js';
-import { app, state, esc, today, dm } from '../core/state.js';
+import { app, state, esc, today, dm, timeOf, berlinDay } from '../core/state.js';
 import { nav, toast, spinner } from '../core/ui.js';
-import { enablePush, isStandalone } from '../core/push.js';
+import { enablePush, isStandalone, pushState } from '../core/push.js';
 import { subHead } from './mehr.js';
 import { renderLogin } from './login.js';
 import { renderOnboarding } from './onboarding.js';
@@ -13,16 +13,20 @@ export async function renderSettings() {
   app.innerHTML = spinner();
   let s;
   try { s = await api('/settings'); } catch (e) { if (e instanceof AuthError) return renderLogin(e.message); app.innerHTML = `<main class="page">${subHead('Einstellungen')}<div class="hint soft"><p>${esc(e.message)}. Einstellungen brauchen Netz.</p></div></main>`; return; }
-  const perm = typeof Notification !== 'undefined' ? Notification.permission : 'unsupported';
+  const pst = pushState(); const ps = s.pushStatus || {};
+  const when = (iso) => `${berlinDay(iso) === today() ? 'heute' : dm(berlinDay(iso))} um ${timeOf(iso)} Uhr`;
+  const pushText = !s.push ? 'Ausgeschaltet' : pst === 'denied' ? 'Vom iPhone blockiert' : pst === 'install' ? 'Erst zum Home-Bildschirm hinzufügen' : pst !== 'ok' || !ps.devices ? 'Noch nicht eingeschaltet' : 'An';
   const fpExpected = expectedFpWeek(Math.max(1, planWeek(today())));
   app.innerHTML = `<main class="page" id="main">${subHead('Einstellungen')}
-    <section class="card"><div class="label">Benachrichtigungen</div>
-      <p>Status: <b>${perm === 'granted' ? 'erlaubt' : perm === 'denied' ? 'blockiert' : isStandalone() ? 'noch nicht erlaubt' : 'erst zum Home-Bildschirm hinzufügen'}</b></p>
-      ${!isStandalone() ? '<ol class="steps small"><li>In Safari unten auf <b>Teilen</b> (Quadrat mit Pfeil).</li><li><b>Zum Home-Bildschirm</b> → Hinzufügen.</li><li>Die App <b>vom Home-Bildschirm</b> öffnen.</li><li>Hier auf „Erlauben“ tippen.</li></ol>' : ''}
-      <div class="row"><button class="btn primary" id="allow">Erlauben</button><button class="btn" id="test">Test senden</button></div>
-      <label class="check"><input type="checkbox" id="push" ${s.push ? 'checked' : ''}> Benachrichtigungen an</label>
+    <section class="card"><h2>Nachrichten</h2>
+      <p><b>${pushText}</b>${ps.lastOk ? `. Zuletzt zugestellt: ${when(ps.lastOk.at)}` : ''}</p>
+      ${s.push && ps.errorText ? `<div class="hint"><p>${esc(ps.errorText)} (${when(ps.lastError.at)})</p></div>` : ''}
+      ${pst === 'denied' ? '<p class="small">iPhone-Einstellungen, dann Mitteilungen, dann Laufcoach, dann „Mitteilungen erlauben“.</p>' : ''}
+      ${!isStandalone() ? '<ol class="steps small"><li>In Safari unten auf <b>Teilen</b> (Quadrat mit Pfeil).</li><li><b>Zum Home-Bildschirm</b> → Hinzufügen.</li><li>Die App <b>vom Home-Bildschirm</b> öffnen.</li><li>Hier auf „Nachrichten einschalten“ tippen.</li></ol>' : ''}
+      <div class="row"><button class="btn ${pushText === 'An' ? '' : 'primary'}" id="allow">${pushText === 'An' ? 'Neu anmelden' : 'Nachrichten einschalten'}</button><button class="btn" id="test">Test senden</button></div>
+      <label class="check"><input type="checkbox" id="push" ${s.push ? 'checked' : ''}> Nachrichten schicken</label>
       <div class="grid2"><div><label class="f" for="mw">Morgens Mo–Fr</label><input class="in" type="time" id="mw" value="${esc(s.morningWeek)}"></div><div><label class="f" for="me">Morgens Sa/So</label><input class="in" type="time" id="me" value="${esc(s.morningWeekend)}"></div></div>
-      <p class="small muted">Außerdem: 15:00 an Lauftagen „Wie geht's dir?“ · 17:30 Erinnerung, wenn noch nichts erledigt ist · 20:00 Vorschau auf morgen · 20:30 „Wie war dein Lauf?“ · Sonntag 19:00 Wochenbericht. Dazu Nachrichten von deinem Coach.</p>
+      <details class="how"><summary>Welche Nachrichten?</summary><div class="how-body" id="kinds">${(s.notifyKinds || []).map((x) => `<div class="kind-row"><label class="check"><input type="checkbox" data-kind="${esc(x.id)}" ${s.notify.off.includes(x.id) ? '' : 'checked'}> ${esc(x.label)}</label>${['capsAM', 'capsPM', 'stretch', 'box'].includes(x.id) ? `<input class="in" type="time" data-time="${esc(x.id)}" value="${esc(x.time)}" aria-label="Uhrzeit: ${esc(x.label)}">` : ''}</div>`).join('')}<p class="small muted">Höchstens 5 Erinnerungen am Tag. Ist etwas abgehakt, kommt keine. Antworten von deinem Coach kommen immer.</p></div></details>
     </section>
     <section class="card"><div class="label">Schlaf von der Uhr</div>
       <p>${s.lastWellness ? `Zuletzt angekommen: <b>${dm(s.lastWellness.date)}</b>${s.lastWellness.sleep_min ? ` · ${Math.floor(s.lastWellness.sleep_min / 60)} h ${s.lastWellness.sleep_min % 60} min` : ''}${s.lastWellness.rhr ? ` · Ruhepuls ${s.lastWellness.rhr}` : ''}` : 'Noch keine Schlafdaten angekommen.'}</p>
@@ -43,12 +47,14 @@ export async function renderSettings() {
     <section class="card"><button class="btn block" id="onb">Einführung nochmal ansehen</button><button class="btn block quiet" id="logout">Abmelden</button></section>
   </main>`;
   const saveS = async (b) => { try { await api('/settings', { method: 'POST', body: b }); toast('Gespeichert'); } catch (e) { toast(e.message); } };
-  app.querySelector('#allow').onclick = enablePush;
+  app.querySelector('#allow').onclick = async () => { if (await enablePush()) { toast('Nachrichten sind an'); renderSettings(); } };
+  const saveKinds = () => saveS({ notify: { off: [...app.querySelectorAll('[data-kind]')].filter((c) => !c.checked).map((c) => c.dataset.kind), times: Object.fromEntries([...app.querySelectorAll('[data-time]')].filter((t) => t.value).map((t) => [t.dataset.time, t.value])) } });
+  app.querySelectorAll('[data-kind], [data-time]').forEach((x) => { x.onchange = saveKinds; });
   app.querySelector('#wcopy').onclick = async () => {
     try { await navigator.clipboard.writeText(s.wellnessUrl); toast('Link kopiert. Jetzt im Kurzbefehl einfügen.'); }
     catch { prompt('Link lange antippen und kopieren:', s.wellnessUrl); }
   };
-  app.querySelector('#test').onclick = async () => { try { const r = await api('/push/test', { method: 'POST' }); toast(r.sent ? 'Gesendet. Schau aufs Handy und die Uhr.' : 'Kein Gerät angemeldet. Erst „Erlauben“ tippen.', 4000); } catch (e) { toast(e.message); } };
+  app.querySelector('#test').onclick = async () => { try { const r = await api('/push/test', { method: 'POST' }); toast(r.sent ? 'Gesendet. Sie kommt gleich an.' : r.error, 5000); if (!r.sent) renderSettings(); } catch (e) { toast(e.message); } };
   app.querySelector('#push').onchange = (e) => saveS({ push: e.target.checked });
   app.querySelector('#mw').onchange = (e) => saveS({ morningWeek: e.target.value });
   app.querySelector('#me').onchange = (e) => saveS({ morningWeekend: e.target.value });

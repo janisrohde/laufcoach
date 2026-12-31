@@ -485,7 +485,7 @@ nav.tabs {
   background: rgba(6, 20, 43, .94); border-top: 1px solid var(--line);
   padding-bottom: var(--safe-b); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
 }
-nav.tabs .inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); height: var(--nav-h); }
+nav.tabs .inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); height: var(--nav-h); }
 nav.tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; color: var(--muted); text-decoration: none; font: 700 12px var(--sans); position: relative; }
 nav.tabs a.on { color: var(--cyan); }
 nav.tabs a.on::before { content: ''; position: absolute; top: 0; width: 28px; height: 3px; border-radius: 0 0 3px 3px; background: var(--cyan); box-shadow: 0 0 10px rgba(73, 242, 255, .7); }
@@ -519,3 +519,36 @@ body.has-timer .actionbar { visibility: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
 @media (min-width: 560px) { .page { padding-top: 24px; } }
+
+/* ---------- Kapseln ---------- */
+:root { --cap-1: #FFB84D; --cap-2: #FF7E9D; --cap-3: #B9C8DC; --cap-4: #8C9BFF; --cap-5: #FFE45C; --cap-6: #F2F7FF; --cap-7: #5FD9A5; --cap-8: #D58CFF; }
+.cap { display: inline-block; width: 11px; height: 22px; flex: none; border-radius: 6px; transform: rotate(28deg); background: linear-gradient(to bottom, var(--c) 50%, color-mix(in srgb, var(--c) 55%, #06142B) 50%); }
+.slot { font-size: 14px; color: var(--muted); margin-top: 4px; }
+.take, .prod { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 60px; padding: 8px 12px; border-radius: var(--r-s); border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: 600 16px var(--sans); text-align: left; cursor: pointer; transition: transform .12s var(--ease), background-color .15s; }
+.take:active, .prod:active { transform: scale(.98); }
+.take small, .prod small { display: block; color: var(--muted); font-size: 14px; font-weight: 500; }
+.tickbox { width: 32px; height: 32px; flex: none; border-radius: 10px; border: 2px solid var(--line-2); display: grid; place-items: center; }
+.take.done .tickbox { background: var(--done); border-color: transparent; color: var(--on-bright); }
+.take.done .tickbox .ic { stroke-width: 3; }
+.prod { background: transparent; border: 0; border-top: 1px solid var(--line); border-radius: 0; padding: 8px 2px; }
+.prod .go { color: var(--muted); }
+.pillbox { display: grid; grid-template-columns: auto repeat(6, minmax(0, 1fr)); gap: 5px; }
+.pb-side, .pb-day { display: grid; grid-template-rows: 26px 58px 58px; gap: 5px; }
+.pb-side span { align-self: center; font: 700 12px var(--sans); color: var(--muted); }
+.pb-day { padding: 4px 3px; border-radius: 14px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--text); cursor: pointer; }
+.pb-day b { font: 15px/26px var(--display); font-weight: 400; text-align: center; }
+.pb-day.on { border-color: var(--cyan); box-shadow: var(--glow); }
+.pb-day.past { opacity: .45; }
+.pb-day.chg { border: 2px solid var(--hint); }
+.pb-day.chg b { color: var(--hint); }
+.well { display: flex; flex-wrap: wrap; align-items: center; align-content: center; justify-content: center; gap: 2px 5px; border-radius: 10px; background: var(--bg); overflow: hidden; }
+.pillbox .well .cap { width: 9px; height: 19px; }
+.pb-detail { display: flex; flex-direction: column; gap: 4px; font-size: 15px; min-height: 92px; }
+.pack { display: flex; align-items: center; gap: 12px; }
+.pack b { min-width: 24px; font: 18px var(--display); }
+.watch-line { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; color: var(--muted); }
+.watch-line.ok { color: var(--done); }
+.watch-line .ic { width: 20px; height: 20px; }
+.kind-row { display: flex; align-items: center; gap: 10px; border-top: 1px solid var(--line); }
+.kind-row label.check { flex: 1; }
+.kind-row .in { width: 112px; min-height: 44px; padding: 8px 10px; }
