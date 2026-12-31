@@ -141,7 +141,7 @@
    {
     "t": 2.7,
     "label": "Richtig",
-    "text": "Mit dem Fuß am Boden das Becken hochdrücken bis zur geraden Linie. 3 Sek. halten, langsam ab."
+    "text": "Mit dem Fuß am Boden das Becken hochdrücken bis zur geraden Linie. 2 Sek. halten, langsam ab."
    },
    {
     "t": 12.5,
@@ -2437,6 +2437,32 @@
     "t": 17.3,
     "label": "Nochmal",
     "text": "Groß bleiben, Knie hoch, Fußspitze hoch. Alle Wdh., dann Bein wechseln."
+   }
+  ]
+ },
+ "B2:einbeinig": {
+  "src": "videos/B2-einbeinig.mp4",
+  "poster": "videos/B2-einbeinig.jpg",
+  "chapters": [
+   {
+    "t": 0,
+    "label": "Aufbau",
+    "text": "Po an die Wand, auf einem Bein, Knie leicht gebeugt wie beim Skifahren. Der andere Fuß hängt frei."
+   },
+   {
+    "t": 2.9,
+    "label": "Richtig",
+    "text": "Hoch auf die Zehen, Knie bleibt krumm. 1 Sek. halten, in 3 Sek. runter."
+   },
+   {
+    "t": 12.7,
+    "label": "Fehler",
+    "text": "Das Bein darf sich beim Hochgehen nicht strecken."
+   },
+   {
+    "t": 16.6,
+    "label": "Nochmal",
+    "text": "Knie die ganze Zeit gebeugt. Alle Wdh., dann Bein wechseln."
    }
   ]
  }
