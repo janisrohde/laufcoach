@@ -168,7 +168,21 @@ function zonesFromTest(runs) {
 }
 
 /** Geplanter (unangepasster) Lauf an einem Datum. */
-const plannedRun = (d, shifts) => { const x = getDay(d, shifts && shifts.length ? { shifts } : {}); return x.type === 'run' ? x.workout : null; };
+/** Art und Lauf laut Plan, ohne Anpassungen. Der Plan ist fest, darum je Tag nur einmal rechnen (sonst wird die Serie jeden Monat langsamer). */
+const baseCache = new Map();
+export function baseDay(d, shifts) {
+  const sh = shifts && shifts.length ? shifts : null;
+  const key = sh ? `${d}|${sh.map((x) => `${x.from_date}:${x.days}`).join()}` : d;
+  let x = baseCache.get(key);
+  if (!x) {
+    const g = getDay(d, sh ? { shifts: sh } : {});
+    x = Object.freeze({ type: g.type, workout: g.workout });
+    if (baseCache.size > 2000) baseCache.clear();
+    baseCache.set(key, x);
+  }
+  return x;
+}
+const plannedRun = (d, shifts) => { const x = baseDay(d, shifts); return x.type === 'run' ? x.workout : null; };
 
 /**
  * Hauptfunktion: Anpassungen für `date`.
@@ -186,7 +200,7 @@ export function adjust(date, data = {}) {
   const movedAway = manToday.some((m) => m.field === 'moved');
   const addedRun = [...manToday].reverse().find((m) => m.field === 'addRun' && PLAN.workouts[m.value])?.value || null;
   const planned = movedAway ? addedRun : plannedRun(date, data.shifts) || addedRun;
-  const baseType = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type;
+  const baseType = baseDay(date, data.shifts).type;
   const addedSession = manToday.some((m) => m.field === 'addSession');
   // Echter Tagestyp nach Verschieben: weg verschoben = frei, Lauf/Kraft dazu = Lauf/Kraft
   const effType = planned ? 'run' : movedAway ? (addedSession ? 'strength' : 'rest') : addedSession && baseType === 'rest' ? 'strength' : baseType;
@@ -455,7 +469,7 @@ export function adjust(date, data = {}) {
   const status = spotStatus(date, weakSpots(date, runs, checks, data.athleteNotes || [], data.spotChecks || []), data.spotChecks || []);
   // „weg“ gemeldet: noch 7 Tage Vorbeugung, dann fällt die Stelle raus
   const focus = status.filter((f) => !(f.closed && f.closedDays > 7));
-  const dayType = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type;
+  const dayType = baseDay(date, data.shifts).type;
   for (const f of status) {
     if (f.worse && ['schienbein', 'knie', 'innenknoechel', 'aussenknoechel', 'wade', 'grosszehe'].includes(f.area) && dayType === 'run' && !ov.pause) {
       ov.runNote = 'Lauf heute nur locker und flach, höchstens 30 min. Tut es beim Laufen mehr als 3 von 10 weh? Dann geh sofort.';
@@ -492,7 +506,7 @@ export function adjust(date, data = {}) {
   const tooHard = (w) => kindOf(w) !== 'easy' && (mustEasy || (ampel === 'gelb' && ov.limitKm != null && (PLAN.workouts[w]?.km || 99) > ov.limitKm));
 
   // ---------- Plan von Claude (Coach-Routine) ----------
-  const isStrengthDay = getDay(date, data.shifts && data.shifts.length ? { shifts: data.shifts } : {}).type === 'strength';
+  const isStrengthDay = baseDay(date, data.shifts).type === 'strength';
   for (const c of data.coachPlan || []) {
     let d;
     try { d = typeof c.data === 'string' ? JSON.parse(c.data) : c.data; } catch { continue; }

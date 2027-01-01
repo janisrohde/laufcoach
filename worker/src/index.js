@@ -1,6 +1,6 @@
 // Laufcoach-API (Cloudflare Worker + D1)
 import { getDay, berlinDate, berlinTime, addDays, diffDays, weekday, planWeek, PLAN } from '../../shared/plan.js';
-import { adjust, weekReport, parseNote, weakSpots, AREAS } from '../../shared/coach.js';
+import { adjust, baseDay, weekReport, parseNote, weakSpots, AREAS } from '../../shared/coach.js';
 import { analyzeRun } from '../../shared/analysis.js';
 import { spotStatus, ANSWERS } from '../../shared/followup.js';
 import { coachReply } from './ai.js';
@@ -209,11 +209,13 @@ async function buildStreak(env, today) {
   for (const d of sickFromChecks(chk.results, start, today)) sick.add(d);
   const doneBy = groupBy(dn.results, 'date');
   const runsBy = groupBy(rn.results, 'date');
+  const manBy = groupBy(man.results, 'date');
   const days = [];
   for (let d = start; d <= today; d = addDays(d, 1)) {
-    const day = planDayOf(d, man.results, shifts);
+    // Den ganzen Tag nur bauen, wenn es etwas abzugleichen gibt
+    const day = manBy[d] || doneBy[d] || runsBy[d] ? planDayOf(d, manBy[d] || [], shifts) : baseDay(d, shifts);
     if (day.type !== 'run' && day.type !== 'strength') { days.push({ date: d, type: day.type, done: false, sick: sick.has(d) }); continue; }
-    let ok = anyDone(day, null, doneBy[d] || [], runsBy[d] || []);
+    let ok = (doneBy[d] || runsBy[d]) ? anyDone(day, null, doneBy[d] || [], runsBy[d] || []) : false;
     // getauschte oder angepasste Übungen zählen wie im Kalender
     if (!ok && doneBy[d] && day.type === 'strength') ok = anyDone(day, (await dayFor(env, d, data, settings)).day, doneBy[d], []);
     // Pause auf Anweisung (Schmerz, Pausen-Wunsch) bricht den Streak nicht
@@ -721,7 +723,7 @@ async function appRoutes(req, env, ctx, { url, path, reply, body, date }) {
     return reply(publicKapseln(await buildKapseln(env)));
   }
   if (path === '/kapseln/product' && req.method === 'POST') {
-    const c = changeProduct(await loadProducts(env), str(body.product, 12), body);
+    const c = changeProduct(await loadProducts(env), str(body.product, 12), body, berlinDate());
     if (c.error) return reply({ error: c.error }, 400);
     await saveProducts(env, c.products);
     return reply(publicKapseln(await buildKapseln(env)));

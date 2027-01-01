@@ -48,8 +48,11 @@ function boxHtml() {
 }
 
 const left = (p) => (p.daysLeft == null ? '' : p.daysLeft === 0 ? 'leer' : p.daysLeft >= 180 ? 'reicht über 6 Monate' : `reicht ${p.daysLeft} Tage`);
+const missing = (p) => (p.blocked ? 'nicht für Jugendliche, steht auf der Dose' : p.needsOk && !p.ok ? 'fehlt: Haken „geklärt“' : p.needsLabel && !p.label.trim() ? 'fehlt: Dosis vom Etikett' : p.needsEvery && !p.everyDays ? 'fehlt: alle wie viele Tage' : 'kannst du einschalten');
 function productsHtml() {
-  return `<section class="card"><h2>Alle Produkte</h2>${k.products.map((p) => `<button class="prod" data-prod="${p.id}">${pill(p.id)}<span class="grow"><b>${esc(p.name)}</b><small>${[p.on ? 'an' : 'aus', p.on ? left(p) : p.blocked ? 'nicht für Jugendliche' : p.lock ? 'erst klären' : ''].filter(Boolean).join(', ')}</small></span>${p.on && p.daysLeft != null && p.daysLeft <= 14 ? '<span class="pill yellow">bald leer</span>' : ''}${icon('right', 'go')}</button>`).join('')}</section>`;
+  const row = (p) => `<button class="prod" data-prod="${p.id}">${pill(p.id)}<span class="grow"><b>${esc(p.name)}</b><small>${p.on ? [SLOT[p.slot], left(p)].filter(Boolean).join(', ') : missing(p)}</small></span>${p.on && p.daysLeft != null && p.daysLeft <= 14 ? '<span class="pill yellow">bald leer</span>' : ''}${icon('right', 'go')}</button>`;
+  const on = k.products.filter((p) => p.on); const off = k.products.filter((p) => !p.on);
+  return `<section class="card"><h2>Alle Produkte</h2>${on.length ? `<h3 class="slot">In deinem Plan</h3>${on.map(row).join('')}` : ''}${off.length ? `<h3 class="slot">Nicht im Plan</h3>${off.map(row).join('')}` : ''}</section>`;
 }
 
 function openProduct(id) {
@@ -60,6 +63,7 @@ function openProduct(id) {
     <form id="pf" class="how-body">
       ${p.blocked ? `<div class="hint">${icon('info')}<p>${esc(p.blocked)}</p></div>` : ''}${p.needsOk && !p.blocked ? `<label class="check"><input type="checkbox" name="ok" ${p.ok ? 'checked' : ''}> Mit Eltern oder Arzt geklärt</label>` : ''}
       ${p.needsLabel && !p.blocked ? `<label class="f" for="p-label">Dosis vom Etikett</label><input class="in" id="p-label" name="label" maxlength="80" autocomplete="off" value="${esc(p.label)}" placeholder="So, wie es auf der Dose steht …">` : ''}
+      ${p.needsEvery && !p.blocked ? `<label class="f" for="p-every">Alle wie viele Tage? (vom Etikett)</label><input class="in" id="p-every" name="everyDays" inputmode="numeric" autocomplete="off" value="${p.everyDays ?? ''}" placeholder="zum Beispiel 20 …">` : ''}
       ${p.limitMg ? `<label class="f" for="p-mg">Milligramm pro ${esc(p.unit)} (vom Etikett)</label><input class="in" id="p-mg" name="unitMg" inputmode="decimal" autocomplete="off" value="${p.unitMg ?? ''}">` : ''}
       <label class="f" for="p-stock">Wie viele hast du noch? (auch die in der Box)</label><input class="in" id="p-stock" name="stock" inputmode="numeric" autocomplete="off" value="${p.stock ?? ''}">
       <label class="check" ${p.blocked ? 'hidden' : ''}><input type="checkbox" name="on" ${p.on ? 'checked' : ''}> In meinem Plan</label>
@@ -71,6 +75,7 @@ function openProduct(id) {
       if (!/^\d*$/.test(b.stock)) return toast('Bitte eine ganze Zahl eintragen, zum Beispiel 60.');
       if (f.ok) b.ok = f.ok.checked;
       if (f.label) b.label = f.label.value;
+      if (f.everyDays) b.everyDays = f.everyDays.value.trim();
       if (f.unitMg) b.unitMg = f.unitMg.value.trim();
       if (await send('/kapseln/product', b, 'Gespeichert')) closeSheet();
     };

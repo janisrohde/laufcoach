@@ -63,3 +63,17 @@ describe('gesperrt laut Etikett', () => {
     expect(capsFor('2027-01-04', [p])).toEqual([]);
   });
 });
+
+describe('Depot: nie öfter als auf dem Etikett', () => {
+  const [d] = cleanProducts([{ id: 'dp', name: 'Depot', days: [1], maxPerWeek: 1, needsOk: true, needsLabel: true, needsEvery: true }]);
+  const full = { ok: true, label: '1 Tablette', on: true };
+  const due = (p) => Array.from({ length: 84 }, (_, i) => new Date(Date.parse('2027-01-01') + i * 864e5).toISOString().slice(0, 10)).filter((x) => capsFor(x, [p]).length);
+  it('ohne Abstand bleibt es aus', () => { expect(changeProduct([d], 'dp', full, '2027-01-01').error).toMatch(/alle wie viele Tage/); expect(changeProduct([d], 'dp', { ...full, everyDays: '0' }, '2027-01-01').error).toBeTruthy(); });
+  it('20 Tage = jeder dritte Montag, über den Jahresplan hinweg', () => { const p = changeProduct([d], 'dp', { ...full, everyDays: '20' }, '2027-01-01').products[0]; expect(due(p)).toEqual(['2027-01-04', '2027-01-25', '2027-02-15', '2027-03-08']); });
+  it('7 Tage = jeder Montag', () => { const p = changeProduct([d], 'dp', { ...full, everyDays: 7 }, '2027-01-04').products[0]; expect(due(p).slice(0, 2)).toEqual(['2027-01-04', '2027-01-11']); });
+  it('aus und wieder an verschiebt nichts nach vorn, neuer Abstand zählt neu', () => {
+    let l = changeProduct([d], 'dp', { ...full, everyDays: 20 }, '2027-01-04').products;
+    l = changeProduct(changeProduct(l, 'dp', { on: false }, '2027-01-05').products, 'dp', { on: true }, '2027-01-06').products; expect(l[0].since).toBe('2027-01-04');
+    l = changeProduct(l, 'dp', { everyDays: 14 }, '2027-01-05').products; expect(due(l[0])[0]).toBe('2027-01-18');
+  });
+});

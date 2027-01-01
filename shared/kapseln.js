@@ -1,6 +1,6 @@
 // Kapseln: Wochen-Box, Einnahme, Bestand und feste Sicherheitsregeln. Reine Logik ohne Datenbank.
 // Die Produktliste selbst ist privat und liegt nur in der Datenbank (settings.kapseln), nie im Code.
-import { addDays, weekday, mondayOf } from './plan.js';
+import { addDays, weekday, mondayOf, diffDays } from './plan.js';
 
 export const SLOTS = { am: 'Nach dem Frühstück', pm: 'Am Abend' };
 const num = (v) => { const n = Number(String(v ?? '').replace(',', '.')); return v === '' || v == null || !Number.isFinite(n) ? null : n; };
@@ -14,7 +14,7 @@ export function cleanProducts(list) {
       days: Array.isArray(p.days) ? p.days.filter((d) => Number.isInteger(d) && d >= 1 && d <= 6) : [1, 2, 3, 4, 5, 6],
       amount: Math.max(1, Math.min(3, num(p.amount) || 1)), amountSport: num(p.amountSport) ? Math.min(3, num(p.amountSport)) : null,
       unitMg: num(p.unitMg), limitMg: num(p.limitMg), maxPerWeek: num(p.maxPerWeek),
-      substances: ids(p.substances), conflicts: ids(p.conflicts), needsOk: !!p.needsOk, ok: !!p.ok, blocked: String(p.blocked || '').slice(0, 200), needsLabel: !!p.needsLabel, label: String(p.label || '').slice(0, 80),
+      substances: ids(p.substances), conflicts: ids(p.conflicts), needsOk: !!p.needsOk, ok: !!p.ok, blocked: String(p.blocked || '').slice(0, 200), needsLabel: !!p.needsLabel, needsEvery: !!p.needsEvery, everyDays: num(p.everyDays), since: /^\d{4}-\d\d-\d\d$/.test(p.since) ? p.since : null, label: String(p.label || '').slice(0, 80),
       advice: String(p.advice || '').slice(0, 300), why: String(p.why || '').slice(0, 300), stock: num(p.stock), on: !!p.on,
     };
     if (lockReason(q)) q.on = false; // Sicherung: nie an, wenn etwas ungeklärt ist
@@ -26,8 +26,12 @@ export function lockReason(p) {
   if (p.blocked) return p.blocked; // steht so auf dem Etikett: kein Haken in der App hebt das auf
   if (p.needsOk && !p.ok) return 'Erst mit deinen Eltern oder einem Arzt klären und den Haken setzen.';
   if (p.needsLabel && !p.label.trim()) return 'Erst die Dosis vom Etikett eintragen.';
+  if (p.needsEvery && !p.everyDays) return 'Erst eintragen, alle wie viele Tage es laut Etikett dran ist.';
   return null;
 }
+/** Depot: nur in jeder n-ten Woche. Aufgerundet, also nie öfter als auf dem Etikett. */
+const everyWeeks = (p) => Math.max(1, Math.ceil(p.everyDays / 7));
+const depotDue = (p, date) => !p.needsEvery || (!!p.since && date >= p.since && (diffDays(p.since, mondayOf(date)) / 7) % everyWeeks(p) === 0);
 /** Menge an einem Tag. Mehr an Sporttagen nur, wenn das Etikett eingetragen ist und die Grenze hält. */
 export function amountOn(p, sport) {
   if (sport && p.amountSport && p.amountSport > p.amount && p.unitMg && p.limitMg && p.unitMg * p.amountSport <= p.limitMg) return p.amountSport;
@@ -37,7 +41,7 @@ export function amountOn(p, sport) {
 export function capsFor(date, products, sport = false) {
   const wd = weekday(date);
   if (wd === 0) return [];
-  return products.filter((p) => p.on && !lockReason(p) && p.days.includes(wd) && !(p.unitMg && p.limitMg && !p.maxPerWeek && p.unitMg * p.amount > p.limitMg))
+  return products.filter((p) => p.on && !lockReason(p) && p.days.includes(wd) && depotDue(p, date) && !(p.unitMg && p.limitMg && !p.maxPerWeek && p.unitMg * p.amount > p.limitMg))
     .filter((p) => !p.maxPerWeek || p.days.filter((d) => d <= wd).length <= p.maxPerWeek)
     .map((p) => ({ id: p.id, name: p.name, slot: p.slot, unit: p.unit, units: p.units, amount: amountOn(p, sport), sport: amountOn(p, sport) > p.amount }));
 }
@@ -55,7 +59,7 @@ export function warningsFor(products) {
 }
 
 /** Änderung aus der App prüfen. Rückgabe { products } oder { error }. */
-export function changeProduct(products, id, b) {
+export function changeProduct(products, id, b, today = null) {
   const p = products.find((x) => x.id === id);
   if (!p) return { error: 'Dieses Produkt gibt es nicht.' };
   const n = { ...p };
@@ -63,7 +67,13 @@ export function changeProduct(products, id, b) {
   if ('label' in b) n.label = String(b.label || '').slice(0, 80);
   if ('unitMg' in b) { const v = num(b.unitMg); if (v != null && (v <= 0 || v > 5000)) return { error: 'Der Wert vom Etikett passt nicht.' }; n.unitMg = v; }
   if ('stock' in b) { const v = num(b.stock); if (v != null && (v < 0 || v > 2000)) return { error: 'Der Bestand passt nicht.' }; n.stock = v; }
+  if ('everyDays' in b && p.needsEvery) { const v = num(b.everyDays); if (v != null && (!Number.isInteger(v) || v < 1 || v > 365)) return { error: 'Bitte die Tage vom Etikett eintragen, zum Beispiel 20.' }; n.everyDays = v; }
   if ('on' in b) n.on = b.on === true;
+  // Start ist ein Montag. Ändert sich der Abstand später, zählt er ab der letzten möglichen Einnahme neu.
+  if (n.needsEvery && n.everyDays && today) {
+    if (n.on && !p.since) n.since = weekday(today) === 1 ? today : addDays(mondayOf(today), 7);
+    else if (p.since && n.everyDays !== p.everyDays) n.since = addDays(mondayOf(today), 7 * everyWeeks(n));
+  }
   if (n.on) {
     const lock = lockReason(n);
     if (lock && b.on === true) return { error: lock };

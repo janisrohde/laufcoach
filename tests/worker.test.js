@@ -279,3 +279,18 @@ it('App: ein Datum, das es nicht gibt, wird abgelehnt statt auf heute zu landen'
   expect((await call('/day?date=9999-12-31', { token: t })).status).toBe(400);
   expect(rows('SELECT * FROM done')).toHaveLength(0);
 });
+
+// Das ganze Jahr: jeder Tag wird abends geöffnet, auch Sonntage, Monatsenden, Sommerzeit und die Zeit nach dem Plan
+it.each([['2027-01-01', 91], ['2027-04-02', 91], ['2027-07-02', 91], ['2027-10-01', 92]])('Jahreslauf ab %s: jede Seite antwortet an jedem Tag', async (from, n) => {
+  seedCaps(); at(`${from}T12:00:00Z`); const bad = [];
+  let t = await login();
+  for (let i = 0; i < n; i++) {
+    const d = new Date(Date.parse(from) + i * 864e5).toISOString().slice(0, 10); at(`${d}T17:30:00Z`);
+    if (i % 14 === 0) t = await login();
+    for (const p of ['/day', `/month?m=${d.slice(0, 7)}`, '/streak', '/kapseln', '/week']) {
+      const r = await call(p, { token: t }); const txt = await r.text();
+      if (r.status !== 200 || /NaN|undefined|Invalid Date/.test(txt)) bad.push(`${d} ${p} ${r.status}`);
+    }
+  }
+  expect(bad).toEqual([]);
+}, 60000);
